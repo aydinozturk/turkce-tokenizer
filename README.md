@@ -1,5 +1,9 @@
 # Ek-52K • Türkçe tokenizer ve 11M dil modeli
 
+[![Colab’de Aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aydinozturk/turkce-tokenizer/blob/main/colab_test.ipynb)
+
+Colab’de **Çalışma zamanı → Tümünü çalıştır** seçeneğiyle tokenizer’ı ve dil modelini CPU üzerinde deneyebilirsiniz. Kendi metniniz için `metin` alanını değiştirip ilgili hücreyi yeniden çalıştırın.
+
 **Türkçede daha az token, daha iyi bir dil modeli demek mi?** Bu projede aynı sözlüğü üç farklı şekilde kullanarak ve iki dış tokenizer ile karşılaştırarak bu soruyu sınadım. Ek-52K, her ön parçayı en az sayıda tokenla kodlar. Eşit uzunluktaki seçeneklerde Türkçe kök ve ek sınırlarını tercih eder.
 
 [Hugging Face · 18 model](https://huggingface.co/aydinozturk/turkce-tokenizer) · [Tokenizer araştırması](TOKENIZER.md) · [Dil modeli raporu](lm/README.md) · [Lisanslar](NOTICE.md)
