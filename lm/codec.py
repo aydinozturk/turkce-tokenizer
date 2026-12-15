@@ -7,20 +7,28 @@ import numpy as np
 import sentencepiece as sp
 from tokenizers import Tokenizer
 
-from ek import Ek
+from orgu import Orgu52, Orgu88, load_base
 
 
 class Codec:
     def __init__(self, key):
         self.key = key
+        key = {"orgu52": "ek", "orgu88": "ek88"}.get(key, key)
         if key in ("ek", "min", "ek8", "ek16"):
-            t = Ek(
+            t = Orgu52(
                 path={"ek8": "models/8192.json", "ek16": "models/16384.json"}.get(
                     key, "models/bpe.json"
                 ),
                 morphology=key != "min",
             )
             self.enc, self.dec, self.n = t.encode, t.decode, len(t.tokens)
+        elif key in ("ek88", "bilge"):
+            t = Orgu88() if key == "ek88" else load_base()
+            self.enc = t.encode if key == "ek88" else lambda s: t.encode(s, add_special_tokens=False).ids
+            self.dec = t.decode
+            self.n = 88000 if key == "ek88" else t.get_vocab_size()
+            self.bos, self.eos, self.pad = range(3)
+            return
         elif key == "trend":
             t = sp.SentencePieceProcessor(model_file="data/trendyol.model")
             self.enc, self.dec, self.n = t.encode, t.decode, t.vocab_size()
@@ -47,7 +55,7 @@ if __name__ == "__main__":
                 ids = t.enc(s)
                 if t.dec(ids) != s:
                     raise ValueError((key, i, repr(s[:40])))
-                out.write(np.asarray([t.bos, *ids, t.eos], dtype=np.uint16).tobytes())
+                out.write(np.asarray([t.bos, *ids, t.eos], dtype=np.uint32 if t.n > 65533 else np.uint16).tobytes())
                 if i % 20000 == 0:
-                    print(key, i, out.tell() // 2, flush=True)
+                    print(key, i, out.tell() // (4 if t.n > 65533 else 2), flush=True)
         path.with_suffix(".tmp").replace(path.with_suffix(".bin"))

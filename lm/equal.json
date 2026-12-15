@@ -1,0 +1,145 @@
+{
+  "seed": 73,
+  "steps": 10917,
+  "test_records": 4897,
+  "models": {
+    "orgu52": {
+      "params": 13465000,
+      "width": 176,
+      "omitted": 37656,
+      "input": {
+        "sha256": "4ea5d9961b28a65da18622bdda672dab71c360847542afe9c06ebf668a65d1d5",
+        "raw_bytes": 237614787,
+        "source_sha256": "d509f8af298b722087214f50a41aa8e08edc9ad6f0c3da8a8593989be8bc38c4",
+        "docs": 175076,
+        "text_tokens": 44362412
+      },
+      "seconds": 887.18,
+      "domains": {
+        "wiki2": {
+          "tokens": 102600,
+          "bpb": 1.704417312490664
+        },
+        "imst": {
+          "tokens": 11511,
+          "bpb": 2.0076388278247785
+        },
+        "opus": {
+          "tokens": 15722,
+          "bpb": 2.206097397259976
+        },
+        "boun": {
+          "tokens": 15052,
+          "bpb": 1.880393677255363
+        },
+        "cnn": {
+          "tokens": 43063,
+          "bpb": 1.3536320748514146
+        }
+      },
+      "macro_bpb": 1.8304358579364393,
+      "micro_bpb": 1.6795735377288126,
+      "test_tokens": 187948,
+      "test_bytes": 963886,
+      "bits_per_token": 8.613645364607626
+    },
+    "orgu88": {
+      "params": 13465000,
+      "width": 104,
+      "omitted": 192,
+      "input": {
+        "sha256": "2637a4630b778a9098fdacd7812a0019d837f35ed6cae02a320d4f6309f8393a",
+        "raw_bytes": 237614787,
+        "source_sha256": "d509f8af298b722087214f50a41aa8e08edc9ad6f0c3da8a8593989be8bc38c4",
+        "docs": 175076,
+        "text_tokens": 42595425
+      },
+      "seconds": 981.16,
+      "domains": {
+        "wiki2": {
+          "tokens": 98135,
+          "bpb": 1.7733750405420703
+        },
+        "imst": {
+          "tokens": 10728,
+          "bpb": 2.0207252468322983
+        },
+        "opus": {
+          "tokens": 14678,
+          "bpb": 2.214098006357589
+        },
+        "boun": {
+          "tokens": 14166,
+          "bpb": 1.9010663997429538
+        },
+        "cnn": {
+          "tokens": 43706,
+          "bpb": 1.4318683677754447
+        }
+      },
+      "macro_bpb": 1.8682266122500715,
+      "micro_bpb": 1.7389631435979627,
+      "test_tokens": 181413,
+      "test_bytes": 963886,
+      "bits_per_token": 9.239482444092022
+    },
+    "bilge": {
+      "params": 13465000,
+      "width": 64,
+      "omitted": 43672,
+      "input": {
+        "sha256": "043f5d39cb45505b0c3f17ed79f20d8e2b738fb2e2456669b9d8d4eb398ed9c2",
+        "raw_bytes": 237614787,
+        "source_sha256": "d509f8af298b722087214f50a41aa8e08edc9ad6f0c3da8a8593989be8bc38c4",
+        "docs": 175076,
+        "text_tokens": 42765772
+      },
+      "seconds": 1044.89,
+      "domains": {
+        "wiki2": {
+          "tokens": 98631,
+          "bpb": 1.8124841292188412
+        },
+        "imst": {
+          "tokens": 10778,
+          "bpb": 2.059681917597591
+        },
+        "opus": {
+          "tokens": 14759,
+          "bpb": 2.2368670693070305
+        },
+        "boun": {
+          "tokens": 14252,
+          "bpb": 1.9297809001529476
+        },
+        "cnn": {
+          "tokens": 43549,
+          "bpb": 1.4573595087708595
+        }
+      },
+      "macro_bpb": 1.8992347050094538,
+      "micro_bpb": 1.7721950834246838,
+      "test_tokens": 181969,
+      "test_bytes": 963886,
+      "bits_per_token": 9.387280416894551
+    }
+  },
+  "orgu88_vs": {
+    "orgu52": {
+      "token_savings_pct": 3.4770255602613487,
+      "macro_savings_pct": -2.064576813756047,
+      "ci95_pct": [
+        -2.2371093393251567,
+        -1.889495186551326
+      ]
+    },
+    "bilge": {
+      "token_savings_pct": 0.305546549137492,
+      "macro_savings_pct": 1.6326624970360304,
+      "ci95_pct": [
+        1.4928757032185036,
+        1.7686168936965299
+      ]
+    }
+  }
+}

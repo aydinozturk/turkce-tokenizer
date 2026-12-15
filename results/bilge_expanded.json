@@ -1,0 +1,108 @@
+{
+  "revision": "80a1afcddd45b33cebad7924d3233316d33dde88",
+  "probes": 2920,
+  "wiki3_records": 3058,
+  "selection": "expanded",
+  "Bilge": {
+    "root_hits": 503,
+    "errors": 0,
+    "wiki": 209461,
+    "boun": 14823,
+    "cnn": 186306,
+    "wiki2": 255930,
+    "imst": 12016,
+    "opus": 17540,
+    "wiki3": 675595,
+    "total_final": 285486
+  },
+  "Min144": {
+    "root_hits": 466,
+    "errors": 0,
+    "wiki": 207649,
+    "boun": 14704,
+    "cnn": 185853,
+    "wiki2": 253882,
+    "imst": 11929,
+    "opus": 17358,
+    "wiki3": 669938,
+    "total_final": 283169
+  },
+  "Ek144": {
+    "root_hits": 729,
+    "errors": 0,
+    "wiki": 207649,
+    "boun": 14704,
+    "cnn": 185853,
+    "wiki2": 253882,
+    "imst": 11929,
+    "opus": 17358,
+    "wiki3": 669938,
+    "total_final": 283169
+  },
+  "Ek52": {
+    "root_hits": 948,
+    "errors": 0,
+    "wiki": 220035,
+    "boun": 15639,
+    "cnn": 185893,
+    "wiki2": 270255,
+    "imst": 12834,
+    "opus": 18665,
+    "wiki3": 711154,
+    "total_final": 301754
+  },
+  "Ek80": {
+    "root_hits": 736,
+    "errors": 0,
+    "wiki": 209123,
+    "boun": 14777,
+    "cnn": 186449,
+    "wiki2": 255589,
+    "imst": 12017,
+    "opus": 17531,
+    "wiki3": 674650,
+    "total_final": 285137,
+    "savings_vs_Bilge": [
+      0.059,
+      -0.045,
+      0.165
+    ],
+    "wiki3_savings_vs_Bilge": [
+      0.14,
+      0.079,
+      0.199
+    ]
+  },
+  "Ek64": {
+    "root_hits": 814,
+    "errors": 0,
+    "wiki": 211561,
+    "boun": 15030,
+    "cnn": 187974,
+    "wiki2": 258608,
+    "imst": 12265,
+    "opus": 17919,
+    "wiki3": 682830,
+    "total_final": 288792,
+    "savings_vs_Bilge": [
+      -1.76,
+      -1.924,
+      -1.605
+    ],
+    "wiki3_savings_vs_Bilge": [
+      -1.071,
+      -1.16,
+      -0.982
+    ]
+  },
+  "Ek144_savings_vs_Bilge": [
+    0.854,
+    0.78,
+    0.929
+  ],
+  "Ek144_savings_vs_Ek52": [
+    6.704,
+    6.45,
+    6.952
+  ]
+}

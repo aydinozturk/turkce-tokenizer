@@ -15,7 +15,8 @@ def restore(run):
     run = Path(run)
     cfg = json.loads((run / "config.json").read_text())
     assert int((run / "step").read_text()) == cfg["steps"]
-    model = GPT(layers=cfg["layers"])
+    model = GPT(layers=cfg["layers"], vocab=cfg.get("vocab", 52032),
+                e=cfg.get("e", 128), omitted=cfg.get("omitted", 0))
     model.load_weights(str(run / "model.safetensors"))
     model.eval()
     mx.eval(model.parameters())

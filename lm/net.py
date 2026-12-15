@@ -37,9 +37,16 @@ class Block(nn.Module):
 
 
 class GPT(nn.Module):
-    def __init__(self, vocab=52032, d=256, layers=5, e=128):
+    def __init__(self, vocab=52032, d=256, layers=5, e=128, omitted=0):
         super().__init__()
-        self.emb = mx.random.normal((vocab, e)) * 0.04
+        # Keep the Transformer unchanged. At most one coordinate per row
+        # is fixed at zero to hit the exact embedding budget.
+        if not 0 <= omitted < vocab:
+            raise ValueError(omitted)
+        self.omitted = omitted
+        self.emb = mx.random.normal((vocab, e - bool(omitted))) * 0.04
+        if omitted:
+            self.extra = mx.random.normal((vocab-omitted, 1)) * 0.04
         self.up = Linear(e, d)
         self.blocks = [Block(d) for _ in range(layers)]
         self.proj = Linear(d, e)
@@ -47,6 +54,9 @@ class GPT(nn.Module):
 
     def __call__(self, ids, last=False):
         table = self.emb.astype(mx.bfloat16)
+        if self.omitted:
+            col = mx.pad(self.extra.astype(table.dtype), ((0, self.omitted), (0, 0)))
+            table = mx.concatenate([table, col], axis=1)
         x = self.up(table[ids])
         for layer in self.blocks:
             x = layer(x)

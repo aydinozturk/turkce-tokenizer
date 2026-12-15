@@ -29,7 +29,11 @@ def complete(
             hist = mem.hist(ids, scores.size)
             prob = mix(np.array(mx.softmax(scores)), hist.sum(1), hist, **setting)
             scores = mx.log(mx.array(prob.astype(np.float32)))
-        scores = scores[: t.eos + 1]
+        if t.key in ("ek88", "orgu88", "bilge"):
+            # Bilge reserves IDs 0..255. Only EOS can be generated.
+            scores[2:256] = -float("inf")
+        else:
+            scores = scores[: t.eos + 1]
         scores[t.bos] = -float("inf")
         if t.key == "bonur":
             scores[0] = -float("inf")

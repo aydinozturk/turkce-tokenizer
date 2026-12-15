@@ -3,7 +3,7 @@ import numpy as np
 import sentencepiece as sp
 import tiktoken
 from tokenizers import Tokenizer
-from ek import Ek
+from orgu import Orgu52
 from pathlib import Path
 
 def probes():
@@ -25,8 +25,8 @@ def models():
     tk=tiktoken.get_encoding('o200k_base')
     yield 'o200k',tk.n_vocab,tk.encode_ordinary,tk.decode
     for morph in (False,True):
-        m=Ek(morphology=morph)
-        yield 'Ek' if morph else 'Min',len(m.tokens),m.encode,m.decode
+        m=Orgu52(morphology=morph)
+        yield 'Örgü-52K' if morph else 'Min',len(m.tokens),m.encode,m.decode
 
 def compare(counts):
     rng=np.random.default_rng(42)
@@ -34,9 +34,9 @@ def compare(counts):
     for name,a in counts.items():
         samples[name]={}
         for domain,base in a.items():
-            if name=='Ek': continue
+            if name=='Örgü-52K': continue
             b=np.array(base)
-            e=np.array(counts['Ek'][domain])
+            e=np.array(counts['Örgü-52K'][domain])
             ix=rng.integers(len(b),size=(2000,len(b)))
             diff=100*(1-e[ix].sum(1)/b[ix].sum(1))
             samples[name][domain]=[round(float(x),3) for x in [100*(1-e.sum()/b.sum()),*np.quantile(diff,[.025,.975])]]

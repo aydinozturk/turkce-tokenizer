@@ -12,15 +12,27 @@ import numpy as np
 from net import GPT
 
 
-def fit(key, seed, steps, batch, ctx, lr, layers, tag):
+def fit(key, seed, steps, batch, ctx, lr, layers, tag, stream=None, e=128, omitted=0):
     run = Path("lm/runs") / f"{tag}-{key}-{seed}"
     run.mkdir(exist_ok=True)
     config = locals().copy()
     config.pop("run")
-    stream = np.memmap(f"lm/cache/{key}.bin", dtype=np.uint16, mode="r")
-    assert steps * batch * ctx < len(stream)
+    config.pop("stream")
+    vocab = {"ek88": 88000, "orgu88": 88000, "orgu52": 52003, "bilge": 144000}.get(key, 52032)
+    matched = stream is not None
+    if matched:
+        # One pass over identical raw documents, each next-token target used once.
+        bounds = np.linspace(0, len(stream)-1, steps+1, dtype=int)
+        batch = math.ceil(max(np.diff(bounds)) / ctx)
+        config.update(vocab=vocab, batch=batch, targets=len(stream)-1)
+    else:
+        dtype = np.uint32 if vocab > 65536 else np.uint16
+        stream = np.memmap(f"lm/cache/{key}.bin", dtype=dtype, mode="r")
+        assert steps * batch * ctx < len(stream)
+        if vocab != 52032:
+            config["vocab"] = vocab
     mx.random.seed(seed)
-    model = GPT(layers=layers)
+    model = GPT(layers=layers, vocab=vocab, e=e, omitted=omitted)
     config["params"] = model.size()
     print(config, flush=True)
     (run / "config.json").write_text(json.dumps(config, indent=2))
@@ -37,15 +49,18 @@ def fit(key, seed, steps, batch, ctx, lr, layers, tag):
     state = [model.state, opt.state]
     mx.eval(state)
 
-    def loss_fn(m, data):
+    def loss_fn(m, data, count):
         logits = m(data[:, :-1])
-        return mx.fast.cross_entropy(logits, data[:, 1:]).astype(mx.float32).mean()
+        losses = mx.fast.cross_entropy(logits, data[:, 1:]).astype(mx.float32)
+        if matched:
+            return mx.where(mx.arange(batch * ctx) < count, losses.reshape(-1), 0).sum() / count
+        return losses.mean()
 
     value_grad = nn.value_and_grad(model, loss_fn)
 
     @partial(mx.compile, inputs=state, outputs=state)
-    def step(data):
-        loss, grads = value_grad(model, data)
+    def step(data, count):
+        loss, grads = value_grad(model, data, count)
         grads, norm = optim.clip_grad_norm(grads, 1.0)
         opt.update(model, grads)
         return loss, norm
@@ -56,9 +71,17 @@ def fit(key, seed, steps, batch, ctx, lr, layers, tag):
     with open(run / "log.jsonl", "w") as f:
         for i in range(steps):
             j = i * n
-            data = mx.array(np.array(stream[j : j + n + 1], dtype=np.int32))
+            if matched:
+                j, end = bounds[i:i+2]
+                count = int(end-j)
+                buf = np.zeros(n+1, dtype=np.int32)
+                buf[:count+1] = stream[j:end+1]
+                data = mx.array(buf)
+            else:
+                count = n
+                data = mx.array(np.array(stream[j : j + n + 1], dtype=np.int32))
             data = mx.stack([data[k : k + ctx + 1] for k in range(0, n, ctx)])
-            loss, norm = step(data)
+            loss, norm = step(data, mx.array(count))
             mx.eval(state, loss, norm)
             metrics.append(loss.item())
             if (i + 1) % 50 == 0 or i in (0, 9, steps - 1):
@@ -68,7 +91,7 @@ def fit(key, seed, steps, batch, ctx, lr, layers, tag):
                     nll=float(np.mean(metrics)),
                     norm=norm.item(),
                     sec=round(dt, 2),
-                    tps=round((i + 1) * n / dt),
+                    tps=round(int(j + count) / dt),
                 )
                 assert math.isfinite(row["nll"])
                 print(key, row, flush=True)

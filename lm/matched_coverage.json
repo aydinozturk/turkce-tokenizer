@@ -1,0 +1,26 @@
+{
+  "ek": {
+    "train_types": 49686,
+    "test_tokens": 187948,
+    "unseen": 373,
+    "seen_under_5": 4456,
+    "unseen_pct": 0.1984591482750548,
+    "under_5_pct": 2.3708685381062846
+  },
+  "ek88": {
+    "train_types": 75398,
+    "test_tokens": 181413,
+    "unseen": 1854,
+    "seen_under_5": 11412,
+    "unseen_pct": 1.0219774768070646,
+    "under_5_pct": 6.290618643647368
+  },
+  "bilge": {
+    "train_types": 79892,
+    "test_tokens": 181969,
+    "unseen": 2681,
+    "seen_under_5": 12444,
+    "unseen_pct": 1.473327874528079,
+    "under_5_pct": 6.838527441487287
+  }
+}
