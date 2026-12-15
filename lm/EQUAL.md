@@ -53,3 +53,27 @@ Proje kökünde Apple Silicon ve MLX ile [eğitim verisini ve ortak test dosyas�
 ```
 
 [Eğitim](equal.py) tamamlanmış ve girdi özeti eşleşen koşuların ağırlıklarını kullanarak testi tekrarlar. Yeni bir eğitim için ayrı bir kopyada çalışın. [Rapor betiği](equal_report.py) kayıtlardaki metin baytlarını, token sayılarını, parametre bütçesini ve eğitim akışı özetlerini doğrular. Yerel ağırlıklar ve kayıt düzeyindeki kayıplar lm/runs/equal-*-73 dizinlerindedir.
+
+## Bağımsız Örgü-88K v2 ile ek deney
+
+[Sayısal sonuçlar](equal-v2.json) · [Tokenizer eğitimi](../v2/README.md) · [9B için taslak](plan9b/README.md)
+
+Aynı 175.076 kaydın kaynak özeti yeniden doğrulandı. Önceki üç modelin skorlarını koruduk, v2 için aynı 73 başlangıcıyla bir model daha eğittik. Örgü-88K v2, v1 ile aynı 104 boyutlu gömme tablosunu ve aynı gövdeyi kullanıyor. Yeni kimlikler nedeniyle tüm ağırlıklar sıfırdan eğitildi. Metinler 39.670.273 metin tokenına dönüştü. Toplam 40.020.424 eğitim hedefini 10.917 adımda tüketmek için adım başına 15 × 256 konum yeterli oldu. İlk üç model 16 × 256 kullandı. Her modelde 13.465.000 parametre var.
+
+| Tokenizer | 4.897 test kaydında token | Alan ortalaması ↓ | Tüm baytlar ↓ |
+|---|---:|---:|---:|
+| Örgü-52K | 187.948 | **1,8304** | **1,6796** |
+| Örgü-88K v1 | 181.413 | 1,8682 | 1,7390 |
+| Örgü-88K v2 | **159.335** | 1,8872 | 1,7658 |
+| Bilge | 181.969 | 1,8992 | 1,7722 |
+
+Örgü-88K v2, Bilge tokenizerlı modelden %0,63 daha düşük ortalama kayıp verdi (%95 aralık %0,44–0,82). Vikipedi'de Bilge daha iyi, diğer dört alanda v2 önde. V2'nin kaybı v1'e göre %1,02, Örgü-52K'ya göre %3,10 daha yüksek. Bu tek başlangıçta token sayısındaki avantaj aynı oranda bit/bayt kazancına dönüşmedi. Sonuçlar 9B ölçeği için kanıt oluşturmaz. Gerçek Bilge-9B modeli kullanılmadı.
+
+Önceki üç koşunun dosyaları, denetim çıktısı ve eğitim metinleri hazırsa aşağıdaki komutlarla v2 karşılaştırmasını tekrarlayabilirsiniz.
+
+```sh
+.venv/bin/python lm/encode_v2.py
+.venv/bin/python lm/equal.py orgu88v2
+.venv/bin/python lm/verify.py lm/runs/equal-orgu88v2-73
+.venv/bin/python lm/equal_report.py --v2
+```

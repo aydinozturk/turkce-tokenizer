@@ -18,7 +18,7 @@ def fit(key, seed, steps, batch, ctx, lr, layers, tag, stream=None, e=128, omitt
     config = locals().copy()
     config.pop("run")
     config.pop("stream")
-    vocab = {"ek88": 88000, "orgu88": 88000, "orgu52": 52003, "bilge": 144000}.get(key, 52032)
+    vocab = {"ek88": 88000, "orgu88": 88000, "orgu88v2": 88000, "orgu52": 52003, "bilge": 144000}.get(key, 52032)
     matched = stream is not None
     if matched:
         # One pass over identical raw documents, each next-token target used once.

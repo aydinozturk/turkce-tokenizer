@@ -7,7 +7,7 @@ import numpy as np
 import sentencepiece as sp
 from tokenizers import Tokenizer
 
-from orgu import Orgu52, Orgu88, load_base
+from orgu import Orgu52, Orgu88, Orgu88V2, load_base
 
 
 class Codec:
@@ -21,6 +21,9 @@ class Codec:
                 ),
                 morphology=key != "min",
             )
+            self.enc, self.dec, self.n = t.encode, t.decode, len(t.tokens)
+        elif key == "orgu88v2":
+            t = Orgu88V2()
             self.enc, self.dec, self.n = t.encode, t.decode, len(t.tokens)
         elif key in ("ek88", "bilge"):
             t = Orgu88() if key == "ek88" else load_base()

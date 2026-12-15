@@ -4,7 +4,7 @@
 
 ## Sonuçlar
 
-Bilge-9B-base tokenizerına karşı alanlara eşit ağırlık verildiğinde önceki ana testte **%10,96**, BİLGEM verilerinden ayrılan yeni testte **%22,60** daha az token ürettik. Bu oranlar modelin cevap kalitesini ölçmez.
+Bilge-9B-base tokenizerına karşı alanlara eşit ağırlık verildiğinde önceki ana testte **%10,96**, BİLGEM verilerinden ayrılan yeni testte **%22,60** daha az token ürettik. Bu oranlar modelin cevap kalitesini ölçmez. [13,465 milyon parametreli dil modeli deneyinde](../lm/EQUAL.md#bağımsız-örgü-88k-v2-ile-ek-deney) v2, Bilge tokenizerlı modele göre %0,63 daha düşük kayıp verdi. İki eski Örgü sürümü bu ölçütte v2’yi geçti.
 
 | Tokenizer | Önceki test (4.252 kayıt) | Yeni test (4.000 kayıt) | Kök sınırı / 2.920 |
 |---|---:|---:|---:|

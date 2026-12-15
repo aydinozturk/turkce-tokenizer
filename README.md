@@ -10,9 +10,9 @@ Colab’de **Çalışma zamanı → Tümünü çalıştır** seçeneğiyle token
 - **Örgü-88K v1** [Bilge sözlüğünden seçilen](BILGE.md) 88.000 kimliği kullanır. [Bilge ile geliştirilmiştir](https://bilge.gov.tr/license).
 - **Örgü-52K** bu projede eğitilen 52.000 parçayı ve üç kontrol kimliğini kullanır. Colab örneği bu sürümü çalıştırır.
 
-**13.465.000 parametrede** beş test alanının ortalama kaybı Örgü-52K için 1,8304, Örgü-88K için 1,8682 ve Bilge tokenizerlı model için 1,8992 bit/bayt oldu. Örgü-88K testte en az tokenı üretti. Örgü-52K beş alanın tamamında en düşük kaybı verdi. Tam eğitim tek başlangıçla yapıldı.
+**13.465.000 parametrede** beş test alanının ortalama kaybı Örgü-52K için 1,8304, Örgü-88K v1 için 1,8682, Örgü-88K v2 için 1,8872 ve Bilge tokenizerlı model için 1,8992 bit/bayt oldu. Örgü-88K v2 testte en az tokenı üretti. Örgü-52K beş alanın tamamında en düşük kaybı verdi. Tam eğitim tek başlangıçla yapıldı.
 
-[175.076 metinde eşit parametreli karşılaştırma](lm/EQUAL.md) · [8.192 metinde üç başlangıçlı deney](lm/MATCHED.md)
+[9B mimari ve bütçe taslağı](lm/plan9b/README.md) · [175.076 metinde eşit parametreli karşılaştırma](lm/EQUAL.md) · [8.192 metinde üç başlangıçlı deney](lm/MATCHED.md)
 
 [Hugging Face · 18 model](https://huggingface.co/aydinozturk/turkce-tokenizer) · [Tokenizer araştırması](TOKENIZER.md) · [Dil modeli raporu](lm/README.md) · [Lisanslar](NOTICE.md)
 
