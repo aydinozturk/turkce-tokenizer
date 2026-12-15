@@ -1,0 +1,254 @@
+{
+  "BPE": {
+    "size": 52000,
+    "hits": 713,
+    "probes": 2920,
+    "errors": 0,
+    "wiki": {
+      "n": 940,
+      "tokens": 221991,
+      "chars_per_token": 4.316,
+      "seconds": 0.196
+    },
+    "boun": {
+      "n": 978,
+      "tokens": 15764,
+      "chars_per_token": 4.758,
+      "seconds": 0.019
+    },
+    "cnn": {
+      "n": 638,
+      "tokens": 186509,
+      "chars_per_token": 5.482,
+      "seconds": 0.205
+    },
+    "wiki2": {
+      "n": 1185,
+      "tokens": 272641,
+      "chars_per_token": 4.302,
+      "seconds": 0.247
+    },
+    "imst": {
+      "n": 1091,
+      "tokens": 12952,
+      "chars_per_token": 4.516,
+      "seconds": 0.017
+    },
+    "opus": {
+      "n": 1976,
+      "tokens": 18881,
+      "chars_per_token": 4.12,
+      "seconds": 0.023
+    }
+  },
+  "bonur": {
+    "size": 52000,
+    "hits": 658,
+    "probes": 2920,
+    "errors": 0,
+    "wiki": {
+      "n": 940,
+      "tokens": 236376,
+      "chars_per_token": 4.054,
+      "seconds": 0.214
+    },
+    "boun": {
+      "n": 978,
+      "tokens": 15550,
+      "chars_per_token": 4.823,
+      "seconds": 0.02
+    },
+    "cnn": {
+      "n": 638,
+      "tokens": 190905,
+      "chars_per_token": 5.356,
+      "seconds": 0.231
+    },
+    "wiki2": {
+      "n": 1185,
+      "tokens": 291829,
+      "chars_per_token": 4.019,
+      "seconds": 0.281
+    },
+    "imst": {
+      "n": 1091,
+      "tokens": 12582,
+      "chars_per_token": 4.649,
+      "seconds": 0.019
+    },
+    "opus": {
+      "n": 1976,
+      "tokens": 18286,
+      "chars_per_token": 4.254,
+      "seconds": 0.025
+    }
+  },
+  "Trendyol": {
+    "size": 44312,
+    "hits": 1113,
+    "probes": 2920,
+    "errors": 0,
+    "wiki": {
+      "n": 940,
+      "tokens": 282794,
+      "chars_per_token": 3.388,
+      "seconds": 0.124
+    },
+    "boun": {
+      "n": 978,
+      "tokens": 19718,
+      "chars_per_token": 3.804,
+      "seconds": 0.011
+    },
+    "cnn": {
+      "n": 638,
+      "tokens": 243778,
+      "chars_per_token": 4.194,
+      "seconds": 0.142
+    },
+    "wiki2": {
+      "n": 1185,
+      "tokens": 347122,
+      "chars_per_token": 3.379,
+      "seconds": 0.151
+    },
+    "imst": {
+      "n": 1091,
+      "tokens": 15932,
+      "chars_per_token": 3.671,
+      "seconds": 0.01
+    },
+    "opus": {
+      "n": 1976,
+      "tokens": 22094,
+      "chars_per_token": 3.521,
+      "seconds": 0.01
+    }
+  },
+  "o200k": {
+    "size": 200019,
+    "hits": 1357,
+    "probes": 2920,
+    "errors": 0,
+    "wiki": {
+      "n": 940,
+      "tokens": 296372,
+      "chars_per_token": 3.233,
+      "seconds": 0.05
+    },
+    "boun": {
+      "n": 978,
+      "tokens": 23123,
+      "chars_per_token": 3.243,
+      "seconds": 0.007
+    },
+    "cnn": {
+      "n": 638,
+      "tokens": 293995,
+      "chars_per_token": 3.478,
+      "seconds": 0.05
+    },
+    "wiki2": {
+      "n": 1185,
+      "tokens": 362148,
+      "chars_per_token": 3.239,
+      "seconds": 0.063
+    },
+    "imst": {
+      "n": 1091,
+      "tokens": 18539,
+      "chars_per_token": 3.155,
+      "seconds": 0.006
+    },
+    "opus": {
+      "n": 1976,
+      "tokens": 25049,
+      "chars_per_token": 3.105,
+      "seconds": 0.005
+    }
+  },
+  "Min": {
+    "size": 52000,
+    "hits": 642,
+    "probes": 2920,
+    "errors": 0,
+    "wiki": {
+      "n": 940,
+      "tokens": 220035,
+      "chars_per_token": 4.355,
+      "seconds": 0.319
+    },
+    "boun": {
+      "n": 978,
+      "tokens": 15639,
+      "chars_per_token": 4.796,
+      "seconds": 0.022
+    },
+    "cnn": {
+      "n": 638,
+      "tokens": 185893,
+      "chars_per_token": 5.5,
+      "seconds": 0.244
+    },
+    "wiki2": {
+      "n": 1185,
+      "tokens": 270255,
+      "chars_per_token": 4.34,
+      "seconds": 0.331
+    },
+    "imst": {
+      "n": 1091,
+      "tokens": 12834,
+      "chars_per_token": 4.558,
+      "seconds": 0.024
+    },
+    "opus": {
+      "n": 1976,
+      "tokens": 18665,
+      "chars_per_token": 4.167,
+      "seconds": 0.033
+    }
+  },
+  "Ek": {
+    "size": 52000,
+    "hits": 948,
+    "probes": 2920,
+    "errors": 0,
+    "wiki": {
+      "n": 940,
+      "tokens": 220035,
+      "chars_per_token": 4.355,
+      "seconds": 0.328
+    },
+    "boun": {
+      "n": 978,
+      "tokens": 15639,
+      "chars_per_token": 4.796,
+      "seconds": 0.025
+    },
+    "cnn": {
+      "n": 638,
+      "tokens": 185893,
+      "chars_per_token": 5.5,
+      "seconds": 0.281
+    },
+    "wiki2": {
+      "n": 1185,
+      "tokens": 270255,
+      "chars_per_token": 4.34,
+      "seconds": 0.346
+    },
+    "imst": {
+      "n": 1091,
+      "tokens": 12834,
+      "chars_per_token": 4.558,
+      "seconds": 0.024
+    },
+    "opus": {
+      "n": 1976,
+      "tokens": 18665,
+      "chars_per_token": 4.167,
+      "seconds": 0.035
+    }
+  }
+}

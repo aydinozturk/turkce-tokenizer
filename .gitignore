@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+data/
+lm/cache/
+.DS_Store
+.ruff_cache/
+*.pyc
+.env*
+*.bin
+*.idx
+*.dylib
+*.safetensors
+!lm/runs/corpus-ek-73/model.safetensors
+lm/runs/smoke-*/
+lm/runs/*/
+!lm/runs/corpus-ek-73/
+lm/runs/*.log

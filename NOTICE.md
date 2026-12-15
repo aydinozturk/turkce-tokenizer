@@ -1,0 +1,10 @@
+# Lisanslar ve kaynaklar
+
+Aydın ÖZTÜRK tarafından bu projede yayımlanan özgün kod, belgeler ve model ağırlıkları üzerindeki kendisine ait haklar [MIT](LICENSE) kapsamında sunulur. Veri sağlayıcılarının ve diğer hak sahiplerinin koşulları saklıdır.
+
+- **Lemma listesi** — [models/lemmas.json](models/lemmas.json), Boğaziçi Üniversitesi TABILAB ekibinin [UD Turkish BOUN r2.16](https://github.com/UniversalDependencies/UD_Turkish-BOUN/tree/r2.16) eğitim bölümünden üretildi. Kaynak metinler Türkçe Ulusal Derlemi'nden gelir. En az üç harfli alfabetik lemmalar seçildi, tekilleştirildi ve sıralandı. Bu dosya [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ile paylaşılır. Kaynak çalışma Marşan ve diğerleri, [Enhancements to the BOUN Treebank Reflecting the Agglutinative Nature of Turkish](https://arxiv.org/abs/2207.11782).
+- **Eğitim** — [Wikimedia Türkçe Vikipedi](https://huggingface.co/datasets/wikimedia/wikipedia), UD BOUN, [Mogan Turkish Web](https://huggingface.co/datasets/moganai/mogan-turkish-web) ([ODC-By](https://opendatacommons.org/licenses/by/1-0/)), [Türkçe haber başlıkları](https://huggingface.co/datasets/yankihue/turkish-news-categories) ve [2024 haberleri](https://huggingface.co/datasets/denizzhansahin/Turkish_News-2024). Haber kaynaklarının veri kartlarında açık lisans bilgisi görülmedi.
+- **Test** — [UD IMST](https://universaldependencies.org/treebanks/tr_imst/index.html) (CC BY-NC-SA 4.0), [OPUS-100](https://huggingface.co/datasets/Helsinki-NLP/opus-100) ve [CNN](https://huggingface.co/datasets/denizzhansahin/Turkish_News_CNN-News-2024) ek değerlendirme kaynaklarıdır.
+- **Karşılaştırmalar** — [bonur](https://huggingface.co/bonur/gpt2-turkish-tokenizer), [Trendyol](https://huggingface.co/Trendyol/Trendyol-LLM-7b-chat-v1.0) ve tokenizer karşılaştırmasında [tiktoken](https://github.com/openai/tiktoken). Dış tokenizer dosyaları ve eğitim metinleri bu dağıtıma dahil değildir.
+
+[fetch.sh](fetch.sh) kaynak sürümlerini belirtir. Verileri yeniden kullanmadan önce ilgili kaynakların koşullarını inceleyin. Model eğitimden ifadeleri tekrar edebilir. Üretilen metinler doğrulanmış bilgi olarak kullanılmamalıdır.
