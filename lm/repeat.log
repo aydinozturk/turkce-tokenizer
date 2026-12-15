@@ -1,0 +1,84 @@
+train lm/runs/repeat-ek-137
+lm/runs/repeat-ek-137 OK 10985600 10 80.4566879272461
+lm/runs/repeat-ek-137 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-ek-137 dev 1.978561 1.693806
+lm/runs/repeat-ek-137 wiki2 1.974917 1.673814
+lm/runs/repeat-ek-137 imst 2.106275 1.989846
+lm/runs/repeat-ek-137 opus 2.301972 2.160482
+lm/runs/repeat-ek-137 boun 2.002998 1.875624
+lm/runs/repeat-ek-137 cnn 1.582664 1.40433
+lm/runs/repeat-ek-137 256 [132 125]
+train lm/runs/repeat-bpe-137
+lm/runs/repeat-bpe-137 OK 10985600 10 80.39566802978516
+lm/runs/repeat-bpe-137 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-bpe-137 dev 1.982713 1.695256
+lm/runs/repeat-bpe-137 wiki2 1.982311 1.676088
+lm/runs/repeat-bpe-137 imst 2.113326 1.991648
+lm/runs/repeat-bpe-137 opus 2.306314 2.160794
+lm/runs/repeat-bpe-137 boun 2.002817 1.870022
+lm/runs/repeat-bpe-137 cnn 1.581918 1.396997
+lm/runs/repeat-bpe-137 256 [159 162]
+train lm/runs/repeat-bonur-137
+lm/runs/repeat-bonur-137 OK 10985600 10 89.03575897216797
+lm/runs/repeat-bonur-137 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-bonur-137 dev 2.008285 1.696319
+lm/runs/repeat-bonur-137 wiki2 2.007179 1.678894
+lm/runs/repeat-bonur-137 imst 2.122734 2.012912
+lm/runs/repeat-bonur-137 opus 2.318815 2.190645
+lm/runs/repeat-bonur-137 boun 2.011078 1.886591
+lm/runs/repeat-bonur-137 cnn 1.596059 1.398954
+lm/runs/repeat-bonur-137 256 [126 123]
+train lm/runs/repeat-min-137
+lm/runs/repeat-min-137 OK 10985600 10 81.88265991210938
+lm/runs/repeat-min-137 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-min-137 dev 1.974111 1.693033
+lm/runs/repeat-min-137 wiki2 1.971274 1.674746
+lm/runs/repeat-min-137 imst 2.120125 2.005249
+lm/runs/repeat-min-137 opus 2.312809 2.171918
+lm/runs/repeat-min-137 boun 2.005496 1.879837
+lm/runs/repeat-min-137 cnn 1.567129 1.396222
+lm/runs/repeat-min-137 256 [143 130]
+train lm/runs/repeat-ek-911
+lm/runs/repeat-ek-911 OK 10985600 10 81.7825927734375
+lm/runs/repeat-ek-911 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-ek-911 dev 1.977711 1.694467
+lm/runs/repeat-ek-911 wiki2 1.974645 1.674833
+lm/runs/repeat-ek-911 imst 2.108572 1.991083
+lm/runs/repeat-ek-911 opus 2.298954 2.157598
+lm/runs/repeat-ek-911 boun 2.004271 1.875429
+lm/runs/repeat-ek-911 cnn 1.585998 1.406366
+lm/runs/repeat-ek-911 256 [156 158]
+train lm/runs/repeat-bpe-911
+lm/runs/repeat-bpe-911 OK 10985600 10 80.58901977539062
+lm/runs/repeat-bpe-911 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-bpe-911 dev 2.000616 1.703334
+lm/runs/repeat-bpe-911 wiki2 1.999624 1.683953
+lm/runs/repeat-bpe-911 imst 2.131816 2.004569
+lm/runs/repeat-bpe-911 opus 2.318736 2.166083
+lm/runs/repeat-bpe-911 boun 2.019846 1.880023
+lm/runs/repeat-bpe-911 cnn 1.586489 1.397547
+lm/runs/repeat-bpe-911 256 [144 149]
+train lm/runs/repeat-bonur-911
+lm/runs/repeat-bonur-911 OK 10985600 10 89.06909942626953
+lm/runs/repeat-bonur-911 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-bonur-911 dev 2.017575 1.703125
+lm/runs/repeat-bonur-911 wiki2 2.01686 1.686075
+lm/runs/repeat-bonur-911 imst 2.13744 2.023426
+lm/runs/repeat-bonur-911 opus 2.32487 2.195922
+lm/runs/repeat-bonur-911 boun 2.021199 1.893711
+lm/runs/repeat-bonur-911 cnn 1.602152 1.404709
+lm/runs/repeat-bonur-911 256 [154 150]
+train lm/runs/repeat-min-911
+lm/runs/repeat-min-911 OK 10985600 10 81.97276306152344
+lm/runs/repeat-min-911 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/repeat-min-911 dev 1.977506 1.694048
+lm/runs/repeat-min-911 wiki2 1.974704 1.676071
+lm/runs/repeat-min-911 imst 2.141736 2.018089
+lm/runs/repeat-min-911 opus 2.339134 2.18936
+lm/runs/repeat-min-911 boun 2.021454 1.889345
+lm/runs/repeat-min-911 cnn 1.583521 1.406556
+lm/runs/repeat-min-911 256 [188 182]
+ek [1.9927188000398661, 1.8200745729600534, 0.5885416666666666, 0.5729166666666666]
+bpe [2.007135252511319, 1.8246133341282855, 0.53515625, 0.54296875]
+bonur [2.01099981917054, 1.8329203444581408, 0.5716145833333334, 0.5703125]
+min [2.0032699245097487, 1.8301351282546623, 0.6119791666666666, 0.5846354166666666]

@@ -1,0 +1,37 @@
+candidate,reference,percent,low95,high95
+corpus-bpe-73,corpus-bpe-73,0.0,0.0,0.0
+corpus-bpe-73,corpus-bpe-73 + bellek,-11.6252,-11.9883,-11.3009
+corpus-bpe-73,corpus-ek-73,-0.841,-0.9863,-0.7028
+corpus-bpe-73,corpus-ek-73 + bellek,-12.0564,-12.4433,-11.7062
+corpus-bpe-73,corpus-min-73,-0.9502,-1.0968,-0.806
+corpus-bpe-73,corpus-min-73 + bellek,-11.9267,-12.3063,-11.5813
+corpus-bpe-73 + bellek,corpus-bpe-73,10.4145,10.1535,10.705
+corpus-bpe-73 + bellek,corpus-bpe-73 + bellek,0.0,0.0,0.0
+corpus-bpe-73 + bellek,corpus-ek-73,9.6611,9.3869,9.9574
+corpus-bpe-73 + bellek,corpus-ek-73 + bellek,-0.3863,-0.4965,-0.2733
+corpus-bpe-73 + bellek,corpus-min-73,9.5632,9.2808,9.859
+corpus-bpe-73 + bellek,corpus-min-73 + bellek,-0.2701,-0.3897,-0.157
+corpus-ek-73,corpus-bpe-73,0.834,0.6979,0.9766
+corpus-ek-73,corpus-bpe-73 + bellek,-10.6942,-11.0586,-10.3593
+corpus-ek-73,corpus-ek-73,0.0,0.0,0.0
+corpus-ek-73,corpus-ek-73 + bellek,-11.1219,-11.4602,-10.8039
+corpus-ek-73,corpus-min-73,-0.1083,-0.2182,0.0059
+corpus-ek-73,corpus-min-73 + bellek,-10.9932,-11.349,-10.6534
+corpus-ek-73 + bellek,corpus-bpe-73,10.7592,10.4795,11.0663
+corpus-ek-73 + bellek,corpus-bpe-73 + bellek,0.3849,0.2725,0.494
+corpus-ek-73 + bellek,corpus-ek-73,10.0087,9.7505,10.2819
+corpus-ek-73 + bellek,corpus-ek-73 + bellek,0.0,0.0,0.0
+corpus-ek-73 + bellek,corpus-min-73,9.9113,9.6399,10.2035
+corpus-ek-73 + bellek,corpus-min-73 + bellek,0.1158,0.0247,0.2056
+corpus-min-73,corpus-bpe-73,0.9413,0.7995,1.0849
+corpus-min-73,corpus-bpe-73 + bellek,-10.5745,-10.9373,-10.2303
+corpus-min-73,corpus-ek-73,0.1082,-0.0059,0.2177
+corpus-min-73,corpus-ek-73 + bellek,-11.0017,-11.363,-10.6683
+corpus-min-73,corpus-min-73,0.0,0.0,0.0
+corpus-min-73,corpus-min-73 + bellek,-10.8731,-11.2175,-10.5534
+corpus-min-73 + bellek,corpus-bpe-73,10.6558,10.3793,10.9578
+corpus-min-73 + bellek,corpus-bpe-73 + bellek,0.2694,0.1567,0.3882
+corpus-min-73 + bellek,corpus-ek-73,9.9044,9.6277,10.1922
+corpus-min-73 + bellek,corpus-ek-73 + bellek,-0.1159,-0.206,-0.0247
+corpus-min-73 + bellek,corpus-min-73,9.8068,9.546,10.0861
+corpus-min-73 + bellek,corpus-min-73 + bellek,0.0,0.0,0.0

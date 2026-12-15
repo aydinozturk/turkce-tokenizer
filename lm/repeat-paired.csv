@@ -1,0 +1,257 @@
+candidate,reference,percent,low95,high95
+repeat-bonur-137,repeat-bonur-137,0.0,0.0,0.0
+repeat-bonur-137,repeat-bonur-137 + bellek,-9.6844,-9.983,-9.4129
+repeat-bonur-137,repeat-bonur-911,0.4618,0.3916,0.5316
+repeat-bonur-137,repeat-bonur-911 + bellek,-9.2572,-9.5709,-8.9749
+repeat-bonur-137,repeat-bpe-137,-0.6927,-0.8341,-0.5512
+repeat-bonur-137,repeat-bpe-137 + bellek,-10.5581,-10.8756,-10.2679
+repeat-bonur-137,repeat-bpe-911,0.0064,-0.1326,0.1437
+repeat-bonur-137,repeat-bpe-911 + bellek,-10.1147,-10.4357,-9.823
+repeat-bonur-137,repeat-ek-137,-0.8731,-1.0304,-0.7204
+repeat-bonur-137,repeat-ek-137 + bellek,-10.4543,-10.7891,-10.1498
+repeat-bonur-137,repeat-ek-911,-0.8365,-0.9908,-0.6844
+repeat-bonur-137,repeat-ek-911 + bellek,-10.4396,-10.7676,-10.1442
+repeat-bonur-137,repeat-min-137,-0.7921,-0.9604,-0.6389
+repeat-bonur-137,repeat-min-137 + bellek,-10.1654,-10.4942,-9.8618
+repeat-bonur-137,repeat-min-911,0.0466,-0.1157,0.2001
+repeat-bonur-137,repeat-min-911 + bellek,-9.5479,-9.8768,-9.2474
+repeat-bonur-137 + bellek,repeat-bonur-137,8.8294,8.6031,9.0769
+repeat-bonur-137 + bellek,repeat-bonur-137 + bellek,0.0,0.0,0.0
+repeat-bonur-137 + bellek,repeat-bonur-911,9.2504,9.0154,9.5057
+repeat-bonur-137 + bellek,repeat-bonur-911 + bellek,0.3895,0.329,0.4476
+repeat-bonur-137 + bellek,repeat-bpe-137,8.1978,7.9489,8.4641
+repeat-bonur-137 + bellek,repeat-bpe-137 + bellek,-0.7965,-0.9017,-0.6931
+repeat-bonur-137 + bellek,repeat-bpe-911,8.8352,8.5848,9.1045
+repeat-bonur-137 + bellek,repeat-bpe-911 + bellek,-0.3923,-0.4971,-0.2856
+repeat-bonur-137 + bellek,repeat-ek-137,8.0333,7.7783,8.3033
+repeat-bonur-137 + bellek,repeat-ek-137 + bellek,-0.7019,-0.8229,-0.5803
+repeat-bonur-137 + bellek,repeat-ek-911,8.0667,7.8076,8.3355
+repeat-bonur-137 + bellek,repeat-ek-911 + bellek,-0.6885,-0.8108,-0.5672
+repeat-bonur-137 + bellek,repeat-min-137,8.1072,7.8592,8.3798
+repeat-bonur-137 + bellek,repeat-min-137 + bellek,-0.4385,-0.5639,-0.316
+repeat-bonur-137 + bellek,repeat-min-911,8.8718,8.6137,9.1368
+repeat-bonur-137 + bellek,repeat-min-911 + bellek,0.1245,-0.0017,0.2459
+repeat-bonur-911,repeat-bonur-137,-0.464,-0.5345,-0.3931
+repeat-bonur-911,repeat-bonur-137 + bellek,-10.1933,-10.5042,-9.9087
+repeat-bonur-911,repeat-bonur-911,0.0,0.0,0.0
+repeat-bonur-911,repeat-bonur-911 + bellek,-9.7641,-10.0687,-9.4897
+repeat-bonur-911,repeat-bpe-137,-1.1599,-1.3007,-1.0204
+repeat-bonur-911,repeat-bpe-137 + bellek,-11.071,-11.3884,-10.7768
+repeat-bonur-911,repeat-bpe-911,-0.4575,-0.595,-0.3159
+repeat-bonur-911,repeat-bpe-911 + bellek,-10.6256,-10.9411,-10.3313
+repeat-bonur-911,repeat-ek-137,-1.3411,-1.4948,-1.1907
+repeat-bonur-911,repeat-ek-137 + bellek,-10.9668,-11.2915,-10.6719
+repeat-bonur-911,repeat-ek-911,-1.3044,-1.4534,-1.1532
+repeat-bonur-911,repeat-ek-911 + bellek,-10.952,-11.2781,-10.6534
+repeat-bonur-911,repeat-min-137,-1.2598,-1.4198,-1.1008
+repeat-bonur-911,repeat-min-137 + bellek,-10.6765,-10.9993,-10.3719
+repeat-bonur-911,repeat-min-911,-0.4172,-0.5745,-0.2655
+repeat-bonur-911,repeat-min-911 + bellek,-10.0562,-10.3785,-9.7471
+repeat-bonur-911 + bellek,repeat-bonur-137,8.4729,8.2358,8.7349
+repeat-bonur-911 + bellek,repeat-bonur-137 + bellek,-0.391,-0.4496,-0.3301
+repeat-bonur-911 + bellek,repeat-bonur-911,8.8956,8.6672,9.1476
+repeat-bonur-911 + bellek,repeat-bonur-911 + bellek,0.0,0.0,0.0
+repeat-bonur-911 + bellek,repeat-bpe-137,7.8389,7.5909,8.1069
+repeat-bonur-911 + bellek,repeat-bpe-137 + bellek,-1.1906,-1.2965,-1.0872
+repeat-bonur-911 + bellek,repeat-bpe-911,8.4788,8.2275,8.7441
+repeat-bonur-911 + bellek,repeat-bpe-911 + bellek,-0.7848,-0.89,-0.6769
+repeat-bonur-911 + bellek,repeat-ek-137,7.6737,7.42,7.9493
+repeat-bonur-911 + bellek,repeat-ek-137 + bellek,-1.0956,-1.2122,-0.9791
+repeat-bonur-911 + bellek,repeat-ek-911,7.7072,7.4542,7.9755
+repeat-bonur-911 + bellek,repeat-ek-911 + bellek,-1.0822,-1.1998,-0.9636
+repeat-bonur-911 + bellek,repeat-min-137,7.7479,7.496,8.0205
+repeat-bonur-911 + bellek,repeat-min-137 + bellek,-0.8312,-0.9573,-0.7076
+repeat-bonur-911 + bellek,repeat-min-911,8.5155,8.2618,8.784
+repeat-bonur-911 + bellek,repeat-min-911 + bellek,-0.266,-0.3907,-0.1481
+repeat-bpe-137,repeat-bonur-137,0.688,0.5482,0.8272
+repeat-bpe-137,repeat-bonur-137 + bellek,-8.9299,-9.2467,-8.6353
+repeat-bpe-137,repeat-bonur-911,1.1466,1.0101,1.284
+repeat-bpe-137,repeat-bonur-911 + bellek,-8.5056,-8.8222,-8.2144
+repeat-bpe-137,repeat-bpe-137,0.0,0.0,0.0
+repeat-bpe-137,repeat-bpe-137 + bellek,-9.7975,-10.0935,-9.5285
+repeat-bpe-137,repeat-bpe-911,0.6943,0.6268,0.7619
+repeat-bpe-137,repeat-bpe-911 + bellek,-9.3571,-9.6587,-9.0829
+repeat-bpe-137,repeat-ek-137,-0.1792,-0.2911,-0.0685
+repeat-bpe-137,repeat-ek-137 + bellek,-9.6944,-10.013,-9.4089
+repeat-bpe-137,repeat-ek-911,-0.1428,-0.2543,-0.0301
+repeat-bpe-137,repeat-ek-911 + bellek,-9.6798,-9.9993,-9.3901
+repeat-bpe-137,repeat-min-137,-0.0987,-0.2217,0.0211
+repeat-bpe-137,repeat-min-137 + bellek,-9.4075,-9.7216,-9.1221
+repeat-bpe-137,repeat-min-911,0.7342,0.6059,0.8489
+repeat-bpe-137,repeat-min-911 + bellek,-8.7943,-9.1104,-8.5053
+repeat-bpe-137 + bellek,repeat-bonur-137,9.5498,9.3118,9.8089
+repeat-bpe-137 + bellek,repeat-bonur-137 + bellek,0.7902,0.6883,0.8936
+repeat-bpe-137 + bellek,repeat-bonur-911,9.9675,9.7284,10.224
+repeat-bpe-137 + bellek,repeat-bonur-911 + bellek,1.1766,1.0755,1.2799
+repeat-bpe-137 + bellek,repeat-bpe-137,8.9232,8.6996,9.1681
+repeat-bpe-137 + bellek,repeat-bpe-137 + bellek,0.0,0.0,0.0
+repeat-bpe-137 + bellek,repeat-bpe-911,9.5556,9.327,9.8066
+repeat-bpe-137 + bellek,repeat-bpe-911 + bellek,0.4011,0.3435,0.4553
+repeat-bpe-137 + bellek,repeat-ek-137,8.7601,8.5208,9.0161
+repeat-bpe-137 + bellek,repeat-ek-137 + bellek,0.0939,-0.0027,0.1879
+repeat-bpe-137 + bellek,repeat-ek-911,8.7932,8.5585,9.0495
+repeat-bpe-137 + bellek,repeat-ek-911 + bellek,0.1072,0.0098,0.2039
+repeat-bpe-137 + bellek,repeat-min-137,8.8333,8.5926,9.0934
+repeat-bpe-137 + bellek,repeat-min-137 + bellek,0.3552,0.2505,0.4579
+repeat-bpe-137 + bellek,repeat-min-911,9.5919,9.3527,9.8488
+repeat-bpe-137 + bellek,repeat-min-911 + bellek,0.9137,0.8049,1.0182
+repeat-bpe-911,repeat-bonur-137,-0.0064,-0.1439,0.1324
+repeat-bpe-911,repeat-bonur-137 + bellek,-9.6915,-10.0164,-9.391
+repeat-bpe-911,repeat-bonur-911,0.4554,0.3149,0.5915
+repeat-bpe-911,repeat-bonur-911 + bellek,-9.2643,-9.582,-8.9651
+repeat-bpe-911,repeat-bpe-137,-0.6992,-0.7678,-0.6308
+repeat-bpe-911,repeat-bpe-137 + bellek,-10.5652,-10.8728,-10.2864
+repeat-bpe-911,repeat-bpe-911,0.0,0.0,0.0
+repeat-bpe-911,repeat-bpe-911 + bellek,-10.1217,-10.4255,-9.8459
+repeat-bpe-911,repeat-ek-137,-0.8796,-0.9917,-0.7599
+repeat-bpe-911,repeat-ek-137 + bellek,-10.4614,-10.7777,-10.1587
+repeat-bpe-911,repeat-ek-911,-0.843,-0.9549,-0.7305
+repeat-bpe-911,repeat-ek-911 + bellek,-10.4467,-10.7693,-10.1523
+repeat-bpe-911,repeat-min-137,-0.7986,-0.9182,-0.6787
+repeat-bpe-911,repeat-min-137 + bellek,-10.1725,-10.5009,-9.8802
+repeat-bpe-911,repeat-min-911,0.0401,-0.0796,0.1576
+repeat-bpe-911,repeat-min-911 + bellek,-9.555,-9.8741,-9.2533
+repeat-bpe-911 + bellek,repeat-bonur-137,9.1856,8.9444,9.4496
+repeat-bpe-911 + bellek,repeat-bonur-137 + bellek,0.3907,0.2848,0.4946
+repeat-bpe-911 + bellek,repeat-bonur-911,9.605,9.3639,9.8621
+repeat-bpe-911 + bellek,repeat-bonur-911 + bellek,0.7787,0.6724,0.8822
+repeat-bpe-911 + bellek,repeat-bpe-137,8.5565,8.3266,8.808
+repeat-bpe-911 + bellek,repeat-bpe-137 + bellek,-0.4027,-0.4574,-0.3447
+repeat-bpe-911 + bellek,repeat-bpe-911,9.1914,8.9634,9.4412
+repeat-bpe-911 + bellek,repeat-bpe-911 + bellek,0.0,0.0,0.0
+repeat-bpe-911 + bellek,repeat-ek-137,8.3927,8.1485,8.6507
+repeat-bpe-911 + bellek,repeat-ek-137 + bellek,-0.3084,-0.4057,-0.2054
+repeat-bpe-911 + bellek,repeat-ek-911,8.4259,8.1857,8.6848
+repeat-bpe-911 + bellek,repeat-ek-911 + bellek,-0.2951,-0.392,-0.1939
+repeat-bpe-911 + bellek,repeat-min-137,8.4662,8.2217,8.7286
+repeat-bpe-911 + bellek,repeat-min-137 + bellek,-0.0461,-0.1539,0.0604
+repeat-bpe-911 + bellek,repeat-min-911,9.2279,8.9866,9.4879
+repeat-bpe-911 + bellek,repeat-min-911 + bellek,0.5147,0.4078,0.6226
+repeat-ek-137,repeat-bonur-137,0.8656,0.7153,1.0199
+repeat-ek-137,repeat-bonur-137 + bellek,-8.735,-9.0552,-8.4344
+repeat-ek-137,repeat-bonur-911,1.3234,1.1766,1.4728
+repeat-ek-137,repeat-bonur-911 + bellek,-8.3116,-8.6358,-8.0147
+repeat-ek-137,repeat-bpe-137,0.1788,0.0685,0.2902
+repeat-ek-137,repeat-bpe-137 + bellek,-9.6011,-9.9096,-9.3144
+repeat-ek-137,repeat-bpe-911,0.8719,0.7542,0.982
+repeat-ek-137,repeat-bpe-911 + bellek,-9.1616,-9.4699,-8.8713
+repeat-ek-137,repeat-ek-137,0.0,0.0,0.0
+repeat-ek-137,repeat-ek-137 + bellek,-9.4983,-9.801,-9.225
+repeat-ek-137,repeat-ek-911,0.0363,-0.0293,0.1061
+repeat-ek-137,repeat-ek-911 + bellek,-9.4837,-9.7828,-9.2053
+repeat-ek-137,repeat-min-137,0.0803,-0.0109,0.1691
+repeat-ek-137,repeat-min-137 + bellek,-9.2118,-9.5125,-8.9273
+repeat-ek-137,repeat-min-911,0.9117,0.8192,1.0012
+repeat-ek-137,repeat-min-911 + bellek,-8.5997,-8.9086,-8.3179
+repeat-ek-137 + bellek,repeat-bonur-137,9.4648,9.2146,9.7384
+repeat-ek-137 + bellek,repeat-bonur-137 + bellek,0.697,0.577,0.8162
+repeat-ek-137 + bellek,repeat-bonur-911,9.8829,9.6428,10.1459
+repeat-ek-137 + bellek,repeat-bonur-911 + bellek,1.0838,0.9696,1.1976
+repeat-ek-137 + bellek,repeat-bpe-137,8.8377,8.5997,9.1017
+repeat-ek-137 + bellek,repeat-bpe-137 + bellek,-0.094,-0.1883,0.0027
+repeat-ek-137 + bellek,repeat-bpe-911,9.4706,9.2219,9.7291
+repeat-ek-137 + bellek,repeat-bpe-911 + bellek,0.3075,0.205,0.4041
+repeat-ek-137 + bellek,repeat-ek-137,8.6743,8.4459,8.9261
+repeat-ek-137 + bellek,repeat-ek-137 + bellek,0.0,0.0,0.0
+repeat-ek-137 + bellek,repeat-ek-911,8.7075,8.4752,8.9587
+repeat-ek-137 + bellek,repeat-ek-911 + bellek,0.0133,-0.0423,0.0689
+repeat-ek-137 + bellek,repeat-min-137,8.7476,8.5137,9.0076
+repeat-ek-137 + bellek,repeat-min-137 + bellek,0.2616,0.1819,0.3398
+repeat-ek-137 + bellek,repeat-min-911,9.507,9.2741,9.7601
+repeat-ek-137 + bellek,repeat-min-911 + bellek,0.8206,0.7406,0.8988
+repeat-ek-911,repeat-bonur-137,0.8296,0.6797,0.9811
+repeat-ek-911,repeat-bonur-137 + bellek,-8.7745,-9.0935,-8.4689
+repeat-ek-911,repeat-bonur-911,1.2876,1.1401,1.4326
+repeat-ek-911,repeat-bonur-911 + bellek,-8.3508,-8.6667,-8.0546
+repeat-ek-911,repeat-bpe-137,0.1426,0.0301,0.2537
+repeat-ek-911,repeat-bpe-137 + bellek,-9.6409,-9.9499,-9.3595
+repeat-ek-911,repeat-bpe-911,0.836,0.7252,0.9458
+repeat-ek-911,repeat-bpe-911 + bellek,-9.2012,-9.5108,-8.9155
+repeat-ek-911,repeat-ek-137,-0.0363,-0.1062,0.0292
+repeat-ek-911,repeat-ek-137 + bellek,-9.538,-9.8403,-9.26
+repeat-ek-911,repeat-ek-911,0.0,0.0,0.0
+repeat-ek-911,repeat-ek-911 + bellek,-9.5234,-9.8229,-9.2532
+repeat-ek-911,repeat-min-137,0.044,-0.0459,0.1359
+repeat-ek-911,repeat-min-137 + bellek,-9.2514,-9.5535,-8.9691
+repeat-ek-911,repeat-min-911,0.8758,0.7865,0.9635
+repeat-ek-911,repeat-min-911 + bellek,-8.6391,-8.943,-8.3555
+repeat-ek-911 + bellek,repeat-bonur-137,9.4528,9.2099,9.7209
+repeat-ek-911 + bellek,repeat-bonur-137 + bellek,0.6838,0.564,0.8042
+repeat-ek-911 + bellek,repeat-bonur-911,9.8709,9.6278,10.1351
+repeat-ek-911 + bellek,repeat-bonur-911 + bellek,1.0706,0.9544,1.1856
+repeat-ek-911 + bellek,repeat-bpe-137,8.8255,8.584,9.0903
+repeat-ek-911 + bellek,repeat-bpe-137 + bellek,-0.1073,-0.2043,-0.0098
+repeat-ek-911 + bellek,repeat-bpe-911,9.4586,9.2166,9.7223
+repeat-ek-911 + bellek,repeat-bpe-911 + bellek,0.2942,0.1936,0.3905
+repeat-ek-911 + bellek,repeat-ek-137,8.6622,8.4294,8.9111
+repeat-ek-911 + bellek,repeat-ek-137 + bellek,-0.0133,-0.069,0.0422
+repeat-ek-911 + bellek,repeat-ek-911,8.6953,8.4695,8.9443
+repeat-ek-911 + bellek,repeat-ek-911 + bellek,0.0,0.0,0.0
+repeat-ek-911 + bellek,repeat-min-137,8.7355,8.497,8.9977
+repeat-ek-911 + bellek,repeat-min-137 + bellek,0.2483,0.1662,0.3294
+repeat-ek-911 + bellek,repeat-min-911,9.4949,9.2609,9.7476
+repeat-ek-911 + bellek,repeat-min-911 + bellek,0.8074,0.7252,0.8852
+repeat-min-137,repeat-bonur-137,0.7859,0.6348,0.9513
+repeat-min-137,repeat-bonur-137 + bellek,-8.8224,-9.1462,-8.5296
+repeat-min-137,repeat-bonur-911,1.2441,1.0888,1.3999
+repeat-min-137,repeat-bonur-911 + bellek,-8.3986,-8.7198,-8.1035
+repeat-min-137,repeat-bpe-137,0.0986,-0.0211,0.2213
+repeat-min-137,repeat-bpe-137 + bellek,-9.6892,-10.003,-9.4004
+repeat-min-137,repeat-bpe-911,0.7923,0.6741,0.9099
+repeat-min-137,repeat-bpe-911 + bellek,-9.2493,-9.5633,-8.9582
+repeat-min-137,repeat-ek-137,-0.0803,-0.1694,0.0109
+repeat-min-137,repeat-ek-137 + bellek,-9.5862,-9.8993,-9.3059
+repeat-min-137,repeat-ek-911,-0.044,-0.136,0.0459
+repeat-min-137,repeat-ek-911 + bellek,-9.5716,-9.8873,-9.2861
+repeat-min-137,repeat-min-137,0.0,0.0,0.0
+repeat-min-137,repeat-min-137 + bellek,-9.2996,-9.5923,-9.0305
+repeat-min-137,repeat-min-911,0.8321,0.7629,0.903
+repeat-min-137,repeat-min-911 + bellek,-8.687,-8.9888,-8.4101
+repeat-min-137 + bellek,repeat-bonur-137,9.2274,8.9766,9.4975
+repeat-min-137 + bellek,repeat-bonur-137 + bellek,0.4366,0.315,0.5608
+repeat-min-137 + bellek,repeat-bonur-911,9.6466,9.3973,9.9094
+repeat-min-137 + bellek,repeat-bonur-911 + bellek,0.8243,0.7026,0.9482
+repeat-min-137 + bellek,repeat-bpe-137,8.5986,8.3595,8.8602
+repeat-min-137 + bellek,repeat-bpe-137 + bellek,-0.3565,-0.46,-0.2511
+repeat-min-137 + bellek,repeat-bpe-911,9.2332,8.9918,9.503
+repeat-min-137 + bellek,repeat-bpe-911 + bellek,0.046,-0.0604,0.1536
+repeat-min-137 + bellek,repeat-ek-137,8.4348,8.1957,8.6862
+repeat-min-137 + bellek,repeat-ek-137 + bellek,-0.2623,-0.3409,-0.1822
+repeat-min-137 + bellek,repeat-ek-911,8.468,8.2309,8.7204
+repeat-min-137 + bellek,repeat-ek-911 + bellek,-0.2489,-0.3305,-0.1665
+repeat-min-137 + bellek,repeat-min-137,8.5083,8.2826,8.7527
+repeat-min-137 + bellek,repeat-min-137 + bellek,0.0,0.0,0.0
+repeat-min-137 + bellek,repeat-min-911,9.2697,9.0396,9.5109
+repeat-min-137 + bellek,repeat-min-911 + bellek,0.5605,0.5009,0.6223
+repeat-min-911,repeat-bonur-137,-0.0466,-0.2005,0.1156
+repeat-min-911,repeat-bonur-137 + bellek,-9.7355,-10.0555,-9.4256
+repeat-min-911,repeat-bonur-911,0.4154,0.2648,0.5712
+repeat-min-911,repeat-bonur-911 + bellek,-9.3081,-9.6298,-9.0058
+repeat-min-911,repeat-bpe-137,-0.7396,-0.8562,-0.6096
+repeat-min-911,repeat-bpe-137 + bellek,-10.6096,-10.9247,-10.3177
+repeat-min-911,repeat-bpe-911,-0.0402,-0.1579,0.0796
+repeat-min-911,repeat-bpe-911 + bellek,-10.166,-10.4825,-9.8739
+repeat-min-911,repeat-ek-137,-0.9201,-1.0114,-0.8259
+repeat-min-911,repeat-ek-137 + bellek,-10.5058,-10.8157,-10.2221
+repeat-min-911,repeat-ek-911,-0.8835,-0.9729,-0.7928
+repeat-min-911,repeat-ek-911 + bellek,-10.491,-10.8003,-10.2061
+repeat-min-911,repeat-min-137,-0.8391,-0.9112,-0.7688
+repeat-min-911,repeat-min-137 + bellek,-10.2167,-10.5106,-9.9379
+repeat-min-911,repeat-min-911,0.0,0.0,0.0
+repeat-min-911,repeat-min-911 + bellek,-9.5989,-9.8892,-9.326
+repeat-min-911 + bellek,repeat-bonur-137,8.7157,8.4646,8.989
+repeat-min-911 + bellek,repeat-bonur-137 + bellek,-0.1246,-0.2465,0.0017
+repeat-min-911 + bellek,repeat-bonur-911,9.1373,8.8814,9.4026
+repeat-min-911 + bellek,repeat-bonur-911 + bellek,0.2653,0.1479,0.3892
+repeat-min-911 + bellek,repeat-bpe-137,8.0834,7.8386,8.3497
+repeat-min-911 + bellek,repeat-bpe-137 + bellek,-0.9221,-1.0287,-0.8114
+repeat-min-911 + bellek,repeat-bpe-911,8.7216,8.4696,8.9867
+repeat-min-911 + bellek,repeat-bpe-911 + bellek,-0.5174,-0.6265,-0.4095
+repeat-min-911 + bellek,repeat-ek-137,7.9187,7.6791,8.1799
+repeat-min-911 + bellek,repeat-ek-137 + bellek,-0.8274,-0.907,-0.7461
+repeat-min-911 + bellek,repeat-ek-911,7.9521,7.7112,8.2089
+repeat-min-911 + bellek,repeat-ek-911 + bellek,-0.814,-0.8931,-0.7305
+repeat-min-911 + bellek,repeat-min-137,7.9926,7.7577,8.2475
+repeat-min-911 + bellek,repeat-min-137 + bellek,-0.5636,-0.6262,-0.5035
+repeat-min-911 + bellek,repeat-min-911,8.7582,8.5304,8.9992
+repeat-min-911 + bellek,repeat-min-911 + bellek,0.0,0.0,0.0

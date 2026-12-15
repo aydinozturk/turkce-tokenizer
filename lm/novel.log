@@ -1,0 +1,7 @@
+{'wiki2': 636, 'imst': 814, 'opus': 1401, 'boun': 860, 'cnn': 496}
+lm/runs/corpus-bpe-73/mem-test.json [1.63766 1.8528  2.01753 1.73868 1.26962] 1.703255
+lm/runs/corpus-bpe-73/test.json [1.84469 1.98583 2.16899 1.87622 1.41112] 1.85737
+lm/runs/corpus-ek-73/mem-test.json [1.6336  1.84373 1.99946 1.73277 1.27562] 1.697035
+lm/runs/corpus-ek-73/test.json [1.83084 1.96818 2.13755 1.86381 1.41188] 1.842451
+lm/runs/corpus-min-73/mem-test.json [1.63426 1.84632 2.00755 1.73774 1.26709] 1.698592
+lm/runs/corpus-min-73/test.json [1.82421 1.97174 2.14285 1.8638  1.39994] 1.84051

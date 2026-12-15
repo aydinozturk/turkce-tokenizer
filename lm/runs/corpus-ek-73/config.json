@@ -1,0 +1,11 @@
+{
+  "key": "ek",
+  "seed": 73,
+  "steps": 10916,
+  "batch": 16,
+  "ctx": 256,
+  "lr": 0.003,
+  "layers": 5,
+  "tag": "corpus",
+  "params": 10985600
+}

@@ -1,0 +1,49 @@
+lm/runs/pilot-bonur-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-bonur-42 dev 2.010557 1.69662
+lm/runs/pilot-bonur-42 wiki2 2.011776 1.680556
+lm/runs/pilot-bonur-42 imst 2.10709 1.99863
+lm/runs/pilot-bonur-42 opus 2.291605 2.167964
+lm/runs/pilot-bonur-42 boun 2.000144 1.876781
+lm/runs/pilot-bonur-42 cnn 1.595997 1.398035
+lm/runs/pilot-bpe-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-bpe-42 dev 1.997512 1.700946
+lm/runs/pilot-bpe-42 wiki2 1.996523 1.682079
+lm/runs/pilot-bpe-42 imst 2.13289 2.006617
+lm/runs/pilot-bpe-42 opus 2.321484 2.169825
+lm/runs/pilot-bpe-42 boun 2.021203 1.881399
+lm/runs/pilot-bpe-42 cnn 1.591733 1.401557
+lm/runs/pilot-ek-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-ek-42 dev 1.977784 1.69305
+lm/runs/pilot-ek-42 wiki2 1.973403 1.673853
+lm/runs/pilot-ek-42 imst 2.099577 1.985576
+lm/runs/pilot-ek-42 opus 2.296089 2.156441
+lm/runs/pilot-ek-42 boun 1.998109 1.872277
+lm/runs/pilot-ek-42 cnn 1.582338 1.403568
+lm/runs/pilot-ek16-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-ek16-42 dev 2.055313 1.704744
+lm/runs/pilot-ek16-42 wiki2 2.052343 1.686785
+lm/runs/pilot-ek16-42 imst 2.137478 1.983693
+lm/runs/pilot-ek16-42 opus 2.326901 2.157373
+lm/runs/pilot-ek16-42 boun 2.043584 1.876481
+lm/runs/pilot-ek16-42 cnn 1.631585 1.40467
+lm/runs/pilot-ek8-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-ek8-42 dev 2.174588 1.740545
+lm/runs/pilot-ek8-42 wiki2 2.175777 1.726696
+lm/runs/pilot-ek8-42 imst 2.217055 2.025148
+lm/runs/pilot-ek8-42 opus 2.420531 2.196505
+lm/runs/pilot-ek8-42 boun 2.119212 1.902295
+lm/runs/pilot-ek8-42 cnn 1.715072 1.424436
+lm/runs/pilot-min-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-min-42 dev 1.981938 1.694927
+lm/runs/pilot-min-42 wiki2 1.979106 1.677306
+lm/runs/pilot-min-42 imst 2.125309 2.008314
+lm/runs/pilot-min-42 opus 2.315053 2.172674
+lm/runs/pilot-min-42 boun 2.011872 1.883182
+lm/runs/pilot-min-42 cnn 1.580326 1.403157
+lm/runs/pilot-trend-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-trend-42 dev 2.091899 1.754002
+lm/runs/pilot-trend-42 wiki2 2.096793 1.740346
+lm/runs/pilot-trend-42 imst 2.14823 2.008049
+lm/runs/pilot-trend-42 opus 2.339401 2.18402
+lm/runs/pilot-trend-42 boun 2.05016 1.89087
+lm/runs/pilot-trend-42 cnn 1.658652 1.419902

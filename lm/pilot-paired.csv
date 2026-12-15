@@ -1,0 +1,197 @@
+candidate,reference,percent,low95,high95
+pilot-bonur-42,pilot-bonur-42,0.0,0.0,0.0
+pilot-bonur-42,pilot-bonur-42 + bellek,-9.698,-10.0061,-9.4224
+pilot-bonur-42,pilot-bpe-42,0.5686,0.4268,0.7085
+pilot-bonur-42,pilot-bpe-42 + bellek,-9.4639,-9.7829,-9.1745
+pilot-bonur-42,pilot-ek-42,-0.5739,-0.7283,-0.4287
+pilot-bonur-42,pilot-ek-42 + bellek,-10.063,-10.3959,-9.7525
+pilot-bonur-42,pilot-ek16-42,1.8179,1.6365,2.0105
+pilot-bonur-42,pilot-ek16-42 + bellek,-9.8541,-10.187,-9.5263
+pilot-bonur-42,pilot-ek8-42,6.0204,5.8307,6.2114
+pilot-bonur-42,pilot-ek8-42 + bellek,-7.8871,-8.2038,-7.5738
+pilot-bonur-42,pilot-min-42,0.0505,-0.1142,0.2063
+pilot-bonur-42,pilot-min-42 + bellek,-9.4261,-9.7647,-9.1268
+pilot-bonur-42,pilot-trend-42,2.7846,2.5968,2.9737
+pilot-bonur-42,pilot-trend-42 + bellek,-8.2593,-8.5732,-7.9474
+pilot-bonur-42 + bellek,pilot-bonur-42,8.8406,8.611,9.0959
+pilot-bonur-42 + bellek,pilot-bonur-42 + bellek,0.0,0.0,0.0
+pilot-bonur-42 + bellek,pilot-bpe-42,9.3589,9.1155,9.6233
+pilot-bonur-42 + bellek,pilot-bpe-42 + bellek,0.2134,0.1096,0.3178
+pilot-bonur-42 + bellek,pilot-ek-42,8.3175,8.0649,8.5814
+pilot-bonur-42 + bellek,pilot-ek-42 + bellek,-0.3327,-0.4586,-0.2156
+pilot-bonur-42 + bellek,pilot-ek16-42,10.4978,10.2244,10.8012
+pilot-bonur-42 + bellek,pilot-ek16-42 + bellek,-0.1423,-0.3314,0.0948
+pilot-bonur-42 + bellek,pilot-ek8-42,14.3288,14.0525,14.616
+pilot-bonur-42 + bellek,pilot-ek8-42 + bellek,1.6508,1.4611,1.8619
+pilot-bonur-42 + bellek,pilot-min-42,8.8866,8.6373,9.1477
+pilot-bonur-42 + bellek,pilot-min-42 + bellek,0.2479,0.1234,0.3716
+pilot-bonur-42 + bellek,pilot-trend-42,11.379,11.0969,11.6711
+pilot-bonur-42 + bellek,pilot-trend-42 + bellek,1.3115,1.1147,1.5364
+pilot-bpe-42,pilot-bonur-42,-0.5718,-0.7136,-0.4287
+pilot-bpe-42,pilot-bonur-42 + bellek,-10.3253,-10.648,-10.0298
+pilot-bpe-42,pilot-bpe-42,0.0,0.0,0.0
+pilot-bpe-42,pilot-bpe-42 + bellek,-10.0898,-10.3894,-9.8165
+pilot-bpe-42,pilot-ek-42,-1.149,-1.269,-1.0307
+pilot-bpe-42,pilot-ek-42 + bellek,-10.6924,-11.0211,-10.3912
+pilot-bpe-42,pilot-ek16-42,1.2565,1.0881,1.4353
+pilot-bpe-42,pilot-ek16-42 + bellek,-10.4823,-10.8021,-10.1618
+pilot-bpe-42,pilot-ek8-42,5.483,5.2954,5.6688
+pilot-bpe-42,pilot-ek8-42 + bellek,-8.504,-8.815,-8.2053
+pilot-bpe-42,pilot-min-42,-0.5211,-0.6422,-0.4068
+pilot-bpe-42,pilot-min-42 + bellek,-10.0518,-10.3748,-9.7604
+pilot-bpe-42,pilot-trend-42,2.2287,2.0478,2.4153
+pilot-bpe-42,pilot-trend-42 + bellek,-8.8784,-9.1816,-8.5862
+pilot-bpe-42 + bellek,pilot-bonur-42,8.6457,8.4035,8.9111
+pilot-bpe-42 + bellek,pilot-bonur-42 + bellek,-0.2139,-0.3189,-0.1097
+pilot-bpe-42 + bellek,pilot-bpe-42,9.1651,8.939,9.4116
+pilot-bpe-42 + bellek,pilot-bpe-42 + bellek,0.0,0.0,0.0
+pilot-bpe-42 + bellek,pilot-ek-42,8.1214,7.8814,8.3807
+pilot-bpe-42 + bellek,pilot-ek-42 + bellek,-0.5473,-0.6487,-0.4452
+pilot-bpe-42 + bellek,pilot-ek16-42,10.3064,10.0369,10.6034
+pilot-bpe-42 + bellek,pilot-ek16-42 + bellek,-0.3565,-0.5385,-0.1284
+pilot-bpe-42 + bellek,pilot-ek8-42,14.1456,13.8688,14.4345
+pilot-bpe-42 + bellek,pilot-ek8-42 + bellek,1.4405,1.2552,1.6408
+pilot-bpe-42 + bellek,pilot-min-42,8.6918,8.4468,8.9524
+pilot-bpe-42 + bellek,pilot-min-42 + bellek,0.0345,-0.0702,0.1383
+pilot-bpe-42 + bellek,pilot-trend-42,11.1895,10.9187,11.4819
+pilot-bpe-42 + bellek,pilot-trend-42 + bellek,1.1004,0.9114,1.3152
+pilot-ek-42,pilot-bonur-42,0.5706,0.4269,0.723
+pilot-ek-42,pilot-bonur-42 + bellek,-9.0721,-9.3869,-8.7724
+pilot-ek-42,pilot-bpe-42,1.1359,1.0202,1.2531
+pilot-ek-42,pilot-bpe-42 + bellek,-8.8393,-9.1473,-8.5557
+pilot-ek-42,pilot-ek-42,0.0,0.0,0.0
+pilot-ek-42,pilot-ek-42 + bellek,-9.435,-9.7355,-9.1654
+pilot-ek-42,pilot-ek16-42,2.3781,2.215,2.5562
+pilot-ek-42,pilot-ek16-42 + bellek,-9.2273,-9.5274,-8.9131
+pilot-ek-42,pilot-ek8-42,6.5567,6.3737,6.7437
+pilot-ek-42,pilot-ek8-42 + bellek,-7.2715,-7.5752,-6.966
+pilot-ek-42,pilot-min-42,0.6208,0.5338,0.7119
+pilot-ek-42,pilot-min-42 + bellek,-8.8017,-9.1007,-8.5209
+pilot-ek-42,pilot-trend-42,3.3393,3.163,3.5168
+pilot-ek-42,pilot-trend-42 + bellek,-7.6416,-7.9395,-7.3468
+pilot-ek-42 + bellek,pilot-bonur-42,9.1429,8.8859,9.417
+pilot-ek-42 + bellek,pilot-bonur-42 + bellek,0.3316,0.2152,0.4565
+pilot-ek-42 + bellek,pilot-bpe-42,9.6595,9.4131,9.927
+pilot-ek-42 + bellek,pilot-bpe-42 + bellek,0.5443,0.4432,0.6445
+pilot-ek-42 + bellek,pilot-ek-42,8.6215,8.3959,8.8718
+pilot-ek-42 + bellek,pilot-ek-42 + bellek,0.0,0.0,0.0
+pilot-ek-42 + bellek,pilot-ek16-42,10.7946,10.5194,11.0972
+pilot-ek-42 + bellek,pilot-ek16-42 + bellek,0.1898,0.0032,0.4074
+pilot-ek-42 + bellek,pilot-ek8-42,14.6129,14.3443,14.9009
+pilot-ek-42 + bellek,pilot-ek8-42 + bellek,1.977,1.7889,2.1774
+pilot-ek-42 + bellek,pilot-min-42,9.1888,8.9532,9.4486
+pilot-ek-42 + bellek,pilot-min-42 + bellek,0.5787,0.499,0.6606
+pilot-ek-42 + bellek,pilot-trend-42,11.6729,11.4039,11.9726
+pilot-ek-42 + bellek,pilot-trend-42 + bellek,1.6387,1.4406,1.858
+pilot-ek16-42,pilot-bonur-42,-1.8515,-2.0518,-1.6637
+pilot-ek16-42,pilot-bonur-42 + bellek,-11.7291,-12.1092,-11.3888
+pilot-ek16-42,pilot-bpe-42,-1.2725,-1.4562,-1.1001
+pilot-ek16-42,pilot-bpe-42 + bellek,-11.4906,-11.8611,-11.1567
+pilot-ek16-42,pilot-ek-42,-2.436,-2.6232,-2.2652
+pilot-ek16-42,pilot-ek-42 + bellek,-12.1009,-12.4823,-11.7561
+pilot-ek16-42,pilot-ek16-42,0.0,0.0,0.0
+pilot-ek16-42,pilot-ek16-42 + bellek,-11.8881,-12.1915,-11.5951
+pilot-ek16-42,pilot-ek8-42,4.2803,4.121,4.4307
+pilot-ek16-42,pilot-ek8-42 + bellek,-9.8847,-10.2104,-9.5735
+pilot-ek16-42,pilot-min-42,-1.8001,-1.995,-1.6207
+pilot-ek16-42,pilot-min-42 + bellek,-11.4521,-11.8297,-11.1058
+pilot-ek16-42,pilot-trend-42,0.9846,0.8081,1.1609
+pilot-ek16-42,pilot-trend-42 + bellek,-10.2638,-10.5965,-9.9575
+pilot-ek16-42 + bellek,pilot-bonur-42,8.9702,8.6978,9.2452
+pilot-ek16-42 + bellek,pilot-bonur-42 + bellek,0.1421,-0.0949,0.3303
+pilot-ek16-42 + bellek,pilot-bpe-42,9.4878,9.2244,9.749
+pilot-ek16-42 + bellek,pilot-bpe-42 + bellek,0.3552,0.1283,0.5357
+pilot-ek16-42 + bellek,pilot-ek-42,8.4478,8.1836,8.6986
+pilot-ek16-42 + bellek,pilot-ek-42 + bellek,-0.1901,-0.4091,-0.0032
+pilot-ek16-42 + bellek,pilot-ek16-42,10.625,10.3904,10.8667
+pilot-ek16-42 + bellek,pilot-ek16-42 + bellek,0.0,0.0,0.0
+pilot-ek16-42 + bellek,pilot-ek8-42,14.4506,14.1786,14.7171
+pilot-ek16-42 + bellek,pilot-ek8-42 + bellek,1.7906,1.651,1.9265
+pilot-ek16-42 + bellek,pilot-min-42,9.0161,8.7456,9.2724
+pilot-ek16-42 + bellek,pilot-min-42 + bellek,0.3897,0.1574,0.5777
+pilot-ek16-42 + bellek,pilot-trend-42,11.505,11.236,11.771
+pilot-ek16-42 + bellek,pilot-trend-42 + bellek,1.4517,1.2897,1.6099
+pilot-ek8-42,pilot-bonur-42,-6.4061,-6.6228,-6.1917
+pilot-ek8-42,pilot-bonur-42 + bellek,-16.7254,-17.1179,-16.3501
+pilot-ek8-42,pilot-bpe-42,-5.8011,-6.0095,-5.5915
+pilot-ek8-42,pilot-bpe-42 + bellek,-16.4762,-16.8695,-16.1019
+pilot-ek8-42,pilot-ek-42,-7.0167,-7.2313,-6.8076
+pilot-ek8-42,pilot-ek-42 + bellek,-17.1137,-17.51,-16.7465
+pilot-ek8-42,pilot-ek16-42,-4.4718,-4.6361,-4.2981
+pilot-ek8-42,pilot-ek16-42 + bellek,-16.8915,-17.2569,-16.5211
+pilot-ek8-42,pilot-ek8-42,0.0,0.0,0.0
+pilot-ek8-42,pilot-ek8-42 + bellek,-14.7984,-15.1375,-14.4657
+pilot-ek8-42,pilot-min-42,-6.3524,-6.5652,-6.1355
+pilot-ek8-42,pilot-min-42 + bellek,-16.436,-16.8399,-16.0666
+pilot-ek8-42,pilot-trend-42,-3.4431,-3.6322,-3.2516
+pilot-ek8-42,pilot-trend-42 + bellek,-15.1945,-15.5637,-14.8471
+pilot-ek8-42 + bellek,pilot-bonur-42,7.3105,7.0406,7.5818
+pilot-ek8-42 + bellek,pilot-bonur-42 + bellek,-1.6785,-1.8973,-1.4828
+pilot-ek8-42 + bellek,pilot-bpe-42,7.8375,7.5831,8.1009
+pilot-ek8-42 + bellek,pilot-bpe-42 + bellek,-1.4615,-1.6681,-1.2711
+pilot-ek8-42 + bellek,pilot-ek-42,6.7786,6.5123,7.0418
+pilot-ek8-42 + bellek,pilot-ek-42 + bellek,-2.0168,-2.2258,-1.8215
+pilot-ek8-42 + bellek,pilot-ek16-42,8.9955,8.7371,9.2644
+pilot-ek8-42 + bellek,pilot-ek16-42 + bellek,-1.8232,-1.9643,-1.6787
+pilot-ek8-42 + bellek,pilot-ek8-42,12.8908,12.6376,13.1473
+pilot-ek8-42 + bellek,pilot-ek8-42 + bellek,0.0,0.0,0.0
+pilot-ek8-42 + bellek,pilot-min-42,7.3573,7.0828,7.6273
+pilot-ek8-42 + bellek,pilot-min-42 + bellek,-1.4265,-1.6379,-1.2258
+pilot-ek8-42 + bellek,pilot-trend-42,9.8915,9.6293,10.1682
+pilot-ek8-42 + bellek,pilot-trend-42 + bellek,-0.345,-0.486,-0.1932
+pilot-min-42,pilot-bonur-42,-0.0505,-0.2067,0.114
+pilot-min-42,pilot-bonur-42 + bellek,-9.7534,-10.0687,-9.4539
+pilot-min-42,pilot-bpe-42,0.5184,0.4052,0.6381
+pilot-min-42,pilot-bpe-42 + bellek,-9.5191,-9.8326,-9.2261
+pilot-min-42,pilot-ek-42,-0.6247,-0.7171,-0.5367
+pilot-min-42,pilot-ek-42 + bellek,-10.1186,-10.4345,-9.8336
+pilot-min-42,pilot-ek16-42,1.7683,1.5948,1.956
+pilot-min-42,pilot-ek16-42 + bellek,-9.9096,-10.22,-9.5837
+pilot-min-42,pilot-ek8-42,5.973,5.7808,6.1608
+pilot-min-42,pilot-ek8-42 + bellek,-7.9416,-8.257,-7.6226
+pilot-min-42,pilot-min-42,0.0,0.0,0.0
+pilot-min-42,pilot-min-42 + bellek,-9.4813,-9.7744,-9.2096
+pilot-min-42,pilot-trend-42,2.7355,2.5483,2.9201
+pilot-min-42,pilot-trend-42 + bellek,-8.314,-8.6173,-8.0127
+pilot-min-42 + bellek,pilot-bonur-42,8.6141,8.3635,8.896
+pilot-min-42 + bellek,pilot-bonur-42 + bellek,-0.2485,-0.373,-0.1235
+pilot-min-42 + bellek,pilot-bpe-42,9.1337,8.8925,9.3996
+pilot-min-42 + bellek,pilot-bpe-42 + bellek,-0.0345,-0.1385,0.0702
+pilot-min-42 + bellek,pilot-ek-42,8.0897,7.8519,8.3416
+pilot-min-42 + bellek,pilot-ek-42 + bellek,-0.5821,-0.665,-0.5015
+pilot-min-42 + bellek,pilot-ek16-42,10.2754,9.9957,10.5783
+pilot-min-42 + bellek,pilot-ek16-42 + bellek,-0.3912,-0.5811,-0.1576
+pilot-min-42 + bellek,pilot-ek8-42,14.1159,13.8426,14.4128
+pilot-min-42 + bellek,pilot-ek8-42 + bellek,1.4064,1.2109,1.6115
+pilot-min-42 + bellek,pilot-min-42,8.6602,8.433,8.904
+pilot-min-42 + bellek,pilot-min-42 + bellek,0.0,0.0,0.0
+pilot-min-42 + bellek,pilot-trend-42,11.1588,10.8892,11.4609
+pilot-min-42 + bellek,pilot-trend-42 + bellek,1.0662,0.8658,1.2909
+pilot-trend-42,pilot-bonur-42,-2.8643,-3.0649,-2.666
+pilot-trend-42,pilot-bonur-42 + bellek,-12.8401,-13.2133,-12.482
+pilot-trend-42,pilot-bpe-42,-2.2795,-2.4751,-2.0906
+pilot-trend-42,pilot-bpe-42 + bellek,-12.5993,-12.9713,-12.2571
+pilot-trend-42,pilot-ek-42,-3.4546,-3.645,-3.2664
+pilot-trend-42,pilot-ek-42 + bellek,-13.2156,-13.601,-12.8717
+pilot-trend-42,pilot-ek16-42,-0.9944,-1.1745,-0.8147
+pilot-trend-42,pilot-ek16-42 + bellek,-13.0007,-13.3415,-12.6583
+pilot-trend-42,pilot-ek8-42,3.3285,3.1492,3.5049
+pilot-trend-42,pilot-ek8-42 + bellek,-10.9773,-11.3191,-10.6553
+pilot-trend-42,pilot-min-42,-2.8124,-3.008,-2.615
+pilot-trend-42,pilot-min-42 + bellek,-12.5604,-12.9445,-12.2199
+pilot-trend-42,pilot-trend-42,0.0,0.0,0.0
+pilot-trend-42,pilot-trend-42 + bellek,-11.3602,-11.6517,-11.0755
+pilot-trend-42 + bellek,pilot-bonur-42,7.6292,7.3623,7.8963
+pilot-trend-42 + bellek,pilot-bonur-42 + bellek,-1.3289,-1.5604,-1.1273
+pilot-trend-42 + bellek,pilot-bpe-42,8.1544,7.9072,8.4095
+pilot-trend-42 + bellek,pilot-bpe-42 + bellek,-1.1126,-1.3327,-0.9198
+pilot-trend-42 + bellek,pilot-ek-42,7.0991,6.844,7.3555
+pilot-trend-42 + bellek,pilot-ek-42 + bellek,-1.6661,-1.8931,-1.4617
+pilot-trend-42 + bellek,pilot-ek16-42,9.3084,9.0558,9.5812
+pilot-trend-42 + bellek,pilot-ek16-42 + bellek,-1.4731,-1.6362,-1.3065
+pilot-trend-42 + bellek,pilot-ek8-42,13.1903,12.9277,13.4676
+pilot-trend-42 + bellek,pilot-ek8-42 + bellek,0.3439,0.1929,0.4837
+pilot-trend-42 + bellek,pilot-min-42,7.6758,7.4183,7.9337
+pilot-trend-42 + bellek,pilot-min-42 + bellek,-1.0777,-1.3078,-0.8733
+pilot-trend-42 + bellek,pilot-trend-42,10.2013,9.9712,10.4357
+pilot-trend-42 + bellek,pilot-trend-42 + bellek,0.0,0.0,0.0

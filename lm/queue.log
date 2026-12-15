@@ -1,0 +1,30 @@
+lm/runs/pilot-ek-42 OK 10985600 10 80.50633239746094
+lm/runs/pilot-bpe-42 OK 10985600 10 78.23101043701172
+lm/runs/pilot-bonur-42 OK 10985600 10 89.2656478881836
+lm/runs/pilot-bonur-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-bonur-42 dev 2.010557 1.69662
+lm/runs/pilot-min-42 OK 10985600 10 76.90613555908203
+lm/runs/pilot-min-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-min-42 dev 1.981938 1.694927
+lm/runs/pilot-trend-42 OK 10985600 10 82.06898498535156
+train lm/runs/pilot-ek8-42 2000
+lm/runs/pilot-ek8-42 OK 10985600 11 88.7746810913086
+lm/runs/pilot-ek8-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-ek8-42 dev 2.174588 1.740545
+train lm/runs/pilot-ek16-42 2000
+lm/runs/pilot-ek16-42 OK 10985600 11 82.9773941040039
+lm/runs/pilot-ek16-42 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/pilot-ek16-42 dev 2.055313 1.704744
+development ranking [('ek', np.float64(1.9777842667242465)), ('min', np.float64(1.9819384754796106)), ('bpe', np.float64(1.9975122012153634)), ('bonur', np.float64(2.010556690056486)), ('ek16', np.float64(2.055313325895611)), ('trend', np.float64(2.0918990786508864)), ('ek8', np.float64(2.174588487586897))]
+train lm/runs/corpus-ek-73 10916
+lm/runs/corpus-ek-73 OK 10985600 10 67.4716567993164
+lm/runs/corpus-ek-73 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/corpus-ek-73 dev 1.719418 1.412442
+train lm/runs/corpus-bpe-73 10984
+lm/runs/corpus-bpe-73 OK 10985600 10 67.24121856689453
+lm/runs/corpus-bpe-73 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/corpus-bpe-73 dev 1.727726 1.414495
+train lm/runs/corpus-min-73 10916
+lm/runs/corpus-min-73 OK 10985600 10 67.36380004882812
+lm/runs/corpus-min-73 {'cap': 0.35, 'smooth': 4.0}
+lm/runs/corpus-min-73 dev 1.708547 1.411685
