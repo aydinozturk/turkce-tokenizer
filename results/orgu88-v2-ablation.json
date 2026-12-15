@@ -1,0 +1,104 @@
+{
+  "wiki2": {
+    "bilge": 255930,
+    "bilge_split_dp": 253882,
+    "bilge_global_dp": 253832,
+    "v2_split_dp": 275617,
+    "v2_no_pairs": 230920,
+    "v2": 222415
+  },
+  "imst": {
+    "bilge": 12016,
+    "bilge_split_dp": 11929,
+    "bilge_global_dp": 11929,
+    "v2_split_dp": 12718,
+    "v2_no_pairs": 11215,
+    "v2": 10828
+  },
+  "opus": {
+    "bilge": 17540,
+    "bilge_split_dp": 17358,
+    "bilge_global_dp": 17358,
+    "v2_split_dp": 18714,
+    "v2_no_pairs": 16350,
+    "v2": 15806
+  },
+  "Wiki-Tr-Plus": {
+    "bilge": 180818,
+    "bilge_split_dp": 179287,
+    "bilge_global_dp": 179207,
+    "v2_split_dp": 192370,
+    "v2_no_pairs": 155540,
+    "v2": 148177
+  },
+  "Synthetic-Math": {
+    "bilge": 319995,
+    "bilge_split_dp": 318863,
+    "bilge_global_dp": 318511,
+    "v2_split_dp": 323157,
+    "v2_no_pairs": 262696,
+    "v2": 238233
+  },
+  "Synthetic-Stories": {
+    "bilge": 310227,
+    "bilge_split_dp": 308747,
+    "bilge_global_dp": 308743,
+    "v2_split_dp": 310333,
+    "v2_no_pairs": 253031,
+    "v2": 229181
+  },
+  "Synthetic-Web": {
+    "bilge": 264402,
+    "bilge_split_dp": 263300,
+    "bilge_global_dp": 263279,
+    "v2_split_dp": 271578,
+    "v2_no_pairs": 233711,
+    "v2": 209765
+  },
+  "primary": {
+    "bilge": 285486,
+    "bilge_split_dp": 283169,
+    "bilge_global_dp": 283119,
+    "v2_split_dp": 307049,
+    "v2_no_pairs": 258485,
+    "v2": 249049,
+    "v2_vs_bilge_global_dp": [
+      10.183,
+      9.758,
+      10.574
+    ],
+    "v2_split_dp_vs_bilge_split_dp": [
+      -7.662,
+      -7.956,
+      -7.385
+    ],
+    "v2_vs_v2_no_pairs": [
+      3.487,
+      3.333,
+      3.637
+    ]
+  },
+  "holdout": {
+    "bilge": 1075442,
+    "bilge_split_dp": 1070197,
+    "bilge_global_dp": 1069740,
+    "v2_split_dp": 1097438,
+    "v2_no_pairs": 904978,
+    "v2": 825356,
+    "v2_vs_bilge_global_dp": [
+      22.154,
+      21.922,
+      22.382
+    ],
+    "v2_split_dp_vs_bilge_split_dp": [
+      -3.075,
+      -3.228,
+      -2.928
+    ],
+    "v2_vs_v2_no_pairs": [
+      8.429,
+      8.348,
+      8.514
+    ]
+  }
+}

@@ -6,7 +6,8 @@ Colab’de **Çalışma zamanı → Tümünü çalıştır** seçeneğiyle token
 
 Örgü, her ön parçayı mümkün olan en az sayıda tokenla kodlar. Eşit uzunluktaki seçeneklerde Türkçe kök ve ek sınırlarını tercih eder.
 
-- **Örgü-88K** [Bilge sözlüğünden seçilen](BILGE.md) 88.000 kimliği kullanır. [Bilge ile geliştirilmiştir](https://bilge.gov.tr/license).
+- **Örgü-88K v2** [BİLGEM metinleriyle sıfırdan eğitildi](v2/README.md). Hazır sözlük depoda. Bilge sözlüğü ve Hugging Face erişimi gerektirmez. Önceki üç test alanında Bilge tokenizerına göre ortalama %10,96 daha az token üretti.
+- **Örgü-88K v1** [Bilge sözlüğünden seçilen](BILGE.md) 88.000 kimliği kullanır. [Bilge ile geliştirilmiştir](https://bilge.gov.tr/license).
 - **Örgü-52K** bu projede eğitilen 52.000 parçayı ve üç kontrol kimliğini kullanır. Colab örneği bu sürümü çalıştırır.
 
 **13.465.000 parametrede** beş test alanının ortalama kaybı Örgü-52K için 1,8304, Örgü-88K için 1,8682 ve Bilge tokenizerlı model için 1,8992 bit/bayt oldu. Örgü-88K testte en az tokenı üretti. Örgü-52K beş alanın tamamında en düşük kaybı verdi. Tam eğitim tek başlangıçla yapıldı.
@@ -41,7 +42,19 @@ print([tok.decode([i]) for i in ids]) # [' öğrenci', 'lerimizden']
 assert tok.decode(ids) == " öğrencilerimizden"
 ```
 
-### Örgü-88K
+### Örgü-88K v2
+
+```python
+from orgu import Orgu88V2
+tok = Orgu88V2()
+ids = tok.encode(" öğrencilerimizden")
+assert ids == [4359, 51584]
+assert tok.decode(ids) == " öğrencilerimizden"
+```
+
+Komut satırında `python orgu.py --size 88-v2 " öğrencilerimizden"` çalıştırın. V1 ve v2 aynı sayıda kimliğe sahip olsa da sözlükleri farklıdır. Her dil modeli kendi eğitildiği tokenizerla kullanılmalıdır.
+
+### Örgü-88K v1
 
 [Veri hazırlığı ve Bilge erişimi](BILGE.md#çalıştırma) ile genişletilmiş sözlük seçimini bir kez tamamlayın. Eğitim dosyaları ve C++17 derleyicisi gerekir. Seçim listesi zaten varsa doğrudan tokenizerı çalıştırabilirsiniz.
 

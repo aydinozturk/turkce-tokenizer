@@ -1,0 +1,42 @@
+{
+  "Wiki-Tr-Plus": {
+    "total": 633630,
+    "short": 120008,
+    "overlap": 20831,
+    "invalid": 3,
+    "train": 491568,
+    "holdout": 1220,
+    "duplicate": 0,
+    "bytes": 898640765
+  },
+  "Synthetic-Math": {
+    "total": 1299927,
+    "short": 0,
+    "overlap": 260,
+    "invalid": 75,
+    "train": 1296347,
+    "holdout": 3245,
+    "duplicate": 0,
+    "bytes": 4749588557
+  },
+  "Synthetic-Stories": {
+    "total": 4296268,
+    "short": 0,
+    "overlap": 2303,
+    "invalid": 2,
+    "train": 4283299,
+    "holdout": 10664,
+    "duplicate": 0,
+    "bytes": 16559002317
+  },
+  "Synthetic-Web": {
+    "total": 8344245,
+    "short": 0,
+    "overlap": 80173,
+    "invalid": 87,
+    "train": 8243454,
+    "holdout": 20531,
+    "duplicate": 0,
+    "bytes": 46081125383
+  }
+}

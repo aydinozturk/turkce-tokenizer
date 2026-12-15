@@ -1,0 +1,133 @@
+{
+  "bilge_revision": "80a1afcddd45b33cebad7924d3233316d33dde88",
+  "records": {
+    "wiki": 940,
+    "boun": 978,
+    "cnn": 638,
+    "wiki2": 1185,
+    "imst": 1091,
+    "opus": 1976,
+    "Wiki-Tr-Plus": 1000,
+    "Synthetic-Math": 1000,
+    "Synthetic-Stories": 1000,
+    "Synthetic-Web": 1000,
+    "wiki3": 3058
+  },
+  "holdout_sha256": "6d32d06824c685d433de257fb7ee0921765f03bc5d131f8e9a474cd5c5589989",
+  "model_sha256": "5f0fee6447d16ba9379afa3c416711742dab283376595cb4f7798a4f69eb4c14",
+  "root_probes": 2920,
+  "results": {
+    "bilge": {
+      "errors": 0,
+      "root_hits": 503,
+      "tokens": {
+        "wiki": 209461,
+        "boun": 14823,
+        "cnn": 186306,
+        "wiki2": 255930,
+        "imst": 12016,
+        "opus": 17540,
+        "Wiki-Tr-Plus": 180818,
+        "Synthetic-Math": 319995,
+        "Synthetic-Stories": 310227,
+        "Synthetic-Web": 264402,
+        "wiki3": 675595
+      },
+      "primary_total": 285486,
+      "holdout_total": 1075442
+    },
+    "orgu52": {
+      "errors": 0,
+      "root_hits": 948,
+      "tokens": {
+        "wiki": 220035,
+        "boun": 15639,
+        "cnn": 185893,
+        "wiki2": 270255,
+        "imst": 12834,
+        "opus": 18665,
+        "Wiki-Tr-Plus": 187802,
+        "Synthetic-Math": 353744,
+        "Synthetic-Stories": 342778,
+        "Synthetic-Web": 292680,
+        "wiki3": 711154
+      },
+      "primary_total": 301754,
+      "holdout_total": 1177004
+    },
+    "orgu88": {
+      "errors": 0,
+      "root_hits": 730,
+      "tokens": {
+        "wiki": 208398,
+        "boun": 14730,
+        "cnn": 186208,
+        "wiki2": 254849,
+        "imst": 11965,
+        "opus": 17453,
+        "Wiki-Tr-Plus": 181217,
+        "Synthetic-Math": 327223,
+        "Synthetic-Stories": 311223,
+        "Synthetic-Web": 268903,
+        "wiki3": 672524
+      },
+      "primary_total": 284267,
+      "holdout_total": 1088566
+    },
+    "orgu88_v2": {
+      "errors": 0,
+      "root_hits": 883,
+      "tokens": {
+        "wiki": 181549,
+        "boun": 13498,
+        "cnn": 176089,
+        "wiki2": 222415,
+        "imst": 10828,
+        "opus": 15806,
+        "Wiki-Tr-Plus": 148177,
+        "Synthetic-Math": 238233,
+        "Synthetic-Stories": 229181,
+        "Synthetic-Web": 209765,
+        "wiki3": 587335
+      },
+      "primary_total": 249049,
+      "holdout_total": 825356
+    }
+  },
+  "v2_vs_bilge": {
+    "primary": [
+      10.9561,
+      10.5392,
+      11.349
+    ],
+    "holdout": [
+      22.598,
+      22.3689,
+      22.8255
+    ]
+  },
+  "v2_vs_orgu52": {
+    "primary": [
+      16.2165,
+      15.835,
+      16.5813
+    ],
+    "holdout": [
+      28.8057,
+      28.6178,
+      29.0021
+    ]
+  },
+  "v2_vs_orgu88": {
+    "primary": [
+      10.5554,
+      10.1388,
+      10.9406
+    ],
+    "holdout": [
+      23.4453,
+      23.2232,
+      23.6712
+    ]
+  }
+}

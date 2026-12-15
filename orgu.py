@@ -1,11 +1,15 @@
-"""Örgü-52K and Örgü-88K. Bilge ile geliştirilmiştir — https://bilge.gov.tr/license
- Encode plain text only. Control IDs are supplied by the caller."""
+"""Örgü-52K, Örgü-88K v1 and v2. Only v1 uses the Bilge vocabulary.
+Örgü-88K v1 Bilge ile geliştirilmiştir — https://bilge.gov.tr/license
+Encode plain text only. Control IDs are supplied by the caller."""
 from functools import lru_cache
 from pathlib import Path
 import hashlib
 import json
 import ahocorasick
 from tokenizers import Tokenizer
+
+SUFFIXES = frozenset("""lar ler ları leri lardan lerden ların lerin dan den tan ten da de ta te la le lık lik luk lük lı li lu lü cı ci cu cü sız siz suz süz mız miz muz müz ımız imiz umuz ümüz ın in un ün nın nin nun nün ya ye yı yi yu yü sı si su sü mak mek yor ıyor iyor uyor üyor dı di du dü tı ti tu tü mış miş muş müş acak ecek dır dir dur dür ma me ken ca ce""".split())
+
 
 class Orgu52:
     def __init__(self, path=Path(__file__).parent/'models/bpe.json', morphology=True):
@@ -18,7 +22,7 @@ class Orgu52:
         self._build_index(Path(path).with_name("lemmas.json"), morphology)
 
     def _build_index(self, lemma_path, morphology, excluded=()):
-        suffixes=set("""lar ler ları leri lardan lerden ların lerin dan den tan ten da de ta te la le lık lik luk lük lı li lu lü cı ci cu cü sız siz suz süz mız miz muz müz ımız imiz umuz ümüz ın in un ün nın nin nun nün ya ye yı yi yu yü sı si su sü mak mek yor ıyor iyor uyor üyor dı di du dü tı ti tu tü mış miş muş müş acak ecek dır dir dur dür ma me ken ca ce""".split())
+        suffixes=SUFFIXES
         lemmas=set(json.loads(lemma_path.read_text())) if morphology else set()
         self.index=ahocorasick.Automaton()
         for i,t in enumerate(self.tokens):
@@ -122,16 +126,71 @@ class Orgu88(OrguBilge):
         super().__init__(load_base(), size=88000, expanded=True)
 
 
+class Orgu88V2:
+    """Independent byte vocabulary. Find a shortest segmentation across each text."""
+
+    def __init__(self, path=Path(__file__).resolve().parent / "models/orgu88-v2.json",
+                 morphology=True):
+        model = json.loads(Path(path).read_text())
+        self.tokens = [bytes.fromhex(piece) for piece in model["pieces"]]
+        self.bos, self.eos, self.pad = (model[k] for k in ("bos", "eos", "pad"))
+        self.vocab_size = len(self.tokens) + 3
+        if (model["format"] != "orgu-hex-v1" or self.vocab_size != 88000
+                or (self.bos, self.eos, self.pad) != (87997, 87998, 87999)
+                or len(set(self.tokens)) != 87997 or b"" in self.tokens
+                or self.tokens[:256] != [bytes([k]) for k in range(256)]):
+            raise ValueError("Invalid Örgü-88K v2 vocabulary")
+        lemma_path = Path(__file__).resolve().parent / "models/lemmas.json"
+        lemmas = set(json.loads(lemma_path.read_text())) if morphology else set()
+        self.index = ahocorasick.Automaton()
+        for idx, token in enumerate(self.tokens):
+            part = token.decode("utf-8", "replace")
+            penalty = 100 * ("�" in part) - 10 * (morphology and part in SUFFIXES)
+            root = part.lstrip() in lemmas
+            # Latin-1 is a reversible one-character view of each byte for pyahocorasick.
+            self.index.add_word(token.decode("latin1"), (len(token), idx, penalty, root))
+        self.index.make_automaton()
+
+    def encode(self, text):
+        data = text.encode("utf-8")
+        best = [(0, 0, 0, 0)] + [(len(data)+1,)] * len(data)
+        for last, (length, idx, penalty, root) in self.index.iter(data.decode("latin1")):
+            end = last+1
+            start = end-length
+            n, cost = best[start][:2]
+            if root and (not start or data[start] == 32 or data[start-1] <= 32):
+                penalty -= 20
+            candidate = (n+1, cost+penalty, idx, start)
+            if candidate < best[end]:
+                best[end] = candidate
+        ids = []
+        end = len(data)
+        while end:
+            _, _, idx, end = best[end]
+            ids.append(idx)
+        ids.reverse()
+        return ids
+
+    def decode(self, ids):
+        parts = []
+        for idx in ids:
+            if not 0 <= idx < self.bos:
+                raise ValueError(f"Control or invalid ID: {idx}")
+            parts.append(self.tokens[idx])
+        return b"".join(parts).decode("utf-8", "replace")
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="Örgü Türkçe tokenizer")
-    parser.add_argument("--size", choices=[52, 88], default=52, type=int)
+    parser.add_argument("--size", choices=["52", "88", "88-v2"], default="52")
     parser.add_argument("text", nargs="*")
     args = parser.parse_args()
-    model = Orgu88() if args.size == 88 else Orgu52()
+    model = {"52": Orgu52, "88": Orgu88, "88-v2": Orgu88V2}[args.size]()
+    label = "Örgü-88K v2" if args.size == "88-v2" else f"Örgü-{args.size}K"
     for text in args.text or ["İstanbul'daki öğrencilerimizden haber var mı?"]:
         ids = model.encode(text)
-        print(f"Örgü-{args.size}K", ids, [model.decode([i]) for i in ids])
+        print(label, ids, [model.decode([i]) for i in ids])
         assert model.decode(ids) == text
 
 

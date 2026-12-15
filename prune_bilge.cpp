@@ -68,7 +68,8 @@ void update(Piece& p, bool initial) {
     }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    int target = argc == 2 ? stoi(argv[1]) : 64000;
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int n, controls;
@@ -110,7 +111,8 @@ int main() {
     }
     for (int i=0; i<n; ++i)
         if (!fixed_id[i]) queue_by_loss.emplace(loss[i], -i);
-    for (int size=n; size>64000; --size) {
+    if (target < n - int(queue_by_loss.size()) || target > n) return 2;
+    for (int size=n; size>target; --size) {
         auto [cost, negid] = *queue_by_loss.begin();
         queue_by_loss.erase(queue_by_loss.begin());
         int id = -negid;
