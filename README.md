@@ -1,22 +1,45 @@
-# Örgü • Türkçe tokenizer ailesi
+# Örgü · Türkçe tokenizer ailesi
 
 [![Colab’de Aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aydinozturk/turkce-tokenizer/blob/main/colab_test.ipynb)
 
-Colab’de **Çalışma zamanı → Tümünü çalıştır** seçeneğiyle tokenizer’ı ve dil modelini CPU üzerinde deneyebilirsiniz. Kendi metniniz için `metin` alanını değiştirip ilgili hücreyi yeniden çalıştırın.
+Örgü, Türkçe metinleri az sayıda tokenla ve kayıpsız kodlamak için geliştirilmiş bir tokenizer ailesidir. Her ön parçayı mümkün olan en az sayıda tokena böler. Eşit uzunluktaki seçeneklerde Türkçe kök ve ek sınırlarını tercih eder.
 
-Örgü, her ön parçayı mümkün olan en az sayıda tokenla kodlar. Eşit uzunluktaki seçeneklerde Türkçe kök ve ek sınırlarını tercih eder.
+Bu depoda tokenizerlar, eğitim kodları, Bilge karşılaştırmaları ve küçük dil modeli deneyleri bulunur. Örgü-88K v2 ile sıfırdan eğitilen 405M parametreli model ayrı yayımlanır: [GitHub · orgu-llm](https://github.com/aydinozturk/orgu-llm) · [Hugging Face · Orgu-405M-Base-v0.1](https://huggingface.co/aydinozturk/Orgu-405M-Base-v0.1)
 
-- **Örgü-88K v2** [BİLGEM metinleriyle sıfırdan eğitildi](v2/README.md). Hazır sözlük depoda. Bilge sözlüğü ve Hugging Face erişimi gerektirmez. Önceki üç test alanında Bilge tokenizerına göre ortalama %10,96 daha az token üretti.
-- **Örgü-88K v1** [Bilge sözlüğünden seçilen](BILGE.md) 88.000 kimliği kullanır. [Bilge ile geliştirilmiştir](https://bilge.gov.tr/license).
-- **Örgü-52K** bu projede eğitilen 52.000 parçayı ve üç kontrol kimliğini kullanır. Colab örneği bu sürümü çalıştırır.
+## Hangi sürümü kullanmalıyım?
 
-**13.465.000 parametrede** beş test alanının ortalama kaybı Örgü-52K için 1,8304, Örgü-88K v1 için 1,8682, Örgü-88K v2 için 1,8872 ve Bilge tokenizerlı model için 1,8992 bit/bayt oldu. Örgü-88K v2 testte en az tokenı üretti. Örgü-52K beş alanın tamamında en düşük kaybı verdi. Tam eğitim tek başlangıçla yapıldı.
+| Sürüm | Sözlük kaynağı | Ne zaman? | Bit/bayt ↓ |
+|---|---|---|---:|
+| **Örgü-88K v2** | [BİLGEM metinleriyle sıfırdan eğitildi](v2/README.md) | En az token | 1,8872 |
+| **Örgü-52K** | Bu projede eğitildi | Küçük dil modelleri | **1,8304** |
+| Örgü-88K v1 | [Bilge sözlüğünden seçildi](BILGE.md) | Önceki deneyleri yeniden üretmek | 1,8682 |
+| Bilge (karşılaştırma) | TÜBİTAK BİLGEM | | 1,8992 |
 
-[9B mimari ve bütçe taslağı](lm/plan9b/README.md) · [175.076 metinde eşit parametreli karşılaştırma](lm/EQUAL.md) · [8.192 metinde üç başlangıçlı deney](lm/MATCHED.md)
+Bit/bayt sütunu, her tokenizerla eğitilen **13.465.000 parametreli** modelin beş test alanındaki ortalama kaybıdır. Düşük değer daha iyidir. Her model tek `seed` ile eğitildi, bu yüzden küçük farklar kesin sayılmamalıdır.
 
-[Hugging Face · 18 model](https://huggingface.co/aydinozturk/turkce-tokenizer) · [Tokenizer araştırması](TOKENIZER.md) · [Dil modeli raporu](lm/README.md) · [Lisanslar](NOTICE.md)
+- Örgü-88K v2, önceki üç test alanında Bilge tokenizerına göre ortalama **%10,96 daha az token** üretti. Hazır sözlük depodadır. Bilge sözlüğü veya Hugging Face erişimi gerekmez.
+- Örgü-52K, beş alanın tamamında en düşük kaybı verdi. Daha az token üretmek tek başına daha düşük kayıp sağlamadı.
+- Örgü-88K v1 [Bilge ile geliştirilmiştir](https://bilge.gov.tr/license).
 
-**Aydın ÖZTÜRK** · Apple Silicon / MLX
+## Tarayıcıda deneyin
+
+[Colab defterini](https://colab.research.google.com/github/aydinozturk/turkce-tokenizer/blob/main/colab_test.ipynb) açıp **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullanın. Defter, Örgü-52K'yı ve 11M parametreli dil modelini CPU üzerinde çalıştırır. Kendi metniniz için `metin` alanını değiştirip ilgili hücreyi yeniden çalıştırın.
+
+## Raporlar
+
+| Konu | Belge |
+|---|---|
+| Tokenizer araştırması | [TOKENIZER.md](TOKENIZER.md) |
+| Örgü-88K v2 eğitimi | [v2/README.md](v2/README.md) |
+| Bilge karşılaştırması | [BILGE.md](BILGE.md) |
+| 175.076 metinde eşit parametreli karşılaştırma | [lm/EQUAL.md](lm/EQUAL.md) |
+| 8.192 metinde üç `seed` ile deney | [lm/MATCHED.md](lm/MATCHED.md) |
+| 11M dil modeli | [lm/README.md](lm/README.md) · [18 model](https://huggingface.co/aydinozturk/turkce-tokenizer) |
+| Örgü-405M ön eğitim kodu | [lm/pretrain/README.md](lm/pretrain/README.md) |
+| 9B mimari ve bütçe taslağı | [lm/plan9b/README.md](lm/plan9b/README.md) |
+| Lisanslar ve atıflar | [NOTICE.md](NOTICE.md) |
+
+**Aydın ÖZTÜRK**
 
 ## Hızlı başlangıç
 
@@ -99,7 +122,7 @@ Bu temel model metin tamamlama ve olasılık ölçümü için eğitildi. Sohbet 
 
 Örgü'nün kaybı standart BPE'ye göre **%0,83** daha düşüktü. Min ile farkın güven aralığı sıfırı kapsıyordu. En büyük kazanım, model tahminlerini eğitimdeki benzer dizilerin devamlarıyla birleştirince geldi. Örgü'nün kaybı **%10,01** düştü. Kişi uyumu testinde ise doğru sayısı 201'den 183'e geriledi.
 
-Üç farklı başlangıçla yapılan kısa eğitimlerde Örgü, ortalama kayıpta BPE'yi %0,72 ve bonur'u %0,91 geçti. [Deneyler ve sınırlar](lm/README.md) · [Ham ölçümler](lm/corpus.csv) · [Üç tekrar](lm/repeats.json)
+Üç farklı `seed` ile yapılan kısa eğitimlerde Örgü, ortalama kayıpta BPE'yi %0,72 ve bonur'u %0,91 geçti. [Deneyler ve sınırlar](lm/README.md) · [Ham ölçümler](lm/corpus.csv) · [Üç tekrar](lm/repeats.json)
 
 ## Dağıtım
 
