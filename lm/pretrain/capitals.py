@@ -1,11 +1,16 @@
 """Free generation on exactly the same country prompts as the paired choices."""
 
+import argparse
 import json
+from pathlib import Path
 
 from local import Orgu88V2, complete, default_model, load
 from tr_pairs import pairs
 
-w, meta = load(default_model)
+parser = argparse.ArgumentParser()
+parser.add_argument("--folder", type=Path, default=default_model)
+args = parser.parse_args()
+w, meta = load(args.folder)
 tok = Orgu88V2()
 out = []
 for tag, p, q, a, b in pairs():
@@ -23,6 +28,6 @@ for tag, p, q, a, b in pairs():
         )
         print(prompt, text[:30], ok)
 print(sum(v["correct"] for v in out))
-(default_model.parent / "tr-capitals.json").write_text(
+(args.folder.parent / "tr-capitals.json").write_text(
     json.dumps({"meta": meta, "results": out}, ensure_ascii=False, indent=2)
 )

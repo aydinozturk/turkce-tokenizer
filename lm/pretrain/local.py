@@ -1,4 +1,4 @@
-"""Local MLX text completion for Örgü 405M Base exported in HF layout."""
+"""Local MLX text completion for Örgü Base exported in HF layout."""
 
 import argparse
 import json
@@ -19,12 +19,18 @@ from orgu import Orgu88V2
 def load(folder):
     weights, meta = mx.load(str(folder / "model.safetensors"), return_metadata=True)
     cfg = json.loads((folder / "config.json").read_text())
-    assert (cfg["num_hidden_layers"], cfg["vocab_size"], cfg["hidden_size"]) == (
-        18,
-        88000,
-        1280,
-    )
-    assert sum(w.size for w in weights.values()) == 405387520
+    d = cfg["hidden_size"]
+    kv = cfg["num_key_value_heads"] * 64
+    ff = cfg["intermediate_size"]
+    layers = cfg["num_hidden_layers"]
+    assert cfg["vocab_size"] == 88000 and cfg["tie_word_embeddings"]
+    assert d == cfg["num_attention_heads"] * 64
+    assert cfg["max_position_embeddings"] == 2048
+    assert cfg["rope_theta"] == 10000.0 and cfg["rms_norm_eps"] == 1e-5
+    assert weights["model.embed_tokens.weight"].shape == (88000, d)
+    assert sum(k.endswith(".input_layernorm.weight") for k in weights) == layers
+    expected = d * (88001 + layers * (2 * (d + kv) + 3 * ff + 2))
+    assert sum(w.size for w in weights.values()) == expected
     assert all(w.dtype == mx.bfloat16 for w in weights.values())
     mx.eval(weights)
     return weights, meta
@@ -34,7 +40,7 @@ def batch_logits(w, ids, last=False):
     batch, t = ids.shape
     emb = w["model.embed_tokens.weight"]
     x = emb[ids]
-    for i in range(18):
+    for i in range(sum(k.endswith(".input_layernorm.weight") for k in w)):
         prefix = f"model.layers.{i}."
 
         def weight(name, prefix=prefix):
