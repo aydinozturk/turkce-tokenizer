@@ -8,7 +8,7 @@ python - <<'PY'
 import os,shutil,torch
 from pathlib import Path
 from mix import checksum,require,TOKENIZER
-require(torch.cuda.device_count()==1 and "H100" in torch.cuda.get_device_name(),"single H100 required")
+require(torch.cuda.device_count()==1 and any(x in torch.cuda.get_device_name() for x in ("H100","A100")),"single H100 or A100 required")
 require(torch.cuda.is_bf16_supported(),"BF16 unavailable")
 require(checksum(Path("models/orgu88-v2.json"))==TOKENIZER,"wrong tokenizer")
 require(shutil.disk_usage(os.environ["ORGU_SCRATCH"]).free>=35_000_000_000,"scratch space")

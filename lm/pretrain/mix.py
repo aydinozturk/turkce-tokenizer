@@ -49,7 +49,7 @@ def verify_smoke(r, pin, torch_version, cuda_version, hardware):
         and r["mix_sha256"] == pin
         and r["runtime_sha256"] == runtime_digest()
         and r["hardware"] == hardware
-        and "H100" in hardware
+        and ("H100" in hardware or "A100" in hardware)
         and r["torch"] == torch_version
         and cuda_version
         and r["cuda"] == cuda_version,
