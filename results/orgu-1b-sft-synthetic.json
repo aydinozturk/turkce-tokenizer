@@ -148,5 +148,63 @@
   },
   "best_val": 0.03311218952682783,
   "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft2-2312/out/best"
+ },
+ "run3": {
+  "setup": "2 epochs, lr 5e-6, 72 steps, no general text",
+  "tool_calls_test": {
+   "turns": 240,
+   "call_turns": 96,
+   "exact": 0.5917,
+   "json": 1.0,
+   "kind": 0.8,
+   "names": 0.75,
+   "arguments": 0.6771
+  },
+  "misses": [
+   {
+    "want": "{\"text\":\"SIM-14001 için toplam 89 adet var.\"}",
+    "got": "{\"text\":\"SIM-14001 için 89 adedin 21 tanesi ayrıldı. 23 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14002 için toplam 102 adet var.\"}",
+    "got": "{\"text\":\"SIM-14002 için 102 adedin 38 tanesi ayrıldı. 3 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14003 için toplam 8 adet var.\"}",
+    "got": "{\"text\":\"SIM-14003 için 8 adedin 1 tanesi ayrıldı. 8 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14004 için toplam 21 adet var.\"}",
+    "got": "{\"text\":\"SIM-14004 için 21 adedin 6 tanesi ayrıldı. 3 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14005 için toplam 34 adet var.\"}",
+    "got": "{\"text\":\"SIM-14005 için 34 adedin 19 tanesi ayrıldı. 3 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14006 için toplam 47 adet var.\"}",
+    "got": "{\"text\":\"SIM-14006 için 47 adedin 10 tanesi ayrıldı. 3 adet kullanılabilir.\"}"
+   }
+  ],
+  "bpb": {
+   "wiki2": 1.0950878965033528,
+   "imst": 1.5319052222883327,
+   "opus": 1.7321687907044123,
+   "boun": 1.3768694602306113,
+   "cnn": 0.8140034870857908,
+   "macro": 1.3100069713625
+  },
+  "large_contrast_pairs": {
+   "Kişi uyumu": "5/30",
+   "Uzun mesafede kişi uyumu": "24/30",
+   "Çoğul kişi uyumu": "11/30",
+   "İyelik": "32/32",
+   "Hâl eki": "32/32",
+   "Renk, ilk kişi": "2/24",
+   "Renk, ikinci kişi": "0/24",
+   "Başkent": "22/24"
+  },
+  "best_val": 0.04778458620467276,
+  "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft3-2312/out/best"
  }
 }

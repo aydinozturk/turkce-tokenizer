@@ -85,3 +85,15 @@ vermeyi cezalandıran örnekler gerekir.
 Karışım sipariş çağrısını düzeltti ama metin cevaplarında araç sonucunda olmayan sayılar uyduruluyor ve genel
 Türkçe daha çok bozuldu. Ön eğitim öğrenme oranı sıfıra inerek bitti; yeni bir AdamW ile 2e-5 genel metinde
 bile modeli kaydırıyor. Sonraki deneme için öğrenme oranı (ör. 5e-6) ve tur sayısı düşürülmeli.
+
+### Üçüncü deneme: düşük öğrenme oranı
+
+2 tur, lr 5e-6, genel metin yok. Birebir eşleşme %59, araç adı %75, parametreler %68; genel bit/bayt 1,3100,
+uzun mesafede kişi uyumu 24/30 (temel 26/30). Düşük oran dil bilgisini büyük ölçüde korudu ama araç kullanımını
+daha az öğretti. Bit/bayttaki yaklaşık %1'lik artış üç denemede de var; öğrenme oranından değil verinin
+darlığından geliyor gibi görünüyor.
+
+Metin cevabı hataları uydurmadan çok şablon karışması: "eldeki adet" sorusuna model serbest stok şablonuyla
+cevap veriyor ve çıkarmayı yanlış yapıyor (102 − 38 için "3 adet"). Test ifadeleri eğitimdekilerden farklı ve
+eğitimde işlev başına yalnız 3 kalıp var. Asıl darboğaz veri çeşitliliği; sonraki adım sentetik üreticiye ifade
+çeşitliliği ve hesap gerektiren cevaplarda doğru sayı örnekleri eklemek.
