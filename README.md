@@ -2,23 +2,23 @@
 
 [![Colab’de Aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aydinozturk/turkce-tokenizer/blob/main/colab_test.ipynb)
 
-Örgü, Türkçe metinleri az sayıda tokenla ve kayıpsız kodlamak için geliştirilmiş bir tokenizer ailesidir. Her ön parçayı mümkün olan en az sayıda tokena böler. Eşit uzunluktaki seçeneklerde Türkçe kök ve ek sınırlarını tercih eder.
+Örgü, Türkçe metinleri az sayıda tokenla ve lossless kodlamak için geliştirilmiş bir tokenizer ailesidir. Her ön parçayı mümkün olan en az sayıda tokena böler. Eşit uzunluktaki seçeneklerde Türkçe kök ve ek sınırlarını tercih eder.
 
 Bu depoda tokenizerlar, eğitim kodları, Bilge karşılaştırmaları ve küçük dil modeli deneyleri bulunur. Örgü-88K v2 ile sıfırdan eğitilen 405M parametreli model ayrı yayımlanır: [GitHub · orgu-llm](https://github.com/aydinozturk/orgu-llm) · [Hugging Face · Orgu-405M-Base-v0.1](https://huggingface.co/aydinozturk/Orgu-405M-Base-v0.1)
 
 ## Hangi sürümü kullanmalıyım?
 
-| Sürüm | Sözlük kaynağı | Ne zaman? | Bit/bayt ↓ |
+| Sürüm | Sözlük kaynağı | Ne zaman? | BPB ↓ |
 |---|---|---|---:|
 | **Örgü-88K v2** | [BİLGEM metinleriyle sıfırdan eğitildi](v2/README.md) | En az token | 1,8872 |
 | **Örgü-52K** | Bu projede eğitildi | Küçük dil modelleri | **1,8304** |
 | Örgü-88K v1 | [Bilge sözlüğünden seçildi](BILGE.md) | Önceki deneyleri yeniden üretmek | 1,8682 |
 | Bilge (karşılaştırma) | TÜBİTAK BİLGEM | | 1,8992 |
 
-Bit/bayt sütunu, her tokenizerla eğitilen **13.465.000 parametreli** modelin beş test alanındaki ortalama kaybıdır. Düşük değer daha iyidir. Her model tek `seed` ile eğitildi, bu yüzden küçük farklar kesin sayılmamalıdır.
+BPB (bits per byte) sütunu, her tokenizerla eğitilen **13.465.000 parametreli** modelin beş test alanındaki ortalama loss değeridir. Düşük değer daha iyidir. Her model tek `seed` ile eğitildi, bu yüzden küçük farklar kesin sayılmamalıdır.
 
 - Örgü-88K v2, önceki üç test alanında Bilge tokenizerına göre ortalama **%10,96 daha az token** üretti. Hazır sözlük depodadır. Bilge sözlüğü veya Hugging Face erişimi gerekmez.
-- Örgü-52K, beş alanın tamamında en düşük kaybı verdi. Daha az token üretmek tek başına daha düşük kayıp sağlamadı.
+- Örgü-52K, beş alanın tamamında en düşük loss değerini verdi. Daha az token üretmek tek başına daha düşük loss sağlamadı.
 - Örgü-88K v1 [Bilge ile geliştirilmiştir](https://bilge.gov.tr/license).
 
 ## Tarayıcıda deneyin
@@ -114,7 +114,7 @@ Bu temel model metin tamamlama ve olasılık ölçümü için eğitildi. Sohbet 
 
 ## Örgü-52K ile önceki 11M deneyinin bulguları
 
-4.897 test kaydında her alanın bit/bayt değerine eşit ağırlık verildi. Düşük değer daha iyi. Uzun eğitimde aynı metinler ve aynı mimari kullanıldı.
+4.897 test kaydında her alanın BPB değerine eşit ağırlık verildi. Düşük değer daha iyi. Uzun eğitimde aynı metinler ve aynı mimari kullanıldı.
 
 | Yöntem | Tek başına | Eğitim belleğiyle |
 |---|---:|---:|
@@ -122,9 +122,9 @@ Bu temel model metin tamamlama ve olasılık ölçümü için eğitildi. Sohbet 
 | Min (Türkçe tercihleri kapalı) | **1,8121** | 1,6344 |
 | Standart BPE | 1,8293 | 1,6388 |
 
-Örgü'nün kaybı standart BPE'ye göre **%0,83** daha düşüktü. Min ile farkın güven aralığı sıfırı kapsıyordu. En büyük kazanım, model tahminlerini eğitimdeki benzer dizilerin devamlarıyla birleştirince geldi. Örgü'nün kaybı **%10,01** düştü. Kişi uyumu testinde ise doğru sayısı 201'den 183'e geriledi.
+Örgü'nün loss değeri standart BPE'ye göre **%0,83** daha düşüktü. Min ile farkın confidence interval'ı sıfırı kapsıyordu. En büyük kazanım, model tahminlerini eğitimdeki benzer dizilerin devamlarıyla birleştirince geldi. Örgü'nün loss değeri **%10,01** düştü. Kişi uyumu testinde ise doğru sayısı 201'den 183'e geriledi.
 
-Üç farklı `seed` ile yapılan kısa eğitimlerde Örgü, ortalama kayıpta BPE'yi %0,72 ve bonur'u %0,91 geçti. [Deneyler ve sınırlar](lm/README.md) · [Ham ölçümler](lm/corpus.csv) · [Üç tekrar](lm/repeats.json)
+Üç farklı `seed` ile yapılan kısa eğitimlerde Örgü, ortalama loss'ta BPE'yi %0,72 ve bonur'u %0,91 geçti. [Deneyler ve sınırlar](lm/README.md) · [Ham ölçümler](lm/corpus.csv) · [Üç tekrar](lm/repeats.json)
 
 ## Dağıtım
 

@@ -19,11 +19,7 @@
   "steps": 15259,
   "tokens": 2000027648,
   "lr": "linear decay from 3e-5 to 0, no re-warmup",
-  "mix_sha256": "dd0773dd54aa9633d5b0177634d05e4b563d99a6d39943f899396d505c7cd75e",
-  "hardware": [
-   "NVIDIA A100-SXM4-80GB",
-   "NVIDIA H100 PCIe"
-  ]
+  "mix_sha256": "dd0773dd54aa9633d5b0177634d05e4b563d99a6d39943f899396d505c7cd75e"
  },
  "tokens_per_step": 131072,
  "context": 2048,
