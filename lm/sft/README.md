@@ -50,3 +50,22 @@ PYTHONPATH=.:lm/pretrain:lm/sft python lm/sft/dense.py data/sem-mcp/synthetic-v1
 ```
 
 Gerçek kayıtlardan hazırlanmış veriyle eğitilen ağırlıklar özel kalmalıdır (yukarıdaki notlara bakın).
+
+### İlk deneme: sentetik veri (23 Aralık 2026)
+
+Örgü-1B Base v0.1, `synthetic-v1` (1.152 örnek) ile 3 tur, lr 2e-5, 108 adım; A100'de yaklaşık 2 dakika.
+Sonuçlar `results/orgu-1b-sft-synthetic.json` dosyasında. Ağırlıklar yalnız ağ diskinde, yayımlanmadı.
+
+| Test (240 asistan turu, 96'sı çağrı) | Önce | Sonra |
+|---|---:|---:|
+| Birebir eşleşme | %0 | %79 |
+| Geçerli JSON | %3 | %100 |
+| Doğru tür (metin/çağrı) | %0 | %90 |
+| Araç adı (çağrı turları) | %0 | %75 |
+| Parametreler (çağrı turları) | %0 | %73 |
+
+Hataların tamamına yakını tek bir kalıpta: model `sim.order` çağırması gereken yerde aracı çağırmadan sipariş
+durumunu uyduruyor ("iptal edildi"). Bu, gerçek kullanımda en tehlikeli hata türüdür. Genel Türkçe bit/bayt
+1,2953'ten 1,3091'e kötüleşti (+%1,1); uzun mesafede kişi uyumu çiftleri 26/30'dan 11/30'a düştü. Küçük ve dar
+veriyle 3 tur fazla geliyor: sonraki denemede daha az tur, genel metin karışımı ve araç çağırmadan cevap
+vermeyi cezalandıran örnekler gerekir.

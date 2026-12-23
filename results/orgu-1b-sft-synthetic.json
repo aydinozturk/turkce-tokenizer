@@ -1,0 +1,94 @@
+{
+ "run": "Örgü-1B (step 15259) + SFT on data/sem-mcp/synthetic-v1, 2048 context, 3 epochs, lr 2e-5, 108 steps, A100 ~2 min",
+ "tool_calls_test": {
+  "base": {
+   "turns": 240,
+   "call_turns": 96,
+   "exact": 0.0,
+   "json": 0.0,
+   "kind": 0.0,
+   "names": 0.0,
+   "arguments": 0.0
+  },
+  "sft": {
+   "turns": 240,
+   "call_turns": 96,
+   "exact": 0.7917,
+   "json": 1.0,
+   "kind": 0.9,
+   "names": 0.75,
+   "arguments": 0.7292
+  },
+  "sft_misses": [
+   {
+    "want": "{\"calls\":[{\"name\":\"sim.order\",\"arguments\":{\"code\":\"SIM-24000\"}}]}",
+    "got": "{\"text\":\"SIM-24000 siparişi için son durum “iptal edildi”.\"}"
+   },
+   {
+    "want": "{\"calls\":[{\"name\":\"sim.order\",\"arguments\":{\"code\":\"SIM-24001\"}}]}",
+    "got": "{\"text\":\"SIM-24001 siparişi için son durum “iptal edildi”.\"}"
+   },
+   {
+    "want": "{\"calls\":[{\"name\":\"sim.order\",\"arguments\":{\"code\":\"SIM-24002\"}}]}",
+    "got": "{\"text\":\"SIM-24002 siparişi için son durum “iptal edildi”.\"}"
+   },
+   {
+    "want": "{\"calls\":[{\"name\":\"sim.order\",\"arguments\":{\"code\":\"SIM-24003\"}}]}",
+    "got": "{\"text\":\"SIM-24003 siparişi için son durum “iptal edildi”.\"}"
+   },
+   {
+    "want": "{\"calls\":[{\"name\":\"sim.order\",\"arguments\":{\"code\":\"SIM-24004\"}}]}",
+    "got": "{\"text\":\"SIM-24004 siparişi için son durum “iptal edildi”.\"}"
+   },
+   {
+    "want": "{\"calls\":[{\"name\":\"sim.order\",\"arguments\":{\"code\":\"SIM-24005\"}}]}",
+    "got": "{\"text\":\"SIM-24005 siparişi için son durum “iptal edildi”.\"}"
+   }
+  ]
+ },
+ "bpb": {
+  "base_cpu": {
+   "wiki2": 1.0843093868424079,
+   "imst": 1.5151384303691944,
+   "opus": 1.7025402541073615,
+   "boun": 1.3625257015048289,
+   "cnn": 0.811824583188848,
+   "macro": 1.2952676712025282
+  },
+  "sft_gpu": {
+   "wiki2": 1.1075734299427458,
+   "imst": 1.5245516139561524,
+   "opus": 1.712821518560306,
+   "boun": 1.3762854777522053,
+   "cnn": 0.8243538249408546,
+   "macro": 1.3091171730304527
+  }
+ },
+ "large_contrast_pairs": {
+  "base_cpu": {
+   "Kişi uyumu": "12/30",
+   "Uzun mesafede kişi uyumu": "26/30",
+   "Çoğul kişi uyumu": "17/30",
+   "İyelik": "32/32",
+   "Hâl eki": "32/32",
+   "Renk, ilk kişi": "2/24",
+   "Renk, ikinci kişi": "0/24",
+   "Başkent": "22/24"
+  },
+  "sft_gpu": {
+   "Kişi uyumu": "10/30",
+   "Uzun mesafede kişi uyumu": "11/30",
+   "Çoğul kişi uyumu": "17/30",
+   "İyelik": "32/32",
+   "Hâl eki": "32/32",
+   "Renk, ilk kişi": "3/24",
+   "Renk, ikinci kişi": "0/24",
+   "Başkent": "22/24"
+  }
+ },
+ "val_loss": {
+  "step0": 2.201011350235849,
+  "best": 0.03649446681760392
+ },
+ "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft-2312/out/best (not published)"
+}
