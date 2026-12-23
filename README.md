@@ -23,6 +23,8 @@ BPB (bits per byte) sütunu, her tokenizerla eğitilen **13.465.000 parametreli*
 
 ## Tarayıcıda deneyin
 
+**[orgu.aydinozturk.com](https://orgu.aydinozturk.com)** adresinde kurulum yapmadan Örgü-1B Instruct'a soru sorabilir, yazdığınız metnin Örgü-88K v2 ile nasıl tokenlara bölündüğünü görebilirsiniz.
+
 [Colab defterini](https://colab.research.google.com/github/aydinozturk/turkce-tokenizer/blob/main/colab_test.ipynb) açıp **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullanın. Defter, Örgü-52K'yı ve 11M parametreli dil modelini CPU üzerinde çalıştırır. Kendi metniniz için `metin` alanını değiştirip ilgili hücreyi yeniden çalıştırın.
 
 ## Raporlar
