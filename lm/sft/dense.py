@@ -127,7 +127,7 @@ def train(args, device=None):
            "lr": args.lr, "history": []}
     if general is not None:
         log["general"] = log_general
-    best = evaluate(model, val_rows, val_groups, device)
+    best = float("inf") if args.max_steps else evaluate(model, val_rows, val_groups, device)
     log["history"].append({"step": 0, "val": best})
     print("step 0 val", round(best, 4), flush=True)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -163,7 +163,7 @@ def train(args, device=None):
             grad = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             opt.step()
             entry = {"step": step, "train": seen / total, "grad": grad.item(),
-                     "s": round(time.time() - t0, 1)}
+                     "tokens": sum(len(r["input_ids"]) for r in sub), "s": round(time.time() - t0, 1)}
             if step % args.eval_every == 0 or step == steps:
                 entry["val"] = evaluate(model, val_rows, val_groups, device)
                 if entry["val"] < best:
@@ -171,6 +171,10 @@ def train(args, device=None):
                     export(model.state_dict(), step, 0, args.out / "best", prof, context, theta, yarn)
             log["history"].append(entry)
             print(json.dumps(entry), flush=True)
+            if args.max_steps and step >= args.max_steps:
+                break
+        if args.max_steps and step >= args.max_steps:
+            break
     log["best_val"] = best
     (args.out / "sft-log.json").write_text(json.dumps(log, indent=1))
     return log
@@ -189,6 +193,7 @@ def main():
     ap.add_argument("--budget", type=int, default=16384, help="Padded tokens per micro-batch")
     ap.add_argument("--eval-every", type=int, default=50)
     ap.add_argument("--seed", type=int, default=73)
+    ap.add_argument("--max-steps", type=int, help="Stop early (speed and memory checks); skips the step-0 evaluation")
     ap.add_argument("--general", help="Comma-separated Örgü token files (.bin/.val) of plain text")
     ap.add_argument("--general-ratio", type=float, default=1.0,
                     help="General-text targets per supervised target in each step")

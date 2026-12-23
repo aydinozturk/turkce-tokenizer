@@ -81,7 +81,7 @@ class Dense(unittest.TestCase):
             args = argparse.Namespace(
                 data=d / "data", init=d / "init", out=d / "out", limit=64, yarn=None,
                 epochs=15, lr=3e-3, rows_per_step=8, budget=256, eval_every=10, seed=1,
-                general=None, general_ratio=1.0,
+                general=None, general_ratio=1.0, max_steps=None,
             )
             log = train(args, "cpu")
             self.assertLess(log["best_val"], 0.7 * log["history"][0]["val"])
@@ -102,7 +102,7 @@ class Dense(unittest.TestCase):
             args = argparse.Namespace(
                 data=d / "data", init=d / "init", out=d / "out", limit=128, yarn=2.0,
                 epochs=1, lr=1e-3, rows_per_step=9, budget=512, eval_every=1, seed=1,
-                general=None, general_ratio=1.0,
+                general=None, general_ratio=1.0, max_steps=None,
             )
             log = train(args, "cpu")
             self.assertEqual((log["context"], log["yarn"]), (128, 2.0))
@@ -125,7 +125,7 @@ class Dense(unittest.TestCase):
             args = argparse.Namespace(
                 data=d / "data", init=d / "init", out=d / "out", limit=64, yarn=None,
                 epochs=1, lr=1e-3, rows_per_step=8, budget=4096, eval_every=1, seed=1,
-                general=str(d / "plain.val"), general_ratio=1.0,
+                general=str(d / "plain.val"), general_ratio=1.0, max_steps=None,
             )
             log = train(args, "cpu")
             self.assertEqual(log["general"]["blocks"], 3 * 2048 // 64)  # read at the model context

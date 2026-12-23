@@ -142,10 +142,13 @@ Araç sonuçları uzun olduğu için asıl eğitim 16384 bağlamda olmalı; 2048
 2. **Ölçüm hazırlığı (yerel, ücretsiz):** `score.py` artık KV önbelleğiyle üretiyor (önek bir kez işlenir;
    `test_score.py` önbellekli ve tam hesaplı çıktının eşitliğini sınar). Ölçüye "yazma girişimi" (önizlemesiz yazma çağrısı) ve "sonuçta olmayan
    sayı" eklenmeli. Test 532 konuşma, 1.954 tur; 68 aracın seyrek olanları ayrıca raporlanmalı.
-3. **Kısa hız ölçümü (~0,3 USD):** `--limit 16384 --yarn 8` ile 20 adım; bellek, token/saniye ve doğrulama
+3. **Kısa hız ölçümü — yapıldı (23 Aralık, ~0,45 USD):** A100 SXM'de 16384 bağlam, YaRN 8, 8 adım: saniyede
+   ~17.500 token, bellek yetti; eğitim kaybı 2,17'den 1,97'ye indi. KV önbellekli puanlama 5. denemenin sonucunu
+   birebir yeniden üretti (GPU, bf16). Eski plan metni: `--limit 16384 --yarn 8` ile 20 adım; bellek, token/saniye ve doğrulama
    kaybının ilk eğimi. Bellek yetmezse etkinlik yeniden hesaplama (activation checkpointing) eklenir.
 4. **Ana eğitim:** 2 tur, lr 2e-5, YaRN 8, `budget` 16384. Süre ve maliyet 3. adımın hızından hesaplanır;
-   76 M token/tur için A100'de kaba tahmin 1–2 saat/tur, yani 4–9 USD (ölçülmedi).
+   ölçülen hızla 76 M token/tur yaklaşık 72 dakika; 2 tur, ara
+   doğrulamalar ve 200 test konuşmasının puanlanmasıyla toplam yaklaşık 3,5 saat, 7–8 USD.
 5. **Değerlendirme:** test puanı, genel bit/bayt, uzun mesafede kişi uyumu ve 4–12k uzun bağlam kaybı
    (`eval_long.py`); temel modelin sıfır atış YaRN 8 sonuçlarıyla karşılaştırma.
 6. **Araç tarafı önerisi (sem-mcp):** model çıkarma/toplama yapmasın diye sonuçlara hesaplanmış alanlar
