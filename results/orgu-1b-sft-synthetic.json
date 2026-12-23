@@ -206,5 +206,63 @@
   },
   "best_val": 0.04778458620467276,
   "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft3-2312/out/best"
+ },
+ "run4": {
+  "setup": "synthetic-v2 (16 training wordings per intent, same validation/test as v1), 3 epochs, lr 2e-5, 108 steps",
+  "tool_calls_test": {
+   "turns": 240,
+   "call_turns": 96,
+   "exact": 0.6917,
+   "json": 1.0,
+   "kind": 0.8125,
+   "names": 0.7812,
+   "arguments": 0.7812
+  },
+  "misses": [
+   {
+    "want": "{\"text\":\"SIM-14003 için toplam 8 adet var.\"}",
+    "got": "{\"text\":\"SIM-14003 için 8 adedin 1 tanesi ayrıldı. 8 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14004 için toplam 21 adet var.\"}",
+    "got": "{\"text\":\"SIM-14004 için 21 adedin 6 tanesi ayrıldı. 11 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14006 için toplam 47 adet var.\"}",
+    "got": "{\"text\":\"SIM-14006 için 47 adedin 10 tanesi ayrıldı. 47 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14008 için toplam 73 adet var.\"}",
+    "got": "{\"text\":\"SIM-14008 için 73 adedin 66 tanesi ayrıldı. 2 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14013 için toplam 31 adet var.\"}",
+    "got": "{\"text\":\"SIM-14013 için 31 adedin 1 tanesi ayrıldı. 31 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14017 için toplam 83 adet var.\"}",
+    "got": "{\"text\":\"SIM-14017 için 83 adedin 41 tanesi ayrıldı. 6 adet kullanılabilir.\"}"
+   }
+  ],
+  "bpb": {
+   "wiki2": 1.106318577275447,
+   "imst": 1.4954668565037126,
+   "opus": 1.6820332869717787,
+   "boun": 1.3582881828557036,
+   "cnn": 0.8198672356174931,
+   "macro": 1.292394827844827
+  },
+  "large_contrast_pairs": {
+   "Kişi uyumu": "11/30",
+   "Uzun mesafede kişi uyumu": "25/30",
+   "Çoğul kişi uyumu": "14/30",
+   "İyelik": "32/32",
+   "Hâl eki": "32/32",
+   "Renk, ilk kişi": "2/24",
+   "Renk, ikinci kişi": "0/24",
+   "Başkent": "22/24"
+  },
+  "best_val": 0.02164592296672317,
+  "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft4-2312/out/best"
  }
 }

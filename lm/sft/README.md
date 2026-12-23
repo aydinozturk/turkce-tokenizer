@@ -97,3 +97,13 @@ Metin cevabı hataları uydurmadan çok şablon karışması: "eldeki adet" soru
 cevap veriyor ve çıkarmayı yanlış yapıyor (102 − 38 için "3 adet"). Test ifadeleri eğitimdekilerden farklı ve
 eğitimde işlev başına yalnız 3 kalıp var. Asıl darboğaz veri çeşitliliği; sonraki adım sentetik üreticiye ifade
 çeşitliliği ve hesap gerektiren cevaplarda doğru sayı örnekleri eklemek.
+
+### Dördüncü deneme: çeşitlendirilmiş veri (synthetic-v2)
+
+İşlev başına 16 eğitim kalıbı, 1. denemenin ayarları (3 tur, lr 2e-5). Doğrulama kaybı 0,037'den 0,022'ye indi.
+Genel bit/bayt 1,2924 — temel modelden (1,2953) bile iyi; uzun mesafede kişi uyumu 25/30 (temel 26/30). Yani
+genel Türkçe gerilemesinin nedeni veri darlığıymış. Test: birebir %69, araç adı %78, parametreler %78, tür %81.
+
+Kalan hata çoğunlukla "eldeki adet" sorusu: model "kullanılabilir stok" şablonunu seçiyor ve çıkarmayı yanlış
+yapıyor (73 − 66 için "2"). Soru gerçekten iki anlamlı; ama çıkarma hatası modelin aritmetik sınırı. Araç
+tasarımında hesaplanan değerin (örneğin `available`) araç sonucunda verilmesi bu hatayı ortadan kaldırır.
