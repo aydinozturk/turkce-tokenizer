@@ -172,3 +172,20 @@ export ORGU_MIX=mix ORGU_MIX_SHA256="$(cut -c1-64 mix/mix.sha256)"
 export ORGU_INIT=../dense-1b-ready-1912-v1/data/orgu-1b-7f4f1673332877c7/latest.pt ORGU_LR_START=3e-5
 export ORGU_SMOKE_RECEIPT=<yeni-h100-kaydı.json>
 ```
+
+Deneme kaydı donanım adını birebir karşılaştırır. Farklı bir GPU türünde sürdürmek için o kartta yeni bir deneme kaydı alın. Kayıt dosyasının 13 GB'lık geçici yazımı için `ORGU_SCRATCH` olarak pod'un yerel diskini kullanın.
+
+### Devam eğitimi sonucu
+
+22–23 Aralık'ta 15.259 adımın tamamı bitti (2.000.027.648 token, LR 3e-5'ten 0'a). Eğitim A100 SXM 80 GB ve H100 PCIe üzerinde, iki makine kesintisinde son kayıttan sürdürüldü. Sürdürmelerde doğrulama kaybı kayıttaki değeri tekrarladı. Model [Örgü-1B Base v0.1](https://huggingface.co/aydinozturk/Orgu-1B-Base-v0.1) olarak yayımlandı. Adım adım kayıplar [orgu-1b-training.json](../../results/orgu-1b-training.json), son ölçüm [orgu-1b-15259-eval.json](../../results/orgu-1b-15259-eval.json) içinde.
+
+| Ölçüm | 51.142. adım | Devam sonrası |
+|---|---:|---:|
+| Doğal Türkçe ortalama bit/bayt (5 alan) | 1,2990 | 1,2965 |
+| Vikipedi / Haber bit/bayt | 1,1161 / 0,8572 | 1,0847 / 0,8123 |
+| IMST / OPUS bit/bayt | 1,4979 / 1,6562 | 1,5169 / 1,7046 |
+| Kaynak doğrulaması, nat/token (Cosmos, FineWeb2-HQ, Mogan, Wiki) | 3,059 · 4,143 · 3,290 · 3,516 | 2,987 · 4,033 · 3,169 · 3,416 |
+| BİLGEM doğrulaması, nat/token | 1,964 | 2,116 |
+| Uzun mesafede kişi uyumu (226 çiftlik test) | 34/60 | 56/60 |
+
+Ansiklopedi ve haber metninde kazanç, konuşma dili ve kısa cümlelerde gerileme var. Beş alanın ortalaması neredeyse değişmedi. %25 noktasında kurulan otomatik durdurma ölçütü (1,2993 > 1,2990) eğitimi gereksiz yere durdurdu. Bu kadar küçük farklar için ölçüm gürültüsünü hesaba katan bir eşik kullanın.
