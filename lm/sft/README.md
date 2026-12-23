@@ -118,3 +118,35 @@ Kalan tür hatalarının tamamı tek test kalıbı: "{kod} stok ayırma sonucunu
 cevap miktarı sormak; model önce stoğa bakıyor. Bu kalıp eğitimdeki eksik-miktar ifadelerinden uzak ve
 tartışmalı bir durum. Sonuç: küçük modelde araç tasarımı (hesaplanmış alanlar) ve ifade çeşitliliği, eğitim
 ayarlarından çok daha belirleyici.
+
+## Gerçek veriyle SFT planı (sem-mcp)
+
+Sentetik denemeler üç ders verdi: (1) genel Türkçeyi koruyan şey öğrenme oranından çok veri çeşitliliği;
+(2) 1B model aritmetikte güvenilmez, hesaplanmış değerler araç sonucunda gelmeli; (3) lr 2e-5 ve kaybın
+asistan tokenlarıyla sınırlanması yeterli. Gerçek verinin toplam görünümü (`final-16384`, yalnız eğitim):
+
+| Ölçü | Değer |
+|---|---:|
+| Konuşma | 9.428 (8.927 farklı ilk istek; çeşitlilik sorunu yok) |
+| Çağrılan araç | 68; en sık 10 araç çağrıların %79'u, 17 araçta 20'den az çağrı |
+| Konuşma başına çağrı | medyan 3, %90'lık dilim 5 |
+| Araç sonucu uzunluğu | medyan 1,3 bin, %90'lık dilim 11 bin, %99'luk dilim 34 bin karakter |
+| Tam sığan konuşma | 2048'de %11, 16384'te %84 |
+| Token / hedef token | 2048: 14,1 M / 0,65 M · 16384: 76,1 M / 2,64 M |
+
+Araç sonuçları uzun olduğu için asıl eğitim 16384 bağlamda olmalı; 2048 sürümü çoğu konuşmada yalnız ilk
+çağrıyı öğretir. Bu, ayrı bir 16k/YaRN ön eğitimi yerine SFT'nin kendisini uzun bağlam uyarlaması yapar.
+
+1. **Gizlilik kararı (kullanıcı):** veri ve ağırlıklar RunPod ağ diskine çıkar mı? Çıkmazsa eğitim yerel
+   GPU gerektirir. Ağırlıklar her durumda özel kalır, yayımlanmaz.
+2. **Ölçüm hazırlığı (yerel, ücretsiz):** `score.py`'ye KV önbelleği eklenmeli; şu hâliyle 16k önekte her
+   token tüm diziyi yeniden işler. Ölçüye "yazma girişimi" (önizlemesiz yazma çağrısı) ve "sonuçta olmayan
+   sayı" eklenmeli. Test 532 konuşma, 1.954 tur; 68 aracın seyrek olanları ayrıca raporlanmalı.
+3. **Kısa hız ölçümü (~0,3 USD):** `--limit 16384 --yarn 8` ile 20 adım; bellek, token/saniye ve doğrulama
+   kaybının ilk eğimi. Bellek yetmezse etkinlik yeniden hesaplama (activation checkpointing) eklenir.
+4. **Ana eğitim:** 2 tur, lr 2e-5, YaRN 8, `budget` 16384. Süre ve maliyet 3. adımın hızından hesaplanır;
+   76 M token/tur için A100'de kaba tahmin 1–2 saat/tur, yani 4–9 USD (ölçülmedi).
+5. **Değerlendirme:** test puanı, genel bit/bayt, uzun mesafede kişi uyumu ve 4–12k uzun bağlam kaybı
+   (`eval_long.py`); temel modelin sıfır atış YaRN 8 sonuçlarıyla karşılaştırma.
+6. **Araç tarafı önerisi (sem-mcp):** model çıkarma/toplama yapmasın diye sonuçlara hesaplanmış alanlar
+   (kullanılabilir miktar, toplam tutar gibi) eklenmesi; çok uzun sonuçların özetlenmesi bağlamı da kısaltır.
