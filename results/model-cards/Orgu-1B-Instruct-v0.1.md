@@ -20,7 +20,7 @@ inference: false
 
 [Örgü-1B Base v0.1](https://huggingface.co/aydinozturk/Orgu-1B-Base-v0.1) üzerine Türkçe instruction verisiyle SFT (supervised fine-tuning) yapılmış deneysel bir chat modelidir. Kısa sorulara akıcı Türkçe cevap verir; bilgi, hesap ve kod sorularında sık hata yapar. Tool calling eğitimi almadı. Eğitim single-turn konuşmalarla yapıldı; multi-turn sohbette ikinci cevaplar zayıf, soruyu tekrar edebiliyor.
 
-[Temel model](https://huggingface.co/aydinozturk/Orgu-1B-Base-v0.1) · [SFT kodu](https://github.com/aydinozturk/turkce-tokenizer/tree/59000a5a8c8361f40d1cba861b19a717c1a2cf1c/lm/sft) · [Kullanım ve vLLM](https://github.com/aydinozturk/orgu-llm) · [Tokenizer araştırması](https://github.com/aydinozturk/turkce-tokenizer/tree/main/v2)
+[Temel model](https://huggingface.co/aydinozturk/Orgu-1B-Base-v0.1) · [SFT kodu](https://github.com/aydinozturk/turkce-tokenizer/tree/e38fecf/lm/sft) · [Kullanım ve vLLM](https://github.com/aydinozturk/orgu-llm) · [Tokenizer araştırması](https://github.com/aydinozturk/turkce-tokenizer/tree/main/v2)
 
 ## Hızlı başlangıç
 
@@ -45,7 +45,7 @@ assistant
 {"text":"..."}<EOS>
 ```
 
-OpenAI uyumlu `/v1/chat/completions` için [turkce-tokenizer deposundaki](https://github.com/aydinozturk/turkce-tokenizer/tree/59000a5a8c8361f40d1cba861b19a717c1a2cf1c/lm/sft) `serve_chat.py` kullanılabilir (`ORGU_BACKEND=torch` veya vLLM); LangChain `ChatOpenAI` ile bağlanır. Bu sunucu bu modelle vLLM backend'inde ayrıca test edilmedi.
+OpenAI uyumlu `/v1/chat/completions` için [turkce-tokenizer deposundaki](https://github.com/aydinozturk/turkce-tokenizer/tree/e38fecf/lm/sft) `serve_chat.py` kullanılabilir (`ORGU_BACKEND=torch` veya vLLM); LangChain `ChatOpenAI` ile bağlanır. Bu sunucu bu modelle vLLM backend'inde ayrıca test edilmedi.
 
 ## Eğitim
 
@@ -78,7 +78,7 @@ Adım adım train/validation loss [training.json](training.json), kaynaklar ve l
 >
 > **Cevap:** Şirketimiz, satışlarında yüzde yirmi artış oldu ve iki yeni şehirde şube açtı. Çalışan sayımız iki katına çıktı.
 
-Bilinen hatalar: "12 elma 4 kişiye" sorusuna 5 diyor; gezegenleri "A, B, C…" diye sayabiliyor; kendini tanıtırken placeholder tekrarına düşebiliyor; kod örnekleri bozuk. 20 sorunun tamamı [sonuç dosyasında](https://github.com/aydinozturk/turkce-tokenizer/blob/59000a5a8c8361f40d1cba861b19a717c1a2cf1c/results/orgu-1b-instruct.json).
+Bilinen hatalar: "12 elma 4 kişiye" sorusuna 5 diyor; gezegenleri "A, B, C…" diye sayabiliyor; kendini tanıtırken placeholder tekrarına düşebiliyor; kod örnekleri bozuk. 20 sorunun tamamı [sonuç dosyasında](https://github.com/aydinozturk/turkce-tokenizer/blob/e38fecf/results/orgu-1b-instruct.json).
 
 ## Sınırlamalar ve lisans
 
