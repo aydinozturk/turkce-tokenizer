@@ -1,8 +1,8 @@
 """Turkish evaluation for the local Örgü Base export, run from repository root."""
 
+import argparse
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -48,8 +48,17 @@ def corpus():
     return report
 
 
-def contrasts():
-    from tr_pairs import pairs
+def wilson(k, n, z=1.96):
+    c = (k + z * z / 2) / (n + z * z)
+    h = z * math.sqrt(k * (n - k) / n + z * z / 4) / (n + z * z)
+    return round(c - h, 3), round(c + h, 3)
+
+
+def contrasts(large=False):
+    if large:
+        from tr_pairs_large import pairs
+    else:
+        from tr_pairs import pairs
 
     rows = pairs()
     values = score(
@@ -72,6 +81,11 @@ def contrasts():
             )
     for tag, group in results.items():
         wins = np.array([x["advantage_bits"] for x in group]) > 0
+        if large:
+            k, n = int(wins.sum()), len(wins)
+            both = int(wins.reshape(-1, 2).all(axis=1).sum())
+            print(f"{tag}: {k}/{n} = {k / n:.3f} 95% {wilson(k, n)}  çift {both}/{n // 2}")
+            continue
         print(
             tag,
             wins.sum(),
@@ -102,10 +116,19 @@ def samples():
 
 
 if __name__ == "__main__":
-    w, meta = load(default_model)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("kind", choices=["samples", "contrasts", "large", "corpus"])
+    parser.add_argument("--folder", type=Path, default=default_model)
+    args = parser.parse_args()
+    w, meta = load(args.folder)
     tok = Orgu88V2()
-    kind = sys.argv[1]
-    result = {"samples": samples, "contrasts": contrasts, "corpus": corpus}[kind]()
-    (default_model.parent / f"tr-{kind}.json").write_text(
+    kind = args.kind
+    result = {
+        "samples": samples,
+        "contrasts": contrasts,
+        "large": lambda: contrasts(large=True),
+        "corpus": corpus,
+    }[kind]()
+    (args.folder.parent / f"tr-{kind}.json").write_text(
         json.dumps({"meta": meta, "results": result}, ensure_ascii=False, indent=2)
     )

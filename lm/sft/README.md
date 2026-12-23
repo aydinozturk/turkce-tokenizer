@@ -1,0 +1,37 @@
+# Örgü ile araç çağrısı eğitimi
+
+Bu dizin yerel ms-swift kayıtlarını denetimli ince ayar (SFT) için hazırlar. Ön eğitimden sonra kullanılmak üzere tasarlandı. Araçlar çalıştırılmaz. Betikler model indirmez ve veri göndermez.
+
+## Hazırlık
+
+Depo kökünden çalıştırın. Python 3.12, ana projenin bağımlılıkları ve C++17 derleyicisi gerekir. Girdi dizinindeki `train_*.jsonl` dosyalarının her satırında JSON dizgesi olarak `tools` ve liste olarak `messages` bulunmalıdır. İlk iki rol system ve user, son rol assistant olmalıdır. Her çağrı grubunun hemen ardından çağrı sırasıyla birer tool_response beklenir.
+
+```sh
+.venv/bin/python lm/sft/prepare.py data/source data/sft-2048 --limit 2048
+.venv/bin/python lm/sft/check.py data/sft-2048
+```
+
+Her hazırlıkta yeni bir çıktı dizini seçin. Daha uzun bağlam için örneğin `--limit 16384` kullanılabilir. Mevcut Örgü MoE yapılandırması 2.048 token destekler. Büyük sınırla veri hazırlamak modelin bağlam kapasitesini değiştirmez.
+
+- `clean-*.jsonl` tüm turları ve araç şemalarını ms-swift biçiminde saklar. Baştaki düşünme blokları çıkarılır. E-posta ve tanınan bazı gizli alanlar maskelenir. Ad, işletme bilgisi ve başka hassas veriler kalabilir. Özel verileri ve bunlarla eğitilmiş ağırlıkları özel tutun.
+- `sft-<limit>-*.jsonl` her konuşmanın sığan en uzun tamamlanmış asistan turuna kadarki bölümünü içerir. Yarım JSON veya kesilmiş cevap eklenmez. Hiç hedef sığmazsa örnek yalnızca temiz dosyada kalır. Tekrarlanan token dizileri elenir.
+- `report.json` kaynak ve sözlük özetlerini, örnek sayılarını, toplam ve hedef tokenları verir. `excluded.jsonl` biçim hataları için dosya, satır ve neden içerir.
+- İlk kullanıcı isteği Unicode, harf büyüklüğü, boşluk ve sayı bakımından normalleştirilir. SHA-256 özeti aynı olan istekler birlikte yaklaşık %90 eğitim, %5 doğrulama ve %5 test olarak ayrılır. Bu işlem anlamca benzer tüm istekleri veya ortak müşteri kayıtlarını tespit etmez. İki bağlam sürümü birbiriyle örtüşür. Bunları birleştirmeyin.
+
+## İleti biçimi ve kayıp
+
+Her satırdaki `group` bölme anahtarı, `clean_line` ilgili temiz dosyanın 1 tabanlı satır numarasıdır. Modele yalnızca `input_ids` ve `labels` verilir. Etiketler kaydırılmamıştır. Örgü-88K v2 her metin parçasını ayrı ayrı kodlar. Aynı biçimi çıkarımda da kullanın.
+
+1. BOS, ardından sistem metni ve kısa araç kataloğu tek satır JSON olarak gelir. 24 araca kadar isimler ve parametre adları bulunur. İsteğe bağlı parametreler soru işareti ile işaretlenir. Daha büyük kataloglarda araç adları son noktadan ayrılıp ad alanına göre gruplanır. Katalog seçiminde modelden beklenen cevap kullanılmaz. Tam açıklamalar ve türler temiz dosyadadır.
+2. Kullanıcı ve araç sonuçları tek anahtarlı JSON satırlarıdır. Asistanın sırası düz metin `assistant\n` ile başlar.
+3. Asistan tek bir JSON nesnesi üretir. Metin varsa `text`, çağrılar varsa `calls` bulunur. Her çağrı `name` ve `arguments` içerir. EOS turu bitirir. Birden fazla çağrının sonuçları kaynak sırasını korur.
+4. Sistem, şema, kullanıcı ve araç sonuçları için etiketler -100'dür. Kaynakta `loss: false` taşıyan veya önizleme olmayan yazma çağrısı içeren grubun tüm çıktısı o turda maskelenir. Sadece seçilen asistan yanıtları ve EOS dil modelleme kaybına katılır. Yönlendirici dengeleme kaybı ayrıca hesaplanır.
+5. Dönüştürücü araç adlarını ve üst düzey parametre anahtarlarını kontrol eder. Gerçek serviste tam şema, kullanıcı yetkisi, önizleme ve onay denetimi ayrıca uygulanmalıdır. Maskeleme bu denetimleri sağlamaz.
+
+## Modelle kontrol
+
+```sh
+uv run --no-project --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with pyahocorasick==2.3.1 lm/sft/moe.py data/sft-2048
+```
+
+[Model adaptörü](moe.py) tek örnekte yalnızca hedef tokenlardan önceki konumlar için sözlük skorlarını hesaplar. Küçük ağda standart maskeli kayıpla eşitliği ve bir güncellemeyi denetler. `--full` seçeneği rastgele başlatılmış [tam MoE modeli](../plan_moe/README.md) üzerinde tek ileri geçiş yapar. Bu kontroller ağırlık kaydetmez. Ön eğitim ve SFT sonrasında araç adı doğruluğunu, parametre eşleşmesini, yanlış yazma girişimlerini ve son yanıtların araç sonuçlarıyla tutarlılığını ayrı ölçün.

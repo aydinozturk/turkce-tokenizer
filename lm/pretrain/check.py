@@ -1,9 +1,12 @@
 """Check causal shift, loss, gradients and the exact tied parameter count."""
 
-from model import F, V, setup, torch
+import torch
+import torch.nn.functional as F
+from model import setup
+from profiles import V, selected
 
 model, _ = setup()
-assert sum(p.numel() for p in model.parameters()) == 405387520
+assert sum(p.numel() for p in model.parameters()) == selected()[1].parameters
 ids = torch.randint(V, (2, 33), device="cuda")
 with torch.autocast("cuda", torch.bfloat16):
     loss = model(ids[:, :-1], ids[:, 1:])

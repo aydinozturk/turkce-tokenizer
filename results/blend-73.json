@@ -1,0 +1,282 @@
+{
+  "seed": 73,
+  "tags": {
+    "control": "cmp-control-20261219-002603",
+    "enriched": "cmp-enriched-20261219-002603"
+  },
+  "steps": 500,
+  "ctx": 256,
+  "targets_per_file": 32768,
+  "nats_per_token": {
+    "control": {
+      "FineWeb2-HQ": 10.118468880653381,
+      "Cosmos": 10.07599401473999,
+      "Mogan": 9.945964336395264,
+      "Wiki-Tr-Plus": 10.03009021282196,
+      "Synthetic-Web": 9.559008240699768,
+      "Synthetic-Stories": 9.889803886413574,
+      "Synthetic-Math": 9.620699167251587
+    },
+    "enriched": {
+      "FineWeb2-HQ": 9.82420301437378,
+      "Cosmos": 9.811769247055054,
+      "Mogan": 9.690472483634949,
+      "Wiki-Tr-Plus": 9.918633818626404,
+      "Synthetic-Web": 9.852078437805176,
+      "Synthetic-Stories": 9.924888253211975,
+      "Synthetic-Math": 9.690137147903442
+    }
+  },
+  "train_nll_last50": {
+    "control": 9.688466835021973,
+    "enriched": 9.884893169403076
+  },
+  "relative": {
+    "FineWeb2-HQ": -0.029082054780268336,
+    "Cosmos": -0.02622319617284477,
+    "Mogan": -0.02568799204571785,
+    "Wiki-Tr-Plus": -0.011112202565543869,
+    "Synthetic-Web": 0.030659058944796296,
+    "Synthetic-Stories": 0.0035475290714914094,
+    "Synthetic-Math": 0.007217560745295844
+  },
+  "macro": {
+    "web": {
+      "control": 10.046809077262878,
+      "enriched": 9.775481581687927,
+      "relative": -0.027006335393492995
+    },
+    "bilge": {
+      "control": 9.774900376796722,
+      "enriched": 9.84643441438675,
+      "relative": 0.007318134695247796
+    }
+  },
+  "checks": {
+    "train_tokens": {
+      "control": 2048001,
+      "enriched": 2048001
+    },
+    "val_targets_scored": {
+      "FineWeb2-HQ": 32768,
+      "Cosmos": 32768,
+      "Mogan": 32768,
+      "Wiki-Tr-Plus": 32768,
+      "Synthetic-Web": 32768,
+      "Synthetic-Stories": 32768,
+      "Synthetic-Math": 32768
+    },
+    "max_token": 87998,
+    "overlap_gram": 32,
+    "overlap_windows_per_file": 32738,
+    "overlap_windows": {
+      "FineWeb2-HQ": {
+        "control": 0,
+        "enriched": 0
+      },
+      "Cosmos": {
+        "control": 0,
+        "enriched": 0
+      },
+      "Mogan": {
+        "control": 0,
+        "enriched": 0
+      },
+      "Wiki-Tr-Plus": {
+        "control": 0,
+        "enriched": 0
+      },
+      "Synthetic-Web": {
+        "control": 0,
+        "enriched": 0
+      },
+      "Synthetic-Stories": {
+        "control": 0,
+        "enriched": 0
+      },
+      "Synthetic-Math": {
+        "control": 0,
+        "enriched": 0
+      }
+    },
+    "overlap_max_fraction": 0.0,
+    "run_dirs_new": true,
+    "comparison_new": true,
+    "finite_loss": true,
+    "no_overwrite": true
+  },
+  "common_bpb": {
+    "control": {
+      "wiki2": 2.6121112237709436,
+      "imst": 2.4106849998848263,
+      "opus": 2.602145648854983,
+      "boun": 2.371448737455046,
+      "cnn": 2.2704205205508474,
+      "macro": 2.453362226103329
+    },
+    "enriched": {
+      "wiki2": 2.5721602749229984,
+      "imst": 2.3902453194307007,
+      "opus": 2.6108648675659616,
+      "boun": 2.3512738372736774,
+      "cnn": 2.1786309358599,
+      "macro": 2.4206350470106477
+    }
+  },
+  "mix": {
+    "seed": 73,
+    "block": 2048,
+    "blocks": {
+      "control": {
+        "Wiki-Tr-Plus": 50,
+        "Synthetic-Math": 100,
+        "Synthetic-Stories": 250,
+        "Synthetic-Web": 600
+      },
+      "enriched": {
+        "Wiki-Tr-Plus": 50,
+        "Synthetic-Math": 100,
+        "Synthetic-Stories": 250,
+        "Synthetic-Web": 300,
+        "Cosmos": 100,
+        "Mogan": 100,
+        "FineWeb2-HQ": 100
+      }
+    },
+    "sources": {
+      "Wiki-Tr-Plus": {
+        "read": 1554,
+        "train_tokens": 105420,
+        "train_docs": 98,
+        "candidate_tokens": 99108,
+        "candidate_docs": 110,
+        "length_or_invalid": 320,
+        "eval_overlap": 92,
+        "quota": 930,
+        "contact": 3,
+        "original_holdout": 1,
+        "validation_docs": 34,
+        "validation_tokens": 35226
+      },
+      "Synthetic-Math": {
+        "read": 1943,
+        "train_tokens": 204892,
+        "train_docs": 363,
+        "candidate_tokens": 98367,
+        "candidate_docs": 188,
+        "eval_overlap": 138,
+        "contact": 8,
+        "original_holdout": 4,
+        "quota": 1242,
+        "validation_docs": 68,
+        "validation_tokens": 32884
+      },
+      "Synthetic-Stories": {
+        "read": 1919,
+        "eval_overlap": 162,
+        "train_tokens": 512350,
+        "train_docs": 958,
+        "candidate_tokens": 98457,
+        "candidate_docs": 190,
+        "contact": 8,
+        "original_holdout": 8,
+        "quota": 593,
+        "validation_docs": 63,
+        "validation_tokens": 33177
+      },
+      "Synthetic-Web": {
+        "read": 2270,
+        "train_tokens": 1228910,
+        "train_docs": 1969,
+        "candidate_tokens": 99333,
+        "candidate_docs": 165,
+        "eval_overlap": 74,
+        "contact": 23,
+        "quota": 37,
+        "original_holdout": 2,
+        "validation_docs": 52,
+        "validation_tokens": 32904
+      },
+      "Cosmos": {
+        "read": 21876,
+        "train_tokens": 204952,
+        "train_docs": 332,
+        "length_or_invalid": 4154,
+        "source": 1529,
+        "duplicate": 40,
+        "contact": 622,
+        "candidate_tokens": 99244,
+        "candidate_docs": 175,
+        "spam": 488,
+        "eval_overlap": 261,
+        "site_cap": 866,
+        "language": 386,
+        "quota": 13023,
+        "validation_docs": 47,
+        "validation_tokens": 32789
+      },
+      "Mogan": {
+        "read": 5621,
+        "train_tokens": 204984,
+        "train_docs": 430,
+        "language": 299,
+        "candidate_tokens": 98485,
+        "candidate_docs": 172,
+        "eval_overlap": 203,
+        "length_or_invalid": 415,
+        "spam": 39,
+        "contact": 61,
+        "score": 239,
+        "duplicate": 1,
+        "site_cap": 85,
+        "quota": 3677,
+        "validation_docs": 58,
+        "validation_tokens": 32886,
+        "shared_span_docs": 2
+      },
+      "FineWeb2-HQ": {
+        "read": 7597,
+        "train_tokens": 206511,
+        "train_docs": 547,
+        "length_or_invalid": 197,
+        "score": 3493,
+        "language": 624,
+        "candidate_tokens": 98345,
+        "candidate_docs": 268,
+        "source": 179,
+        "contact": 100,
+        "eval_overlap": 31,
+        "site_cap": 101,
+        "spam": 15,
+        "quota": 2042,
+        "validation_docs": 84,
+        "validation_tokens": 32976
+      }
+    },
+    "inputs": {
+      "FineWeb2-HQ": "afd44b234fe48438947946643389ec579a9256349a636f937ff516135658ec87",
+      "Cosmos": "0952d0365a7668125646e3e5083c377ba7228e0b3ae578a91474595b1733a4c7",
+      "Mogan": "8d8f4e918d842f29fe630a7443dc8b97c1125fe1bd9b0102b07647298e7bcd3e",
+      "Synthetic-Stories": "6a3e417f65bd303a311d01652dc33694f0bce4c6bac0b08e7295745ffe5a8634",
+      "Synthetic-Math": "42659d15d2710959b875c5ae865e90b96c58be9aea927f2ff7432aee0d2ac176",
+      "Wiki-Tr-Plus": "2b90b902e69ac9821edb416de440ab3cfea5ce14467e4bff52bceb65c62cf7ca",
+      "Synthetic-Web": "3baa62713edaf2c3505410dc14fd4ba1bb268556876d0f63f71c1dc4c786fb76",
+      "data/orgu-v2/exclude.txt": "e6738f0c4594b29521e118c1c23a2778655e9f37b30a38c65df92aa847755b14",
+      "lm/cache/common.json": "c41a79cf64785f6faa022f1846f59fdd24bd478c9933c8f5ef40df2e87faded8",
+      "data/orgu-v2/work/holdout.json": "6d32d06824c685d433de257fb7ee0921765f03bc5d131f8e9a474cd5c5589989",
+      "models/orgu88-v2.json": "5f0fee6447d16ba9379afa3c416711742dab283376595cb4f7798a4f69eb4c14",
+      "models/lemmas.json": "7542564a40d3fd22d76ddd86c28addd19e03889b16751b67e13da1ce5b05d04f"
+    },
+    "outputs": {
+      "Cosmos.val": "4facc14f81a6aec919109d0113996ec83f8c0d27cec2bf3cd564b91b4ee16dbd",
+      "FineWeb2-HQ.val": "030ed12a851121e51d61ac97e0a1842e1eb74f2ca2195a58e6b16b7d3394b71e",
+      "Mogan.val": "769567a2f7e38fe812c1c88f8d0507aed2ea30e3a094e5e434b235f2d8f77249",
+      "Synthetic-Math.val": "648423d594eaec96ccb5b48e10dc90b37e46747f5133626c802deb39eaf121ed",
+      "Synthetic-Stories.val": "efd648cff89689835c47d7527447ef15fbd58286293b724edddfebfba39e30f8",
+      "Synthetic-Web.val": "d9c396b83a4827e30127d95485feb2165553469fbb7355b8b9d52aff604b3097",
+      "Wiki-Tr-Plus.val": "a37aed9d6b8bbab635ae8fe45d3668c4694037c67446c7f0330e7eec6df2f51b",
+      "control.bin": "aebb66f3955dcfb2ddd2c063ed3c23ddf465eae2edbfc56f9a0ca420f0197ed4",
+      "enriched.bin": "9fd45ac563ac2b4bbc6160ec44a015a3d6fa8581e83e5d47ab251fd30e5174ba"
+    }
+  }
+}

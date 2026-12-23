@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import torch
+from profiles import PROFILES
 from transformers import AutoModelForCausalLM
 
 root = Path(__file__).resolve().parents[2]
@@ -23,7 +24,9 @@ assert not any(
     info.get(key)
     for key in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")
 ), info
-assert sum(p.numel() for p in model.parameters()) == 405387520
+assert sum(p.numel() for p in model.parameters()) in {
+    p.parameters for p in PROFILES.values()
+}
 assert all(torch.isfinite(p).all() for p in model.parameters())
 assert model.lm_head.weight is model.model.embed_tokens.weight
 prompts = [

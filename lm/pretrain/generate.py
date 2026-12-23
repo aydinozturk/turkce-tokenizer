@@ -2,7 +2,9 @@
 
 import argparse
 
-from model import Model, T, torch
+import torch
+from model import Model
+from profiles import PROFILES, T
 
 from orgu import Orgu88V2
 
@@ -12,8 +14,8 @@ parser.add_argument("prompt")
 parser.add_argument("--tokens", type=int, default=80)
 args = parser.parse_args()
 tok = Orgu88V2()
-m = Model()
 state = torch.load(args.path, weights_only=True, mmap=True, map_location="cpu")
+m = Model(PROFILES[state.get("size", "405m")])
 m.load_state_dict(state.get("model", state))
 m.cuda().eval()
 torch.manual_seed(73)

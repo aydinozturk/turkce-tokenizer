@@ -35,7 +35,9 @@ Bit/bayt sütunu, her tokenizerla eğitilen **13.465.000 parametreli** modelin b
 | 175.076 metinde eşit parametreli karşılaştırma | [lm/EQUAL.md](lm/EQUAL.md) |
 | 8.192 metinde üç `seed` ile deney | [lm/MATCHED.md](lm/MATCHED.md) |
 | 11M dil modeli | [lm/README.md](lm/README.md) · [18 model](https://huggingface.co/aydinozturk/turkce-tokenizer) |
-| Örgü-405M ön eğitim kodu | [lm/pretrain/README.md](lm/pretrain/README.md) |
+| BİLGEM ve üç Türkçe web kaynağıyla veri karışımı deneyi | [lm/blend/README.md](lm/blend/README.md) |
+| Örgü-405M ve 1B–3B ön eğitim kodu | [lm/pretrain/README.md](lm/pretrain/README.md) |
+| 2,23B toplam ve 1B aktif parametreli Örgü MoE prototipi | [lm/plan_moe/README.md](lm/plan_moe/README.md) |
 | 9B mimari ve bütçe taslağı | [lm/plan9b/README.md](lm/plan9b/README.md) |
 | Lisanslar ve atıflar | [NOTICE.md](NOTICE.md) |
 

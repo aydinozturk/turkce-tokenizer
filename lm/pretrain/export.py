@@ -4,11 +4,13 @@ import json
 import os
 from pathlib import Path
 
-from model import FF, D, L, T, V, torch
+import torch
+from profiles import PROFILES, T, V
 from safetensors.torch import save_file
 
 
-def export(state, step, tokens, dest):
+def export(state, step, tokens, dest, cfg):
+    D, L, FF = cfg.width, cfg.layers, cfg.ff
     dest.mkdir(parents=True, exist_ok=True)
     weights = {
         "model.embed_tokens.weight": state["emb.weight"],
@@ -17,7 +19,7 @@ def export(state, step, tokens, dest):
     for i in range(L):
         src = f"layers.{i}."
         dst = f"model.layers.{i}."
-        q, k, v = state[src + "qkv.weight"].split([D, 320, 320])
+        q, k, v = state[src + "qkv.weight"].split([D, cfg.kv_width, cfg.kv_width])
         gate, up = state[src + "up.weight"].chunk(2)
         for name, w in {
             "self_attn.q_proj": q,
@@ -31,7 +33,7 @@ def export(state, step, tokens, dest):
             "post_attention_layernorm": state[src + "ff_norm"],
         }.items():
             weights[dst + name + ".weight"] = w
-    assert sum(x.numel() for x in weights.values()) == 405387520
+    assert sum(x.numel() for x in weights.values()) == cfg.parameters
     data = {
         k: v.detach().to(device="cpu", dtype=torch.bfloat16, copy=True).contiguous()
         for k, v in weights.items()
@@ -42,8 +44,8 @@ def export(state, step, tokens, dest):
         "hidden_size": D,
         "intermediate_size": FF,
         "num_hidden_layers": L,
-        "num_attention_heads": 20,
-        "num_key_value_heads": 5,
+        "num_attention_heads": cfg.heads,
+        "num_key_value_heads": cfg.kv_heads,
         "max_position_embeddings": T,
         "rms_norm_eps": 1e-5,
         "rope_theta": 10000.0,
@@ -70,4 +72,10 @@ if __name__ == "__main__":
 
     p = Path(sys.argv[1])
     ckpt = torch.load(p, map_location="cpu", mmap=True, weights_only=True)
-    export(ckpt["model"], ckpt["step"], ckpt["step"] * ckpt["N"], Path(sys.argv[2]))
+    export(
+        ckpt["model"],
+        ckpt["step"],
+        ckpt["step"] * ckpt["N"],
+        Path(sys.argv[2]),
+        PROFILES[ckpt.get("size", "405m")],
+    )
