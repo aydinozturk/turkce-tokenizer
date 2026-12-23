@@ -234,3 +234,7 @@ Genel Türkçe gerilemesi kalktı: B temel modelden bile biraz iyi. Test kaybı 
 kalitesi benzer: B özetlemeyi ilk kez gerçekten yaptı, iklim listesi tekrarsız, çocuk ve doğum günü cevapları
 daha yerinde; ama gezegenleri "A, B, C…" diye saydı, kendini tanıtırken "[Adınız]" tekrarına düştü, Python
 cevabı bozuk, 12/4 için yine 5 dedi. A'nın Python cevabında şablon JSON'u sızdı. Yayın adayı: B.
+
+Yayın: B varyantı [aydinozturk/Orgu-1B-Instruct-v0.1](https://huggingface.co/aydinozturk/Orgu-1B-Instruct-v0.1)
+olarak yayımlandı. Kart `results/model-cards/Orgu-1B-Instruct-v0.1.md`, depodaki bağımsız sohbet betiği
+`results/model-cards/Orgu-1B-Instruct-v0.1-chat.py` (eğitim satırlarıyla 31/31 aynı token dizisi).
