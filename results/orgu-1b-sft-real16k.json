@@ -1,5 +1,5 @@
 {
- "run": "Örgü-1B Instruct v0.1 (B) + SFT on general-16384 (real tool dialogues, template v2, 8 held-out tools), 16384 context, YaRN 8, 2 epochs, lr 2e-5, 546 steps, 32 rows/step, general text ratio 0.5, H100 PCIe ~2.1 h",
+ "run": "Örgü-1B Instruct v0.1 (B) + SFT on general-16384 (real tool dialogues, template v2, 8 held-out tools), 16384 context, YaRN 8, 2 epochs, lr 2e-5, 546 steps, 32 rows/step, general text ratio 0.5, ~2.1 h",
  "val": {
   "step0": 2.6642,
   "100": 0.689,

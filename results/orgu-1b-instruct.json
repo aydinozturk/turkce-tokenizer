@@ -1,5 +1,5 @@
 {
- "setup": "Örgü-1B Base v0.1 + Aya (Turkish) and merve/turkish_instructions, 52,599 rows, 5.15M tokens, 2 epochs, lr 2e-5, 822 steps, A100 ~16 min",
+ "setup": "Örgü-1B Base v0.1 + Aya (Turkish) and merve/turkish_instructions, 52,599 rows, 5.15M tokens, 2 epochs, lr 2e-5, 822 steps, ~16 min",
  "test_loss": {
   "base": 3.1611379481593795,
   "instruct": 2.476704405391108

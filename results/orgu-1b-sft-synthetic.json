@@ -1,5 +1,5 @@
 {
- "run": "Örgü-1B (step 15259) + SFT on data/sem-mcp/synthetic-v1, 2048 context, 3 epochs, lr 2e-5, 108 steps, A100 ~2 min",
+ "run": "Örgü-1B (step 15259) + SFT on data/sem-mcp/synthetic-v1, 2048 context, 3 epochs, lr 2e-5, 108 steps, ~2 min",
  "tool_calls_test": {
   "base": {
    "turns": 240,

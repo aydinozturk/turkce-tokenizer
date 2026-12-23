@@ -1,8 +1,8 @@
 """Örgü-1B Instruct ile Türkçe sohbet. Yerel HF klasöründen veya sürüm deposundan okur.
 
-Eğitimdeki şablonu kurar: BOS, {"system","tools"} başlığı, her kullanıcı mesajı için bir
+Eğitimdeki chat template'i kurar: BOS, {"system","tools"} başlığı, her kullanıcı mesajı için bir
 {"user": ...} satırı, "assistant" satırı ve {"text": ...} JSON cevabı + EOS. Her parça ayrı
-tokenlaştırılır. Argümansız çalıştırılırsa geçmişi tutan etkileşimli sohbet açar.
+tokenize edilir. Argümansız çalıştırılırsa geçmişi tutan interaktif sohbet açar.
 """
 
 import argparse
