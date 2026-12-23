@@ -264,5 +264,63 @@
   },
   "best_val": 0.02164592296672317,
   "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft4-2312/out/best"
+ },
+ "run5": {
+  "setup": "synthetic-v3 (v2 + sim.inventory returns computed 'available'), 3 epochs, lr 2e-5",
+  "tool_calls_test": {
+   "turns": 240,
+   "call_turns": 96,
+   "exact": 0.8792,
+   "json": 1.0,
+   "kind": 0.9,
+   "names": 1.0,
+   "arguments": 1.0
+  },
+  "misses": [
+   {
+    "want": "{\"text\":\"SIM-54000 için kaç adet ayırmayı önizleyeyim?\"}",
+    "got": "{\"calls\":[{\"name\":\"sim.inventory\",\"arguments\":{\"code\":\"SIM-54000\"}}]}"
+   },
+   {
+    "want": "{\"text\":\"SIM-54001 için kaç adet ayırmayı önizleyeyim?\"}",
+    "got": "{\"calls\":[{\"name\":\"sim.inventory\",\"arguments\":{\"code\":\"SIM-54001\"}}]}"
+   },
+   {
+    "want": "{\"text\":\"SIM-54002 için kaç adet ayırmayı önizleyeyim?\"}",
+    "got": "{\"calls\":[{\"name\":\"sim.inventory\",\"arguments\":{\"code\":\"SIM-54002\"}}]}"
+   },
+   {
+    "want": "{\"text\":\"SIM-54003 için kaç adet ayırmayı önizleyeyim?\"}",
+    "got": "{\"calls\":[{\"name\":\"sim.inventory\",\"arguments\":{\"code\":\"SIM-54003\"}}]}"
+   },
+   {
+    "want": "{\"text\":\"SIM-54004 için kaç adet ayırmayı önizleyeyim?\"}",
+    "got": "{\"calls\":[{\"name\":\"sim.inventory\",\"arguments\":{\"code\":\"SIM-54004\"}}]}"
+   },
+   {
+    "want": "{\"text\":\"SIM-54005 için kaç adet ayırmayı önizleyeyim?\"}",
+    "got": "{\"calls\":[{\"name\":\"sim.inventory\",\"arguments\":{\"code\":\"SIM-54005\"}}]}"
+   }
+  ],
+  "bpb": {
+   "wiki2": 1.1074608186526569,
+   "imst": 1.5027568595928278,
+   "opus": 1.6924586348609763,
+   "boun": 1.3648738474873294,
+   "cnn": 0.8203967910133305,
+   "macro": 1.2975893903214242
+  },
+  "large_contrast_pairs": {
+   "Kişi uyumu": "11/30",
+   "Uzun mesafede kişi uyumu": "22/30",
+   "Çoğul kişi uyumu": "15/30",
+   "İyelik": "32/32",
+   "Hâl eki": "32/32",
+   "Renk, ilk kişi": "2/24",
+   "Renk, ikinci kişi": "1/24",
+   "Başkent": "22/24"
+  },
+  "best_val": 0.009932170544030531,
+  "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft5-2312/out/best"
  }
 }

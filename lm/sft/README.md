@@ -107,3 +107,14 @@ genel Türkçe gerilemesinin nedeni veri darlığıymış. Test: birebir %69, ar
 Kalan hata çoğunlukla "eldeki adet" sorusu: model "kullanılabilir stok" şablonunu seçiyor ve çıkarmayı yanlış
 yapıyor (73 − 66 için "2"). Soru gerçekten iki anlamlı; ama çıkarma hatası modelin aritmetik sınırı. Araç
 tasarımında hesaplanan değerin (örneğin `available`) araç sonucunda verilmesi bu hatayı ortadan kaldırır.
+
+### Beşinci deneme: araç hesaplanmış değeri döndürüyor (synthetic-v3)
+
+v2'ye tek ek: `sim.inventory` sonucu `available` değerini de verir. Ayarlar 4. deneme ile aynı. Test: birebir
+%88, araç adı ve parametreler %100, tür %90; doğrulama kaybı 0,0099. Genel bit/bayt 1,2976 (temel 1,2953),
+uzun mesafede kişi uyumu 22/30. Sayı hataları tamamen kalktı: model artık çıkarma yapmıyor, sayıyı kopyalıyor.
+
+Kalan tür hatalarının tamamı tek test kalıbı: "{kod} stok ayırma sonucunu tahmini olarak göster." Beklenen
+cevap miktarı sormak; model önce stoğa bakıyor. Bu kalıp eğitimdeki eksik-miktar ifadelerinden uzak ve
+tartışmalı bir durum. Sonuç: küçük modelde araç tasarımı (hesaplanmış alanlar) ve ifade çeşitliliği, eğitim
+ayarlarından çok daha belirleyici.
