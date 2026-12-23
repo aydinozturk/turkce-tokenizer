@@ -153,3 +153,28 @@ Araç sonuçları uzun olduğu için asıl eğitim 16384 bağlamda olmalı; 2048
    (`eval_long.py`); temel modelin sıfır atış YaRN 8 sonuçlarıyla karşılaştırma.
 6. **Araç tarafı önerisi (sem-mcp):** model çıkarma/toplama yapmasın diye sonuçlara hesaplanmış alanlar
    (kullanılabilir miktar, toplam tutar gibi) eklenmesi; çok uzun sonuçların özetlenmesi bağlamı da kısaltır.
+
+## OpenAI uyumlu sohbet API'si (LangChain)
+
+[chat.py](chat.py) OpenAI `messages` + `tools` isteğini eğitimdeki şablona birebir çevirir (BOS, sistem ve kısa
+katalog satırı, `{"user"}`/`{"tool_response"}` satırları, `assistant\n`, JSON cevap, EOS) ve modelin
+`{"text"|"calls"}` çıktısını OpenAI `tool_calls` iletisine dönüştürür. Biçime uymayan çıktı çağrıya
+çevrilmez, metin olarak döner. Sentetik v3'ün 1.440 kaydının tamamında ve gerçek test kümesinin 532 kaydında
+üretilen tokenlar eğitim satırlarıyla aynıdır ([test_chat.py](test_chat.py) bunu gizli veri olmadan sınar).
+
+[serve_chat.py](serve_chat.py) `/v1/chat/completions` ve `/v1/models` sunar; vLLM (GPU) veya `ORGU_BACKEND=torch`
+(KV önbellekli açgözlü üretim, GPU'suz) ile çalışır. Varsayılan sıcaklık 0'dır; yalnız `tool_choice: auto`
+desteklenir; akış istenirse cevap tek parça gönderilir.
+
+```sh
+ORGU_MODEL=runs/sft/out/best PYTHONPATH=.:lm/pretrain:lm/sft python lm/sft/serve_chat.py
+```
+
+```python
+from langchain_openai import ChatOpenAI
+llm = ChatOpenAI(base_url="http://127.0.0.1:8000/v1", api_key="local", model="orgu-1b-sft", temperature=0)
+agent_llm = llm.bind_tools(tools)
+```
+
+Model aracı yalnız önerir; çalıştıran istemcidir. Yetki, önizleme ve onay denetimleri ajan tarafında kalmalıdır.
+Katalog yalnız araç ve parametre adlarını içerir: model eğitimde görmediği araçları açıklamasından öğrenemez.
