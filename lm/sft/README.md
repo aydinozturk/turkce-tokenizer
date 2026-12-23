@@ -218,3 +218,19 @@ akıcı Türkçe yazıyor (Ankara, gezegen sırası, kod incelemesi, stok sayım
 (e-postada müşteriye soru sorma). Genel bit/bayt %7 kötüleşti: Alpaca çevirisinin dar ve yapay üslubu modeli
 kaydırıyor. Sonraki adım: çevirinin payını azaltmak, sentetik denemelerdeki gibi genel metin ve çeşitli
 kaynaklarla karıştırmak, daha az tur.
+
+### İkinci instruct denemesi: daha az çeviri
+
+Aya'nın tamamı ve merve satırlarının %30'u (18.312 satır, 1,81 M token), 1 tur, lr 1e-5. B varyantı ayrıca hedef
+tokenların yarısı kadar BİLGEM ön eğitim metni karıştırır. Test ve doğrulama ilk denemeyle aynıdır.
+
+| Ölçü | Temel | v1 | A | B |
+|---|---:|---:|---:|---:|
+| Test kaybı | 3,161 | 2,477 | 2,576 | 2,588 |
+| Genel bit/bayt (makro) | 1,2953 | 1,3906 | 1,2984 | **1,2936** |
+| Uzun mesafede kişi uyumu | 26/30 | 16/30 | 22/30 | 22/30 |
+
+Genel Türkçe gerilemesi kalktı: B temel modelden bile biraz iyi. Test kaybı v1'den yüksek (daha az uyum), cevap
+kalitesi benzer: B özetlemeyi ilk kez gerçekten yaptı, iklim listesi tekrarsız, çocuk ve doğum günü cevapları
+daha yerinde; ama gezegenleri "A, B, C…" diye saydı, kendini tanıtırken "[Adınız]" tekrarına düştü, Python
+cevabı bozuk, 12/4 için yine 5 dedi. A'nın Python cevabında şablon JSON'u sızdı. Yayın adayı: B.

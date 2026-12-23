@@ -129,5 +129,217 @@
    "instruct": "Güneş sistemindeki gezegenleri Güneş'e yakınlık sırasına göre Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs ve Neptün."
   }
  ],
- "weights": "network volume only: /workspace/orgu-bilge-prep/claude-instruct-2312/out/best"
+ "weights": "network volume only: /workspace/orgu-bilge-prep/claude-instruct-2312/out/best",
+ "v2": {
+  "A": {
+   "setup": "Aya TR + 30% of merve (18,312 rows, 1.81M tokens), 1 epoch, lr 1e-5, 287 steps",
+   "test_loss": 2.57643672382818,
+   "bpb": {
+    "wiki2": 1.0948956753528964,
+    "imst": 1.519675540663936,
+    "opus": 1.6969260296625992,
+    "boun": 1.36615738550746,
+    "cnn": 0.8145658462918053,
+    "macro": 1.2984440954957395
+   },
+   "large_contrast_pairs": {
+    "Kişi uyumu": "15/30",
+    "Uzun mesafede kişi uyumu": "22/30",
+    "Çoğul kişi uyumu": "15/30",
+    "İyelik": "31/32",
+    "Hâl eki": "32/32",
+    "Renk, ilk kişi": "0/24",
+    "Renk, ikinci kişi": "1/24",
+    "Başkent": "22/24"
+   },
+   "samples": [
+    {
+     "prompt": "Türkiye'nin başkenti neresidir ve neden başkent olarak seçilmiştir?",
+     "answer": "Türkiye'nin başkenti Ankara, ülkenin başkenti olarak belirlenmiştir. Başkent olmanın avantajları arasında, ülkenin politik, ekonomik, kültürel ve idari merkezi olması, ülkenin ulusal ve uluslararası ilişkilerde merkezi bir rol oynaması sayılabilir. Başkent aynı zamanda ülkenin kültürel ve sanatsal etkinliklerine de ev sahipliği yapar."
+    },
+    {
+     "prompt": "Fotosentezi bir ortaokul öğrencisine anlatır mısın?",
+     "answer": "Fotosentez, bir bitki tarafından güneş ışığını kullanarak glikoz ve oksijen üretmek için karbondioksit ve suyu nasıl kullandığını açıklamaktır. Bu, bitkilerin yaşamlarının bir parçasıdır ve bitkilerin büyümesi ve gelişmesi için gereklidir."
+    },
+    {
+     "prompt": "Sabah erken kalkmak için üç pratik öneri ver.",
+     "answer": "1. Her gece yatmadan önce 10 dakika boyunca 30 saniye boyunca derin nefes alma egzersizi yapın. 2. Yatmadan önce su içmek, bitki çayları içmek veya rahatlatıcı bir banyo yapmak gibi sakinleştirici aktiviteler yapın. 3. Yatmadan önce ekranlardan uzak durun."
+    },
+    {
+     "prompt": "İstanbul hakkında kısa bir şiir yaz.",
+     "answer": "İstanbul'un renkli sokaklarında kaybolmayı seviyorum. Kalbimde büyüleyici bir şehir var - binlerce yıllık tarihi ile büyüleyici bir şehir. Gezmek için doyasıya fırsatlar sunuyor - her biri benzersiz ve unutulmaz anılarla dolu. Ne yazık ki, bazen bu büyüleyici şehirde kaybolmak da kolay oluyor."
+    },
+    {
+     "prompt": "Bir müşteriye siparişinin gecikeceğini bildiren kibar bir e-posta yaz.",
+     "answer": "Sayın Müşterimiz, Siparişinizin belirtilen süre içinde gönderilmeyeceğinden dolayı özür dileriz. Lütfen siparişinizi mümkün olan en kısa sürede bize ulaştırdığınızdan emin olun. Müşterimize iyi dileklerimizi iletin."
+    },
+    {
+     "prompt": "Yapay zekâ ile makine öğrenmesi arasındaki fark nedir?",
+     "answer": "Makine öğrenimi algoritmaları, geçmiş verileri analiz ederek gelecekteki olayları tahmin etmeye çalışır. Yapay zekâ algoritmaları ise karar vermek için verilere dayanır ve geleceği tahmin etmek için karar vermeye yardımcı olur."
+    },
+    {
+     "prompt": "Aşağıdaki cümleyi daha resmî hale getir: Toplantıya gelemiyorum, kusura bakmayın.",
+     "answer": "Toplantıya gelemiyorum, özür dilerim."
+    },
+    {
+     "prompt": "12 elma 4 kişiye eşit paylaştırılırsa her kişiye kaç elma düşer?",
+     "answer": "12 elmanın 4 kişiye eşit paylaştırıldığı durumda, her kişiye 6 elma düşer."
+    },
+    {
+     "prompt": "Sağlıklı bir kahvaltı için menü öner.",
+     "answer": "Sağlıklı bir kahvaltı için, tam tahıllı bir tahıllı omlet, taze meyve ve sebzeler, tam tahıllı bir tost, meyve ve yoğurt, ceviz ve badem, yulaf ezmesi ve fındık gibi tam tahıllı bir kahvaltılık gevrek ve yumurta gibi tam tahıllı bir kahvaltılık gevreğin yanı sıra meyve ve sebzeleri de içeren bir salata olmalıdır."
+    },
+    {
+     "prompt": "Bir yazılım ekibinde kod incelemesinin faydaları nelerdir?",
+     "answer": "Bir yazılım ekibinde kod incelemesinin çeşitli faydaları vardır. İlk olarak, kod incelemesinin amacı, kod kalitesini ve doğruluğunu artırmaktır. Yazılım geliştirme sürecinin her aşamasında kod incelemesinin kullanılması, kodun daha güvenli, verimli ve hatasız olmasını sağlar. Ek olarak, kod incelemesinin kullanılması, ekip üyeleri arasında iletişimi ve işbirliğini geliştirmeye yardımcı olur ve yazılım geliştirme sürecindeki sorunların daha kolay tespit edilmesine ve çözülmesine yardımcı olur. Son olarak, kod incelemesinin kullanılması, yazılım projelerinin zamanında ve bütçe dahilinde tamamlanmasını sağlamaya yardımcı olabilir."
+    },
+    {
+     "prompt": "Kendini kısaca tanıt.",
+     "answer": "Merhaba, ben Alex. Alex, Toronto Üniversitesi'nde yüksek lisans öğrencisiyim. Aynı zamanda bir blog yazarıyım. Blogumda, Toronto'daki en iyi restoranlar ve restoranlar hakkında yazılar yazıyorum. Toronto'daki en iyi restoranları listeledim ve bu restoranları tavsiye ediyorum. Ayrıca, Toronto'daki en iyi restoranları keşfetmenize yardımcı olacak bir rehber de yazdım."
+    },
+    {
+     "prompt": "İklim değişikliğinin başlıca nedenlerini sırala.",
+     "answer": "İklim değişikliğinin ana nedenleri arasında insan faaliyetleri sonucu atmosfere salınan sera gazları, fosil yakıtların yakılması, ormansızlaşma ve ormansızlaşma gibi insan faaliyetleri, ormansızlaşma, ormanların aşırı ve yanlış kullanımı, hava kirliliği, okyanus asitlenmesi ve okyanus akıntılarındaki değişiklikler yer almaktadır. Bu faktörler, atmosferde ısıyı hapseder ve sera gazı miktarını artırarak küresel sıcaklıkların yükselmesine yol açar."
+    },
+    {
+     "prompt": "Bir iş görüşmesinde en çok sorulan üç soru ve iyi cevap önerileri nedir?",
+     "answer": "İşte bir iş görüşmesinde sorabileceğiniz üç soru: - Sizi işe almanın nedeni nedir? - Ne tür deneyimler arıyorsunuz? - Neden bu pozisyona başvurduğunuzu açıklamak ister misiniz? - Bir özgeçmiş veya motivasyon mektubu yazmak için ne gibi adımlar attınız?"
+    },
+    {
+     "prompt": "Türk kahvesi nasıl yapılır?",
+     "answer": "Kahve telvesini bir tencerede kaynayan suya koyun ve köpüğünün kaybolmasını bekleyin. Ardından telveleri süzgeçten geçirip bir fincana dökün. Üzerine tarçın serpip servis yapın."
+    },
+    {
+     "prompt": "Şu metni tek cümleyle özetle: Şirketimiz bu yıl satışlarını yüzde yirmi artırdı, iki yeni şehirde şube açtı ve çalışan sayısını iki katına çıkardı.",
+     "answer": "Şirketimiz bu yıl satışlarını yüzde yirmi artırdı, iki yeni şehirde şube açtı ve çalışan sayısını iki katına çıkardı."
+    },
+    {
+     "prompt": "Python'da bir listeyi tersine çevirmenin iki yolunu göster.",
+     "answer": "{\"text\":\"Python'da bir listeyi tersine çevirmek için birkaç yol vardır. 1. Listeyi bir döngü kullanarak tersine çevirin: # Python'da list.py l i = 5 # Python'da list.py.insert([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1, 2, 3, 4, 5]) # Listeyi tersine çevirmek için # list.py.remove([1,"
+    },
+    {
+     "prompt": "Kitap okumayı sevmeyen bir çocuğa okumayı nasıl sevdirebiliriz?",
+     "answer": "Kitap okumayı sevdirmek için kitap okuma saatinin uygun şekilde düzenlenmesi önemlidir. Kitap okumayı sevdirmek için kitap okuma saati düzenlenmelidir. Kitap okuma saatleri dışında kitap okuma alışkanlığı kazandırılmalıdır. Kitap okuma saati dışında kitap okuma alışkanlığı kazandırılmak isteniyorsa, kitap okuma saati dışında kitap okuma saatleri düzenlenmelidir. Kitap okuma saati dışında kitap okuma alışkanlığı kazandırılmak isteniyorsa, kitap okuma saati dışında kitap okuma saatleri düzenlenmelidir."
+    },
+    {
+     "prompt": "Depo stok sayımı neden düzenli yapılmalıdır?",
+     "answer": "Depo stok sayımı düzenli yapılmalıdır. Düzenli envanter kontrolü ve deponun düzenli kontrolü; mal ve hizmetlerin zamanında satın alınmasına, stokların verimli bir şekilde yönetilmesine ve mal ve hizmetlerin zamanında teslim edilmesine olanak tanır. Düzenli envanter kontrolü, herhangi bir mal ve hizmetin zamanında satın alınamaması veya zamanında teslim edilmemesi nedeniyle müşteri memnuniyetsizliği ve stok maliyetlerinin artması gibi olumsuz sonuçlara yol açabilir. Düzenli envanter kontrolü, bir kuruluşun finansal durumunu ve faaliyetlerini daha iyi anlamak için de gereklidir."
+    },
+    {
+     "prompt": "Bir arkadaşıma doğum günü mesajı yazar mısın?",
+     "answer": "Arkadaşım için doğum günü mesajı yazmak için güzel bir düşünceydi. Onu ne kadar sevdiğimi bilmesini ve doğum gününü özel ve unutulmaz hale getirmesini diliyorum."
+    },
+    {
+     "prompt": "Güneş sistemindeki gezegenleri Güneş'e yakınlık sırasıyla say.",
+     "answer": "Güneş sistemindeki gezegenleri Güneş'e yakınlık sırasıyla sırasıyla Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs ve Neptün."
+    }
+   ],
+   "weights": "network volume only: /workspace/orgu-bilge-prep/claude-instruct2-2312/A/best"
+  },
+  "B": {
+   "setup": "Aya TR + 30% of merve (18,312 rows, 1.81M tokens), 1 epoch, lr 1e-5, 287 steps, plus general Turkish text at 0.5x targets (work/{001,037,073,109}.bin)",
+   "test_loss": 2.587667311285635,
+   "bpb": {
+    "wiki2": 1.0943482889039502,
+    "imst": 1.5082010615429382,
+    "opus": 1.691348025598626,
+    "boun": 1.3604472739951663,
+    "cnn": 0.8136846348818173,
+    "macro": 1.2936058569844997
+   },
+   "large_contrast_pairs": {
+    "Kişi uyumu": "13/30",
+    "Uzun mesafede kişi uyumu": "22/30",
+    "Çoğul kişi uyumu": "15/30",
+    "İyelik": "31/32",
+    "Hâl eki": "32/32",
+    "Renk, ilk kişi": "0/24",
+    "Renk, ikinci kişi": "2/24",
+    "Başkent": "22/24"
+   },
+   "samples": [
+    {
+     "prompt": "Türkiye'nin başkenti neresidir ve neden başkent olarak seçilmiştir?",
+     "answer": "Türkiye'nin başkenti Ankara'dır."
+    },
+    {
+     "prompt": "Fotosentezi bir ortaokul öğrencisine anlatır mısın?",
+     "answer": "Fotosentez, güneş enerjisini kullanarak karbondioksit ve suyu besine dönüştüren bir işlemdir. Oksijen ve glikoz üretmek için güneş enerjisini kullanır. Güneş enerjisi olmadan, bitkiler yaşayamaz ve fotosentez yapamazlar."
+    },
+    {
+     "prompt": "Sabah erken kalkmak için üç pratik öneri ver.",
+     "answer": "Sabah erken kalkmanın faydalarından biri, güne enerjik bir başlangıç yapabilmenizdir. Bu nedenle, güne erken başlamak için birkaç pratik öneriden bahsedebiliriz. 1. Erken kalkın: Sabah erken kalkmak, güne daha enerjik başlamanıza yardımcı olur ve güne zinde başlamanızı sağlar. 2. Mola verin: Güne erken başlamak, gün içindeki stresi ve yorgunluğu azaltmaya yardımcı olur. 3. Düzenli egzersiz yapın: Güne erken başlamak, güne daha enerjik başlamanızı sağlar."
+    },
+    {
+     "prompt": "İstanbul hakkında kısa bir şiir yaz.",
+     "answer": "İstanbul her zaman büyüleyici, heyecan verici ve heyecan verici bir yerdir. Her köşesinde bir sürpriz var. Güzel bir manzara ve büyüleyici bir kültür ve tarih var. Bir zamanlar şehrin kalbi olan İstanbul bugün de birçok güzelliği ve cazibe merkezini barındırıyor."
+    },
+    {
+     "prompt": "Bir müşteriye siparişinin gecikeceğini bildiren kibar bir e-posta yaz.",
+     "answer": "Sevgili [Müşteri Adı], Siparişinizin gecikmesi için özür dileriz. Lütfen gecikmeyi azaltmak için gerekli adımları atarak gecikmeyi en aza indirebiliriz. Lütfen [Adınız], [İletişim Bilgileriniz], [Tarih]. [Sipariş ayrıntılarını] gönderin."
+    },
+    {
+     "prompt": "Yapay zekâ ile makine öğrenmesi arasındaki fark nedir?",
+     "answer": "Makine öğrenimi algoritmaları, verilerdeki kalıpları ve ilişkileri tanımlamak için geçmiş verileri kullanır. Bu algoritmalar, kalıpları tanımlamak için kendi verilerini ve algoritmalarını kullanır ve verilerdeki kalıpları öğrenip tahmin edebilir. Öte yandan yapay zekâ algoritmaları, verileri analiz etmek ve tahminler yapmak için yapay zekayı kullanır. Yapay zekâ algoritmaları genellikle mevcut verilerden öğrenerek tahmine dayalı kararlar almak için kullanılır."
+    },
+    {
+     "prompt": "Aşağıdaki cümleyi daha resmî hale getir: Toplantıya gelemiyorum, kusura bakmayın.",
+     "answer": "Toplantıya gelemiyorum."
+    },
+    {
+     "prompt": "12 elma 4 kişiye eşit paylaştırılırsa her kişiye kaç elma düşer?",
+     "answer": "12 elma 4 kişiye eşit olarak paylaştırılırsa her birine 5 elma düşer."
+    },
+    {
+     "prompt": "Sağlıklı bir kahvaltı için menü öner.",
+     "answer": "Sağlıklı bir kahvaltı için öneriler:- Yulaf ezmesi: Yulaf ezmesi, kahvaltı için en popüler seçeneklerden biridir. Tam tahıllı bir yulaf ezmesi, lif, protein ve sağlıklı yağlar açısından zengindir ve tokluk hissi sağlar.- Tam tahıllı ekmek: Tam tahıllı ekmek, lif, protein ve sağlıklı yağlar açısından zengindir ve sindirimi kolaylaştırır.- Meyve ve yoğurt: Meyve ve yoğurt, vitamin, mineral ve lif açısından zengindir ve güne sağlıklı bir başlangıç yapmanızı sağlar.- Tam tahıllı granola: Tam tahıllı granola, enerji dolu ve besleyici bir seçenektir.- Tam tahıllı ekmek: Tam tahıllı ekmekler, lif, protein ve sağlıklı yağlar açısından zengindir ve güne sağlıklı bir başlangıç yapmanızı sağlar.- Tam tahıllı smoothie: Tam tahıllı smoothie, vitamin, mineral ve lif açısından zengindir ve güne enerjik bir başlangıç yapmanızı sağlar.- Meyve ve kuruyemiş karışımı: Meyve ve kuruyemiş karışımı, sağlıklı yağlar, lif ve antioksidanlar açısından zengindir ve güne sağlıklı bir başlangıç yapmanızı sağlar.- Tam tahıllı granola: Tam tahıllı granola, enerji dolu ve besleyici bir seçenektir.- Tam tahıllı ekmek: Tam tahıllı ekmek, lif, protein ve sağlıklı yağlar açısından zengindir ve güne sağlıklı bir başlangıç yapmanızı sağlar.- Meyve ve meyve karışımı: Meyve ve meyve karışımı, sağlıklı yağlar, lif ve antioksidanlar açısından zengindir ve güne sağlıklı bir başlangıç yapmanızı sağlar."
+    },
+    {
+     "prompt": "Bir yazılım ekibinde kod incelemesinin faydaları nelerdir?",
+     "answer": "Bir yazılım ekibinde kod incelemesinin birçok faydası vardır. Öncelikle, ekip üyelerinin birbirlerinin kodunu incelemesine olanak tanır, bu da hataların hızlı bir şekilde tespit edilmesine ve düzeltilmesine yardımcı olur. Ayrıca, ekip üyeleri kodun kalitesini artırabilir ve yeni özellikler geliştirmeye yardımcı olabilir."
+    },
+    {
+     "prompt": "Kendini kısaca tanıt.",
+     "answer": "Merhaba, ben Deniz, [Adınız]. [Adınız] olarak tanınıyorum. Aslında ben [Adınız] ve [Adınız] olarak tanınıyorum. Ben [Adınız] ve [Adınız] olarak tanınıyorum. Ben [Adınız], ben [Adınız], ben [Adınız] olarak tanınıyorum."
+    },
+    {
+     "prompt": "İklim değişikliğinin başlıca nedenlerini sırala.",
+     "answer": "İklim değişikliğinin başlıca nedenleri arasında fosil yakıtların yakılması, ormansızlaşma, endüstriyel faaliyetler ve iklim değişikliğine neden olan diğer insan faaliyetleri yer alıyor."
+    },
+    {
+     "prompt": "Bir iş görüşmesinde en çok sorulan üç soru ve iyi cevap önerileri nedir?",
+     "answer": "İş görüşmesinde sorulabilecek sorular arasında şunlar bulunur: - Ne kadar süredir iş arıyorsunuz? - Ne tür bir iş arıyorsunuz? - Hangi becerilerinizi ve deneyimlerinizi vurguluyorsunuz? - Sahip olduğunuz en iyi iş hangisi? - Hangi üniversitelerden mezun oldunuz? - Ne tür sorumluluklarınız var? - Bir şirkette çalışma süreniz ne kadar? - Başka hangi becerileri sergiliyorsunuz? - Hangi şirket kültürüne uyum sağlıyorsunuz? - Daha önce hangi projelerde yer aldınız? - Diğer iş deneyimleriniz var mı? - Pozisyonu ne kadar süredir alıyorsunuz? - Şirkette ne kadar süredir çalışıyorsunuz? - Pozisyonla ilgili herhangi bir sorunuz var mı? - Yeni işvereninize karşı nasıl bir tutum sergilersiniz? - Hangi iletişim tarzını tercih edersiniz?"
+    },
+    {
+     "prompt": "Türk kahvesi nasıl yapılır?",
+     "answer": "Türk kahvesi yapmak için gerekli malzemeler şunlardır: 2 su bardağı sıcak su, 2 tatlı kaşığı şeker, 1 çay kaşığı tarçın, 1/2 çay kaşığı tuz ve 1/2 çay kaşığı öğütülmüş kahve. Kahveyi yapmak için suyu kaynatın ve şekeri ekleyin, su kaynamaya başlayana kadar bekleyin ve tarçını ekleyin. Kahveyi ocaktan alın ve sıcak suyun üzerine dökün. 3 dakika karıştırın ve ardından süzün. Kahveyi servis yapmak için tabağa alın ve üzerine sıcak suyu dökün. İsteğe bağlı olarak isteğe bağlı olarak kahveyi dilimleyin ve servis edin. Türk kahvesi, misafirlerinize ikram edebileceğiniz en lezzetli ikramlardan biridir."
+    },
+    {
+     "prompt": "Şu metni tek cümleyle özetle: Şirketimiz bu yıl satışlarını yüzde yirmi artırdı, iki yeni şehirde şube açtı ve çalışan sayısını iki katına çıkardı.",
+     "answer": "Şirketimiz, satışlarında yüzde yirmi artış oldu ve iki yeni şehirde şube açtı. Çalışan sayımız iki katına çıktı."
+    },
+    {
+     "prompt": "Python'da bir listeyi tersine çevirmenin iki yolunu göster.",
+     "answer": "Python'da bir listeyi tersine çevirmek için şu kodu kullanabilirsiniz: \"\n\"Yukarıdaki örnekte, \"\" işaretçisinin içine \"\" işaretini koyarsanız, \"\" işareti kaldırılır ve \"\" işaretçisinin içine \"\" işareti koyarsınız. \"\" işaretçisinin sonuna \"\" işareti eklerseniz, \"\" işaretçisinin içine \"\" işareti ve \"\" işareti ekler."
+    },
+    {
+     "prompt": "Kitap okumayı sevmeyen bir çocuğa okumayı nasıl sevdirebiliriz?",
+     "answer": "Kitap okumayı sevdirmek için çocuğunuzu kitap okumaya zorlamanız gerekmez. Onun için kitap okuyabileceği bir ortam yaratmaya çalışın. Örneğin bir masa etrafında ya da odada okuma köşesi oluşturabilirsiniz. Ayrıca kitap okumayı eğlenceli hale getirecek oyunlar ve aktiviteler de sunabilirsiniz."
+    },
+    {
+     "prompt": "Depo stok sayımı neden düzenli yapılmalıdır?",
+     "answer": "Depo stok sayımı düzenli yapılmalıdır. Deponun düzenli bir şekilde yönetilmesi, stok kontrolü için çok önemlidir. Düzenli olarak yapılan depo stok sayımı ile depodaki stok seviyeleri takip edilebilir ve deponun ne zaman dolacağı veya tükeneceği tahmin edilebilir. Düzenli depo stok sayımı ile depodaki stokların daha iyi yönetilmesi sağlanabilir ve stok seviyeleri kontrol edilebilir."
+    },
+    {
+     "prompt": "Bir arkadaşıma doğum günü mesajı yazar mısın?",
+     "answer": "Arkadaşımın doğum günü kutlu olsun! Umarım harika bir doğum günü olur ve ona ne kadar değer verdiğimizi bir kez daha gösteririz. Doğum günü mesajını gönderin!"
+    },
+    {
+     "prompt": "Güneş sistemindeki gezegenleri Güneş'e yakınlık sırasıyla say.",
+     "answer": "Güneş sistemindeki gezegenler Güneş'e yakınlık sırasına göre A, B, C, D, E ve F şeklinde sıralanır."
+    }
+   ],
+   "weights": "network volume only: /workspace/orgu-bilge-prep/claude-instruct2-2312/B/best"
+  }
+ }
 }

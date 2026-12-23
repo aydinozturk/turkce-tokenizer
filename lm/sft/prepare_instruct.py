@@ -37,8 +37,12 @@ def key(text):
     return " ".join(re.sub(r"\W+", " ", text.casefold()).split())
 
 
+def hashed(text):
+    return int(hashlib.sha256(key(text).encode()).hexdigest()[:8], 16)
+
+
 def bucket(text):
-    h = int(hashlib.sha256(key(text).encode()).hexdigest()[:8], 16) % 1000
+    h = hashed(text) % 1000
     return "train" if h < 950 else "validation" if h < 975 else "test"
 
 
@@ -65,7 +69,7 @@ class Tok:
         return self.enc.encode(text).tolist()
 
 
-def run(raw, dest, limit):
+def run(raw, dest, limit, merve_keep=1.0):
     os.umask(0o077)
     dest.mkdir(parents=True, exist_ok=False)
     stats, seen = Counter(), set()
@@ -84,6 +88,10 @@ def run(raw, dest, limit):
                 continue
             seen.add(k)
             split = split or ("train" if source == "aya" else bucket(prompt))
+            # Keep a hashed share of translated training rows; validation and test stay whole.
+            if source == "merve" and split == "train" and (hashed(prompt) // 1000) % 1000 >= merve_keep * 1000:
+                stats["dropped_merve_share"] += 1
+                continue
             messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt},
                         {"role": "assistant", "content": answer}]
             ids, labels = encode(messages, [], tok, 2)
@@ -96,7 +104,7 @@ def run(raw, dest, limit):
             print(dump({"input_ids": ids, "labels": labels, "source": source}), file=files[split])
         for f in files.values():
             f.close()
-    (dest / "report.json").write_text(json.dumps({"limit": limit, "system": SYSTEM, **stats}, indent=2) + "\n")
+    (dest / "report.json").write_text(json.dumps({"limit": limit, "system": SYSTEM, "merve_keep": merve_keep, **stats}, indent=2) + "\n")
     print(json.dumps(stats, indent=1))
 
 
@@ -105,5 +113,6 @@ if __name__ == "__main__":
     ap.add_argument("raw", type=Path)
     ap.add_argument("dest", type=Path)
     ap.add_argument("--limit", type=int, default=2048)
+    ap.add_argument("--merve-keep", type=float, default=1.0, help="Share of merve training rows to keep")
     args = ap.parse_args()
-    run(args.raw, args.dest, args.limit)
+    run(args.raw, args.dest, args.limit, args.merve_keep)
