@@ -1,6 +1,6 @@
 # Örgü-52K ile Türkçe dil modeli
 
-Apple M4 Pro üzerinde MLX ile sıfırdan eğitilmiş, 10.985.600 parametreli bir sonraki token tahmin modeli. Türkçe metinlerin olasılığını ölçebilir ve metin sürdürebilir. Sohbet veya talimat eğitimi yapılmadı. Serbest üretimde yanlış bilgi, tekrar ve konu kayması sık görülüyor. Özellikle bellek açıkken eğitimden cümleler aktarabilir.
+MLX ile sıfırdan eğitilmiş, 10.985.600 parametreli bir sonraki token tahmin modeli. Türkçe metinlerin olasılığını ölçebilir ve metin sürdürebilir. Sohbet veya talimat eğitimi yapılmadı. Serbest üretimde yanlış bilgi, tekrar ve konu kayması sık görülüyor. Özellikle bellek açıkken eğitimden cümleler aktarabilir.
 
 **Önerilen kullanım** — benzer iki Türkçe ifadenin model tarafından ne kadar beklenir bulunduğunu karşılaştırmak. Örneğin model bellekle “Ankara'da” için 12,58 bit, “Ankara'de” için 17,95 bit hesapladı. Daha düşük maliyet, modelin daha olası bulduğu diziyi gösterir. Bu skor bir dilbilgisi kuralının doğruluk olasılığı değildir.
 
@@ -35,7 +35,7 @@ grep '  lm/cache/ek.bin$' lm/checksums.txt | shasum -a 256 -c -
 
 ## Uzun eğitim
 
-Üç model aynı karıştırılmış 175.076 metnin neredeyse tamamını bir kez gördü. Örgü ve Min 44.711.936, BPE 44.990.464 tahmin hedefi gördü. Akışın sonundaki eksik grup atıldı. Başlangıç tohumu 73. Ön denemelerdeki ağırlıklar kullanılmadı.
+Üç model aynı karıştırılmış 175.076 metnin neredeyse tamamını bir kez gördü. Örgü ve Min 44.711.936, BPE 44.990.464 target token gördü. Akışın sonundaki eksik grup atıldı. `seed` 73. Ön denemelerdeki ağırlıklar kullanılmadı.
 
 | Model | Vikipedi | IMST | OPUS | BOUN | Haber | Ortalama ↓ | Ek seçimi ↑ | Kişi uyumu ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -46,28 +46,28 @@ grep '  lm/cache/ek.bin$' lm/checksums.txt | shasum -a 256 -c -
 | Örgü | 1,720 | 1,968 | 2,138 | 1,862 | 1,381 | 1,8140 | 1257 | 201 |
 | BPE | 1,732 | 1,986 | 2,170 | 1,875 | 1,385 | 1,8293 | 1225 | **205** |
 
-İlk altı sayısal sütun bit/bayt. Min, aynı sözlükte minimum token sayısını koruyup Türkçe kök ve ek tercihlerini kapatır. Standart BPE aynı sözlüğün normal birleştirme sırasını kullanır. Örgü'nün BPE'ye göre kaybı %0,834 daha düşük. %95 eşleştirilmiş bootstrap aralığı %0,698 ile %0,977. Min ile Örgü arasındaki farkta aralık sıfırı içeriyor. Bu nedenle Türkçe kuralların tek başına kaybı düşürdüğü sonucu çıkmıyor.
+İlk altı sayısal sütun BPB (bits per byte). Min, aynı sözlükte minimum token sayısını koruyup Türkçe kök ve ek tercihlerini kapatır. Standart BPE aynı sözlüğün normal birleştirme sırasını kullanır. Örgü'nün BPE'ye göre loss değeri %0,834 daha düşük. %95 eşleştirilmiş bootstrap aralığı %0,698 ile %0,977. Min ile Örgü arasındaki farkta aralık sıfırı içeriyor. Bu nedenle Türkçe kuralların tek başına loss'u düşürdüğü sonucu çıkmıyor.
 
-**En büyük kazanım** eğitim verisindeki son 1–8 tokenlık eşleşmelerin devamlarını sinir ağının tahminleriyle karıştırınca geldi. Örgü modelinde kayıp %10,01 azaldı (%95 aralık %9,75–10,28). Aynı bellek BPE'ye de uygulanınca Örgü'nün avantajı %0,385. Tek token sıklığına dayanan kontrol 2,446, onun üzerine aynı türde bellek eklenen sinir ağsız kontrol 1,811 bit/bayt verdi. Bu kontroller için [ölçümler](runs/corpus-ek-73/control.json) mevcut.
+**En büyük kazanım** eğitim verisindeki son 1–8 tokenlık eşleşmelerin devamlarını sinir ağının tahminleriyle karıştırınca geldi. Örgü modelinde loss %10,01 azaldı (%95 confidence interval %9,75–10,28). Aynı bellek BPE'ye de uygulanınca Örgü'nün avantajı %0,385. Tek token sıklığına dayanan kontrol 2,446, onun üzerine aynı türde bellek eklenen sinir ağsız kontrol 1,811 BPB verdi. Bu kontroller için [ölçümler](runs/corpus-ek-73/control.json) mevcut.
 
-Testte eğitimle aynı dokuz ardışık Örgü tokenını paylaşan kayıtları da çıkarınca 4.207 kayıt kaldı. Örgü 1,8425, Örgü + bellek 1,6970 bit/bayt verdi. Bu alt kümede kazanım %7,89. Bu kontrol daha kısa eşleşmeleri ve anlamca yakın kopyaları elemez. [Sonuçlar](novel.log)
+Testte eğitimle aynı dokuz ardışık Örgü tokenını paylaşan kayıtları da çıkarınca 4.207 kayıt kaldı. Örgü 1,8425, Örgü + bellek 1,6970 BPB verdi. Bu alt kümede kazanım %7,89. Bu kontrol daha kısa eşleşmeleri ve anlamca yakın kopyaları elemez. [Sonuçlar](novel.log)
 
 ### İki Türkçe davranış testi
 
-- [Ek seçimi](suffix.py) 1.392 farklı sözcük veya sayı ve ek birleşiminde kaynakta görülen eki, ünlüsü değiştirilmiş seçenekle karşılaştırır. Örneğin “Ankara'da” ve “Ankara'de”. En fazla 64 karakter sol bağlam kullanılır. Kaynak yazımında hata olabilir. Karşılaştırma tek bir ekin alternatifleriyle sınırlıdır. Örgü'nün başarısı %90,3'ten %94,3'e çıktı.
+- [Ek seçimi](suffix.py) 1.392 farklı sözcük veya sayı ve ek birleşiminde kaynakta görülen eki, ünlüsü değiştirilmiş seçenekle karşılaştırır. Örneğin “Ankara'da” ve “Ankara'de”. En fazla 64 karakter sol context kullanılır. Kaynak yazımında hata olabilir. Karşılaştırma tek bir ekin alternatifleriyle sınırlıdır. Örgü'nün başarısı %90,3'ten %94,3'e çıktı.
 - [Kişi uyumu](agreement.py) 32 yüklem, dört zaman ifadesi ve iki zamir çiftiyle 256 çapraz karşılaştırma yapar. “Ben gittim” ve “Biz gittik” çiftinin toplam maliyeti, yüklemler yer değiştirdiğindeki maliyetle karşılaştırılır. Bellek açıkken Örgü 201'den 183 doğruya düştü. Şablonlar birbirine bağlıdır. Bunlar keşif amaçlı sonuçlardır.
 
 ## Eğitim ve ölçüm ayrıntıları
 
-Beş nedensel Transformer bloğu, 256 gizli boyut, dört dikkat başı, RoPE, RMSNorm, SwiGLU ve paylaşılan 128 boyutlu giriş ve çıkış gömmeleri kullanıldı. Tüm modellerde hesap yükünü eşitlemek için 52.032 çıkış satırı var. Daha küçük sözlükler kalan satırları hedef olarak kullanmıyor. Bu yaklaşım küçük sözlüğün gerçek donanım hız avantajını ölçmez. 256 token bağlam, 16 dizi, adım başına 4.096 hedef, AdamW, 0,003 tepe öğrenme hızı, doğrusal ısınma ve kosinüs azalma kullanıldı. Ağırlıklar FP32, ana matris çarpımları BF16. Belgeler BOS ve EOS ile ayrılıp birleştirildi. Blok içinde belgeler arası dikkat açık. Değerlendirmede her kayıt ayrı başlıyor.
+Beş causal Transformer block, hidden size 256, dört attention head, RoPE, RMSNorm, SwiGLU ve paylaşılan (tied) 128 boyutlu input/output embedding kullanıldı. Tüm modellerde hesap yükünü eşitlemek için 52.032 çıkış satırı var. Daha küçük sözlükler kalan satırları hedef olarak kullanmıyor. Bu yaklaşım küçük sözlüğün gerçek donanım hız avantajını ölçmez. Context 256 token, batch 16 dizi, step başına 4.096 target token, AdamW, peak learning rate 0.003, linear warmup ve cosine decay kullanıldı. Ağırlıklar FP32, ana matris çarpımları BF16. Belgeler BOS ve EOS ile ayrılıp birleştirildi. Blok içinde belgeler arası attention açık. Değerlendirmede her kayıt ayrı başlıyor.
 
-Model, her metnin sabit tokenizer ile kodlanmış dizisine olasılık atar. BOS ilk tokenın tahmininde bağlamdır. EOS, BOS ve dolgu skora eklenmez. Kayıt içindeki negatif logaritmik olasılıklar 2 tabanında toplanır. Her kümenin toplam bit sayısı özgün UTF-8 bayt sayısına bölünür. Beş alanın her biri son ortalamaya eşit ağırlık verir. Token başına perplexity, farklı sözlüklerde aynı birimi ifade etmediği için sıralamada kullanılmadı.
+Model, her metnin sabit tokenizer ile kodlanmış dizisine olasılık atar. BOS ilk tokenın tahmininde context'tir. EOS, BOS ve padding skora eklenmez. Kayıt içindeki negatif logaritmik olasılıklar 2 tabanında toplanır. Her kümenin toplam bit sayısı özgün UTF-8 bayt sayısına bölünür. Beş alanın her biri son ortalamaya eşit ağırlık verir. Token başına perplexity, farklı sözlüklerde aynı birimi ifade etmediği için sıralamada kullanılmadı.
 
-[Korpus hazırlığı](corpus.py) eğitim metinlerini 3.000 karakterle, değerlendirme kayıtlarını ilk 384 karakterle sınırlar. 24 karakterden kısa, tekrarlı veya eğitim verisinde aynen bulunan test parçaları çıkarılır. [Ortak filtre](evaluate.py) kayıpsız geri çevrilebilen ve bağlama sığan kayıtları seçer. 309 Vikipedi doğrulama kaydı ayrıldı. Testte 1.182 Vikipedi, 814 IMST, 1.403 OPUS, 862 BOUN ve 636 haber kaydı var. Aynı değerlendirme kaynakları önceki tokenizer çalışmasında da incelendi. Haber kaynakları ve üçüncü taraf tokenizer eğitim verileri örtüşebilir. [Veri kaynakları ve kullanım notları](../TOKENIZER.md) önceki raporda.
+[Korpus hazırlığı](corpus.py) eğitim metinlerini 3.000 karakterle, değerlendirme kayıtlarını ilk 384 karakterle sınırlar. 24 karakterden kısa, tekrarlı veya eğitim verisinde aynen bulunan test parçaları çıkarılır. [Ortak filtre](evaluate.py) lossless geri çevrilebilen ve context'e sığan kayıtları seçer. 309 Vikipedi validation kaydı ayrıldı. Testte 1.182 Vikipedi, 814 IMST, 1.403 OPUS, 862 BOUN ve 636 haber kaydı var. Aynı değerlendirme kaynakları önceki tokenizer çalışmasında da incelendi. Haber kaynakları ve üçüncü taraf tokenizer eğitim verileri örtüşebilir. [Veri kaynakları ve kullanım notları](../TOKENIZER.md) önceki raporda.
 
-[Bellek](memory.py) yalnızca ilgili modelin gördüğü eğitim akışını kullanır. Her konumda kısa bağlamdan uzuna doğru, eşleşen devamların dağılımını önceki tahmine ekler. Ağırlık eşleşme sayısıyla artar. Üst sınır ve yumuşatma parametresi doğrulama kümesinde 40 seçenek arasından belirlenir. Testten öğrenme veya test belgeleri arasında aktarım yoktur. [Kontrol testi](memory.py) dizin sonuçlarını doğrudan sayımla karşılaştırır.
+[Bellek](memory.py) yalnızca ilgili modelin gördüğü eğitim akışını kullanır. Her konumda kısa context'ten uzuna doğru, eşleşen devamların dağılımını önceki tahmine ekler. Ağırlık eşleşme sayısıyla artar. Üst sınır ve yumuşatma parametresi validation setinde 40 seçenek arasından belirlenir. Testten öğrenme veya test belgeleri arasında aktarım yoktur. [Kontrol testi](memory.py) dizin sonuçlarını doğrudan sayımla karşılaştırır.
 
-[Alan sonuçları](corpus.csv) ve [ikili farklar](corpus-paired.csv) kayıt düzeyindeki JSON dosyalarından üretildi. %95 aralıklar aynı kaydı her modelde birlikte örnekleyen, alan içinde 3.000 yeniden örneklemenin yüzdelikleridir. Kayıt bağımsızlığı varsayılır. Bu aralıklar tohum değişkenliğini, model seçimini veya çoklu karşılaştırmaları kapsamaz.
+[Alan sonuçları](corpus.csv) ve [ikili farklar](corpus-paired.csv) kayıt düzeyindeki JSON dosyalarından üretildi. %95 confidence interval'lar aynı kaydı her modelde birlikte örnekleyen, alan içinde 3.000 yeniden örneklemenin yüzdelikleridir. Kayıt bağımsızlığı varsayılır. Bu interval'lar seed değişkenliğini, model seçimini veya çoklu karşılaştırmaları kapsamaz.
 
 ## Eşit token bütçesiyle karşılaştırma
 
@@ -83,7 +83,7 @@ Her biri 8.192.000 tahmin hedefi ve aynı başlangıç ağırlıklarıyla eğiti
 | Trendyol | 2,0586 | 1,8486 |
 | Örgü-8K | 2,1295 | 1,8550 |
 
-Tohum 42. [Ayrıntılar](pilot.csv). Uzun eğitim için Örgü ve standart BPE'ye ek olarak, kalanların doğrulama kaybı en düşük olanı seçildi. [Seçim kaydı](selection.json). Önceki tokenizer çalışmasındaki o200k bu karşılaştırmaya dahil edilmedi. Yaklaşık 200 bin çıkış sınıfı ortak çıkış katmanına sığmıyor.
+`seed` 42. [Ayrıntılar](pilot.csv). Uzun eğitim için Örgü ve standart BPE'ye ek olarak, kalanların validation loss değeri en düşük olanı seçildi. [Seçim kaydı](selection.json). Önceki tokenizer çalışmasındaki o200k bu karşılaştırmaya dahil edilmedi. Yaklaşık 200 bin çıkış sınıfı ortak çıkış katmanına sığmıyor.
 
 ## Yeniden üretme
 
@@ -120,7 +120,7 @@ python -m unittest
 
 ## Tekrarlanabilirlik ve karar
 
-İlk kısa koşudan sonra dört tokenizer için iki ek başlangıç denendi. 42, 137 ve 911 tohumlarında veri sırası aynı kaldı. Her tohum için bağımsız rastgele ağırlıklarla başlandı. Aşağıdaki ilk üç sütun belleksiz ortalama bit/bayt değerleridir.
+İlk kısa koşudan sonra dört tokenizer için iki ek başlangıç denendi. 42, 137 ve 911 seed'lerinde veri sırası aynı kaldı. Her seed için bağımsız rastgele ağırlıklarla başlandı. Aşağıdaki ilk üç sütun belleksiz ortalama BPB değerleridir.
 
 | Tokenizer | 42 | 137 | 911 | Ortalama ± örnek standart sapma | Bellekli ortalama |
 |---|---:|---:|---:|---:|---:|
@@ -129,8 +129,8 @@ python -m unittest
 | BPE | 2,0128 | 1,9973 | 2,0113 | 2,0071 ± 0,0085 | 1,8246 |
 | bonur | 2,0013 | 2,0112 | 2,0205 | 2,0110 ± 0,0096 | 1,8329 |
 
-Belleksiz Örgü, bu üç kısa denemenin her birinde en düşük kaybı verdi. Ortalama avantajı BPE'ye göre %0,72, bonur'a göre %0,91. Bellekli denemelerin birinde BPE birinci oldu. Üç tohum ve tek veri sırası, farklı eğitim ölçekleri için kesin sıralama vermez. Uzun koşunun yalnızca bir başlangıcı var.
+Belleksiz Örgü, bu üç kısa denemenin her birinde en düşük loss değerini verdi. Ortalama avantajı BPE'ye göre %0,72, bonur'a göre %0,91. Bellekli denemelerin birinde BPE birinci oldu. Üç seed ve tek veri sırası, farklı eğitim ölçekleri için kesin sıralama vermez. Uzun koşunun yalnızca bir başlangıcı var.
 
-[Üç tohumun ölçümleri](repeats.json) sırasıyla belleksiz kayıp, bellekli kayıp, belleksiz kişi uyumu ve bellekli kişi uyumunu içerir. [Yeniden yükleme testi](verification.log) 18 modelin parametre sayısını, nedenselliği ve tek örnekte çapraz entropi hesabını denetler. Yedi kısa, sekiz tekrar ve üç uzun eğitimin toplamı 257.294.336 tahmin hedefidir. Aynı metinler farklı koşularda tekrar kullanıldı.
+[Üç seed'in ölçümleri](repeats.json) sırasıyla belleksiz loss, bellekli loss, belleksiz kişi uyumu ve bellekli kişi uyumunu içerir. [Yeniden yükleme testi](verification.log) 18 modelin parametre sayısını, causality'yi ve tek örnekte cross-entropy hesabını denetler. Yedi kısa, sekiz tekrar ve üç uzun eğitimin toplamı 257.294.336 target tokendır. Aynı metinler farklı koşularda tekrar kullanıldı.
 
 Bir sonraki ölçek için Örgü-52K'yı ana aday, Min'i kontrol olarak tutmak uygun. Örgü'nün BPE karşısındaki küçük avantajı tutarlı. Bellekli sürümün olasılık tahmini daha iyi, fakat kopyalama riski, ek depolama maliyeti ve kişi uyumu kaybı nedeniyle bellek isteğe bağlı.
