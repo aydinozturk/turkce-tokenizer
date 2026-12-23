@@ -36,7 +36,53 @@
   "names": 0.5214,
   "arguments": 0.2735
  },
- "long_context_loss": "not measured: eval_long.py needs transformers, absent on the pod",
+ "long_context_loss": "not measured: second attempt failed on a transformers/tokenizers version clash on the pod",
  "cost_usd": "~8.9 (incl. ~30 min idle after the run: in-pod self-stop does not work)",
- "weights": "private, network volume only: /workspace/orgu-bilge-prep/claude-tools16k-2312/out/best"
+ "weights": "private, network volume only: /workspace/orgu-bilge-prep/claude-tools16k-2312/out/best",
+ "argument_errors": {
+  "test_first60": {
+   "call_turns": 160,
+   "extra_keys": 3,
+   "inferred|missing": 1,
+   "inferred|right": 10,
+   "inferred|wrong": 1,
+   "nested|missing": 6,
+   "nested|right": 45,
+   "nested|wrong": 27,
+   "small int|right": 31,
+   "small int|wrong": 11,
+   "tool catalog|right": 24,
+   "tool result|right": 104,
+   "tool result|wrong": 10,
+   "tool result|wrong but copied another value from results": 9,
+   "unparsed": 4,
+   "user message|right": 19,
+   "user message|wrong": 14
+  },
+  "unseen_tools_all29": {
+   "answered_text_instead": 1,
+   "call_turns": 117,
+   "extra_keys": 3,
+   "inferred|missing": 1,
+   "inferred|right": 1,
+   "inferred|wrong": 5,
+   "nested|missing": 1,
+   "nested|right": 4,
+   "nested|wrong": 5,
+   "small int|missing": 1,
+   "small int|right": 9,
+   "small int|wrong": 5,
+   "tool catalog|missing": 1,
+   "tool catalog|right": 4,
+   "tool result|missing": 1,
+   "tool result|right": 39,
+   "tool result|wrong": 4,
+   "tool result|wrong but copied another value from results": 4,
+   "unparsed": 24,
+   "user message|right": 13,
+   "user message|wrong": 9,
+   "wrong_name_or_count": 31
+  },
+  "script": "lm/sft/arg_errors.py; values by where the expected value appears in the prompt"
+ }
 }

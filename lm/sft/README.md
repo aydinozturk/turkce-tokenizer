@@ -265,3 +265,21 @@ Argüman değerlerinin kaynağı (test, ilk 150 konuşma, 758 değer): önceki a
 (çıkarım: tarih, kod, normalleştirme) %12, true/false/null %4. En büyük pay uzun araç sonuçlarından değer
 kopyalamak; argüman hatalarının bununla ilişkisi `score.json` içindeki kaçırılan örneklerle doğrulanmalı.
 (Not: eğitim satırlarında araç sonucu, önceki cevabın EOS'undan hemen sonra aynı satırda başlar.)
+
+Gerçek hata türleri (`arg_errors.py`, test ilk 60 konuşma, 160 çağrı turu; değer kaynağına göre doğru oranı):
+
+| Beklenen değerin kaynağı | Doğru | Yanlış / eksik |
+|---|---:|---:|
+| Araç sonucundan kopyalama | 104 (%91) | 10 (9'u sonuçtaki başka bir değer) |
+| Araç kataloğu (enum) | 24 (%100) | 0 |
+| Bağlamda geçmeyen (çıkarım) | 10 (%83) | 2 |
+| Küçük sayı | 31 (%74) | 11 |
+| İç içe nesne/liste (filtre) | 45 (%58) | 33 |
+| Kullanıcı mesajındaki değer | 19 (%58) | 14 |
+
+Uzun sonuçlardan kopyalama tahmin edildiği gibi zayıf değil, iyi çalışıyor. Asıl hatalar kullanıcının
+söylediğini argümana çevirmekte (Türkçe ekli biçimden yalın değere, büyük/küçük harf, eş anlam) ve iç içe filtre
+nesnelerinde. Görülmemiş araçlarda (117 çağrı turu) yanlış araç adı/sayısı %26, çözülemeyen JSON %21:
+katalogdaki kısa açıklamadan yeni aracı doğru kullanmak zor. Önerilen düzeltmeler: kullanıcı ifadesinden
+argüman çıkaran ve filtre nesnesi kuran sentetik örnekler (gerçek araç şemalarıyla), daha çok araç çeşidi ve
+görülmemiş araç örnekleri; uzun bağlam ölçümü için pod'da `transformers` + uyumlu `tokenizers`.
