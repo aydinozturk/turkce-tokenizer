@@ -197,3 +197,24 @@ Sonuç (16384): eğitim 8.734 örnek, 74,5 M token, 2,29 M hedef token (694 konu
 çıkarıldı); doğrulama 481; test 532, bunların 29'u görülmemiş araç kullanır. `chat.py`/`serve_chat.py`
 varsayılan olarak v2 şablonunu kurar (`ORGU_TEMPLATE=2`); test kümesinin tamamında ve 300 eğitim örneğinde
 üretilen tokenlar eğitim satırlarıyla aynıdır.
+
+## Instruct denemesi (genel Türkçe sohbet)
+
+[prepare_instruct.py](prepare_instruct.py) Aya veri kümesinin Türkçe satırlarını (insan yazımı) ve
+`merve/turkish_instructions` kümesini (Alpaca tarzı çeviri) temizler, tekrarları atar ve araçsız sohbet
+şablonuna (v2) çevirir: 52.599 eğitim satırı, 5,15 M token. 2 tur, lr 2e-5, A100'de 16 dakika (~1 USD).
+[compare.py](compare.py) 20 sabit soruya temel ve instruct modelin cevaplarını yan yana üretir
+(`results/orgu-1b-instruct.json`).
+
+| Ölçü | Temel | Instruct |
+|---|---:|---:|
+| Test kaybı (cevap tokenları) | 3,161 | 2,477 |
+| Genel bit/bayt (makro) | 1,2953 | 1,3906 |
+| Uzun mesafede kişi uyumu | 26/30 | 16/30 |
+
+Temel model şablonu sürdürüp aynı satırları tekrarlıyor; instruct model 20 sorunun hepsinde cevabı bitiriyor,
+akıcı Türkçe yazıyor (Ankara, gezegen sırası, kod incelemesi, stok sayımı doğru). Hatalar: basit hesap
+(12/4 için 5), özetlemede metni aynen kopyalama, liste tekrarı, kimlik sorusuna uydurma, rol karışıklığı
+(e-postada müşteriye soru sorma). Genel bit/bayt %7 kötüleşti: Alpaca çevirisinin dar ve yapay üslubu modeli
+kaydırıyor. Sonraki adım: çevirinin payını azaltmak, sentetik denemelerdeki gibi genel metin ve çeşitli
+kaynaklarla karıştırmak, daha az tur.
