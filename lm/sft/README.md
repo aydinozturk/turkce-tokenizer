@@ -35,3 +35,18 @@ uv run --no-project --python 3.12 --with torch==2.8.0 --with transformers==4.57.
 ```
 
 [Model adaptörü](moe.py) tek örnekte yalnızca hedef tokenlardan önceki konumlar için sözlük skorlarını hesaplar. Küçük ağda standart maskeli kayıpla eşitliği ve bir güncellemeyi denetler. `--full` seçeneği rastgele başlatılmış [tam MoE modeli](../plan_moe/README.md) üzerinde tek ileri geçiş yapar. Bu kontroller ağırlık kaydetmez. Ön eğitim ve SFT sonrasında araç adı doğruluğunu, parametre eşleşmesini, yanlış yazma girişimlerini ve son yanıtların araç sonuçlarıyla tutarlılığını ayrı ölçün.
+
+## Yoğun model (Örgü-1B) ile SFT
+
+[dense.py](dense.py), `export.py` çıktısı bir temel modelden başlayıp `sft-<limit>-*.jsonl` dosyalarıyla eğitir.
+Kayıp yalnız asistan tokenlarında hesaplanır ve her adımda adımın tüm hedef tokenlarına bölünür; dolgu sonucu
+değiştirmez. 2048'den uzun sınırlar için `--yarn 8` RoPE tablolarını YaRN ile genişletir ve dışa aktarılan
+`config.json` dosyasına `rope_scaling` yazar. En iyi doğrulama kaybındaki model `OUT/best`, eğri `OUT/sft-log.json`
+dosyasına gider. [test_dense.py](test_dense.py) maskelemeyi, dolgu bağımsızlığını, küçük bir ezberleme koşusunu
+ve YaRN dışa aktarımını CPU'da sınar.
+
+```sh
+PYTHONPATH=.:lm/pretrain:lm/sft python lm/sft/dense.py data/sem-mcp/synthetic-v1 MODEL_DIR runs/sft-synth --limit 2048
+```
+
+Gerçek kayıtlardan hazırlanmış veriyle eğitilen ağırlıklar özel kalmalıdır (yukarıdaki notlara bakın).
