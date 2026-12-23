@@ -238,3 +238,24 @@ cevabı bozuk, 12/4 için yine 5 dedi. A'nın Python cevabında şablon JSON'u s
 Yayın: B varyantı [aydinozturk/Orgu-1B-Instruct-v0.1](https://huggingface.co/aydinozturk/Orgu-1B-Instruct-v0.1)
 olarak yayımlandı. Kart `results/model-cards/Orgu-1B-Instruct-v0.1.md`, depodaki bağımsız sohbet betiği
 `results/model-cards/Orgu-1B-Instruct-v0.1-chat.py` (eğitim satırlarıyla 31/31 aynı token dizisi).
+
+## Gerçek veriyle 16k araç eğitimi (ilk koşu)
+
+Instruct v0.1 (B) üzerine `general-16384` (gerçek sem-mcp konuşmaları, şablon v2, 8 araç tamamen dışarıda),
+16384 bağlam, YaRN 8, 2 tur, lr 2e-5, 546 adım, genel metin oranı 0,5. H100 PCIe'de ~21.700 token/sn, eğitim
+~2,1 saat, toplam ~8,9 USD. Ağırlıklar özel, yalnız ağ diskinde. Sonuçlar `results/orgu-1b-sft-real16k.json`.
+
+| Ölçü | Değer |
+|---|---:|
+| Doğrulama kaybı | 2,664 → 0,490 |
+| Genel bit/bayt (makro) | 1,2991 (temel 1,2953) |
+| Test, ilk 150 konuşma (369 çağrı turu): çağrı/metin kararı | %88 |
+| … doğru araç adı | %85 |
+| … doğru argümanlar | %56 |
+| … tam eşleşme | %37 |
+| Hiç görülmemiş 8 araç (29 konuşma): araç adı / argüman / tam | %52 / %27 / %21 |
+
+Model ne zaman araç çağıracağını ve hangi aracı seçeceğini büyük ölçüde öğrendi; argümanlar zayıf. Yeni
+araçlara genelleme sınırlı. Sonraki adımlar: argüman hatalarının türlerine bakmak (eksik alan, yanlış değer,
+biçim), çok alanlı sentetik araçlarla çeşitlilik, uzun bağlam kaybını ölçmek (`eval_long.py` pod'da
+`transformers` ister).
