@@ -69,3 +69,19 @@ durumunu uyduruyor ("iptal edildi"). Bu, gerçek kullanımda en tehlikeli hata t
 1,2953'ten 1,3091'e kötüleşti (+%1,1); uzun mesafede kişi uyumu çiftleri 26/30'dan 11/30'a düştü. Küçük ve dar
 veriyle 3 tur fazla geliyor: sonraki denemede daha az tur, genel metin karışımı ve araç çağırmadan cevap
 vermeyi cezalandıran örnekler gerekir.
+
+### İkinci deneme: genel metin karışımı
+
+2 tur, lr 2e-5, 72 adım; her adımda asistan hedefleri kadar BİLGEM ön eğitim metni (`work/{001,037,073,109}.bin`).
+
+| Ölçü | Temel | 1. deneme | 2. deneme |
+|---|---:|---:|---:|
+| Birebir eşleşme | %0 | %79 | %65 |
+| Araç adı (çağrı turları) | %0 | %75 | %100 |
+| Parametreler (çağrı turları) | %0 | %73 | %85 |
+| Genel bit/bayt (makro) | 1,2953 | 1,3091 | 1,3412 |
+| Uzun mesafede kişi uyumu (çift) | 26/30 | 11/30 | 8/30 |
+
+Karışım sipariş çağrısını düzeltti ama metin cevaplarında araç sonucunda olmayan sayılar uyduruluyor ve genel
+Türkçe daha çok bozuldu. Ön eğitim öğrenme oranı sıfıra inerek bitti; yeni bir AdamW ile 2e-5 genel metinde
+bile modeli kaydırıyor. Sonraki deneme için öğrenme oranı (ör. 5e-6) ve tur sayısı düşürülmeli.

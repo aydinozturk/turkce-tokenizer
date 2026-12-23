@@ -90,5 +90,63 @@
   "step0": 2.201011350235849,
   "best": 0.03649446681760392
  },
- "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft-2312/out/best (not published)"
+ "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft-2312/out/best (not published)",
+ "run2": {
+  "setup": "2 epochs, lr 2e-5, 72 steps, plus 1:1 general Turkish text from data/orgu-v2/work/{001,037,073,109}.bin",
+  "tool_calls_test": {
+   "turns": 240,
+   "call_turns": 96,
+   "exact": 0.6458,
+   "json": 1.0,
+   "kind": 0.9,
+   "names": 1.0,
+   "arguments": 0.8542
+  },
+  "misses": [
+   {
+    "want": "{\"text\":\"SIM-14000 için toplam 76 adet var.\"}",
+    "got": "{\"text\":\"SIM-14000 için 76 adedin 4 tanesi ayrıldı. 6 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14001 için toplam 89 adet var.\"}",
+    "got": "{\"text\":\"SIM-14001 için 89 adedin 21 tanesi ayrıldı. 5 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14002 için toplam 102 adet var.\"}",
+    "got": "{\"text\":\"SIM-14002 için 102 adedin 38 tanesi ayrıldı. 3 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14003 için toplam 8 adet var.\"}",
+    "got": "{\"text\":\"SIM-14003 için 8 adedin 1 tanesi ayrıldı. 4 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14004 için toplam 21 adet var.\"}",
+    "got": "{\"text\":\"SIM-14004 için 21 adedin 6 tanesi ayrıldı. 3 adet kullanılabilir.\"}"
+   },
+   {
+    "want": "{\"text\":\"SIM-14005 için toplam 34 adet var.\"}",
+    "got": "{\"text\":\"SIM-14005 için 34 adedin 19 tanesi ayrıldı. 5 adet kullanılabilir.\"}"
+   }
+  ],
+  "bpb": {
+   "wiki2": 1.120463306503279,
+   "imst": 1.563238410044746,
+   "opus": 1.7796814572560522,
+   "boun": 1.4109991684531036,
+   "cnn": 0.8316376674868381,
+   "macro": 1.3412040019488036
+  },
+  "large_contrast_pairs": {
+   "Kişi uyumu": "2/30",
+   "Uzun mesafede kişi uyumu": "8/30",
+   "Çoğul kişi uyumu": "10/30",
+   "İyelik": "31/32",
+   "Hâl eki": "32/32",
+   "Renk, ilk kişi": "3/24",
+   "Renk, ikinci kişi": "1/24",
+   "Başkent": "22/24"
+  },
+  "best_val": 0.03311218952682783,
+  "weights": "network volume only: /workspace/orgu-bilge-prep/claude-sft2-2312/out/best"
+ }
 }
