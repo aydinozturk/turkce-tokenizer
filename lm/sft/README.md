@@ -259,3 +259,9 @@ Model ne zaman araç çağıracağını ve hangi aracı seçeceğini büyük öl
 araçlara genelleme sınırlı. Sonraki adımlar: argüman hatalarının türlerine bakmak (eksik alan, yanlış değer,
 biçim), çok alanlı sentetik araçlarla çeşitlilik, uzun bağlam kaybını ölçmek (`eval_long.py` pod'da
 `transformers` ister).
+
+Argüman değerlerinin kaynağı (test, ilk 150 konuşma, 758 değer): önceki araç sonucundan kopyalanacak
+%32, iç içe nesne/liste %18, kullanıcı mesajında aynen geçen %18, küçük sayı %15, bağlamda aynen geçmeyen
+(çıkarım: tarih, kod, normalleştirme) %12, true/false/null %4. En büyük pay uzun araç sonuçlarından değer
+kopyalamak; argüman hatalarının bununla ilişkisi `score.json` içindeki kaçırılan örneklerle doğrulanmalı.
+(Not: eğitim satırlarında araç sonucu, önceki cevabın EOS'undan hemen sonra aynı satırda başlar.)
