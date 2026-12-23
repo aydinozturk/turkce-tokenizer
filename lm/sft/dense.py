@@ -21,6 +21,7 @@ from eval_torch import load
 from export import export
 from model import rope_tables
 from profiles import Profile
+from shards import Blocks
 
 PAD = 87999
 
@@ -113,6 +114,10 @@ def train(args, device=None):
         betas=(0.9, 0.95),
     )
     rng = np.random.default_rng(args.seed)
+    general = None
+    if args.general:
+        general = Blocks([Path(p) for p in args.general.split(",")], min(2048, context))
+        log_general = {"files": args.general, "blocks": len(general), "ratio": args.general_ratio}
     val_groups = batches(val_rows, args.budget)
     per_epoch = math.ceil(len(train_rows) / args.rows_per_step)
     steps = per_epoch * args.epochs
@@ -120,6 +125,8 @@ def train(args, device=None):
     log = {"limit": limit, "context": context, "rope_theta": theta, "yarn": yarn,
            "train_rows": len(train_rows), "val_rows": len(val_rows), "steps": steps,
            "lr": args.lr, "history": []}
+    if general is not None:
+        log["general"] = log_general
     best = evaluate(model, val_rows, val_groups, device)
     log["history"].append({"step": 0, "val": best})
     print("step 0 val", round(best, 4), flush=True)
@@ -132,6 +139,13 @@ def train(args, device=None):
             sub = [train_rows[i] for i in chunk]
             groups = batches(sub, args.budget)
             total = sum(sum(x != -100 for x in r["labels"][1:]) for r in sub)
+            plain = None
+            if general is not None:
+                # General Turkish text keeps the base model's language skill; its targets
+                # are counted like supervised tokens, at about `general_ratio` of them.
+                n = max(1, round(args.general_ratio * total / general.width))
+                plain = torch.from_numpy(general[rng.integers(0, len(general), n)]).long().to(device)
+                total += plain[:, 1:].numel()
             step += 1
             for g in opt.param_groups:
                 g["lr"] = rate(step, steps, args.lr, warmup)
@@ -141,6 +155,11 @@ def train(args, device=None):
                 loss, _ = summed_loss(model, *tensors(sub, idx, device))
                 (loss / total).backward()
                 seen += loss.item()
+            if plain is not None:
+                for x in plain.split(max(1, args.budget // general.width)):
+                    loss, _ = summed_loss(model, x[:, :-1], x[:, 1:])
+                    (loss / total).backward()
+                    seen += loss.item()
             grad = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             opt.step()
             entry = {"step": step, "train": seen / total, "grad": grad.item(),
@@ -170,6 +189,9 @@ def main():
     ap.add_argument("--budget", type=int, default=16384, help="Padded tokens per micro-batch")
     ap.add_argument("--eval-every", type=int, default=50)
     ap.add_argument("--seed", type=int, default=73)
+    ap.add_argument("--general", help="Comma-separated Örgü token files (.bin/.val) of plain text")
+    ap.add_argument("--general-ratio", type=float, default=1.0,
+                    help="General-text targets per supervised target in each step")
     train(ap.parse_args())
 
 

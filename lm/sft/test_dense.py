@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -80,6 +81,7 @@ class Dense(unittest.TestCase):
             args = argparse.Namespace(
                 data=d / "data", init=d / "init", out=d / "out", limit=64, yarn=None,
                 epochs=15, lr=3e-3, rows_per_step=8, budget=256, eval_every=10, seed=1,
+                general=None, general_ratio=1.0,
             )
             log = train(args, "cpu")
             self.assertLess(log["best_val"], 0.7 * log["history"][0]["val"])
@@ -100,11 +102,34 @@ class Dense(unittest.TestCase):
             args = argparse.Namespace(
                 data=d / "data", init=d / "init", out=d / "out", limit=128, yarn=2.0,
                 epochs=1, lr=1e-3, rows_per_step=9, budget=512, eval_every=1, seed=1,
+                general=None, general_ratio=1.0,
             )
             log = train(args, "cpu")
             self.assertEqual((log["context"], log["yarn"]), (128, 2.0))
             cfg = json.loads((d / "out/best/config.json").read_text())
             self.assertEqual(cfg["rope_scaling"]["factor"], 2.0)
+
+    def test_general_text_mix(self):
+        import numpy as np
+
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            export(self.model.state_dict(), 0, N, d / "init", CFG, 64, 1e4)
+            np.arange(3 * 2048 + 1, dtype="<i4").__mod__(500).tofile(d / "plain.val")
+            data = rows(8, 6)
+            (d / "data").mkdir()
+            for split in ("train", "validation"):
+                with (d / "data" / f"sft-64-{split}.jsonl").open("w") as f:
+                    for r in data:
+                        f.write(json.dumps(r) + "\n")
+            args = argparse.Namespace(
+                data=d / "data", init=d / "init", out=d / "out", limit=64, yarn=None,
+                epochs=1, lr=1e-3, rows_per_step=8, budget=4096, eval_every=1, seed=1,
+                general=str(d / "plain.val"), general_ratio=1.0,
+            )
+            log = train(args, "cpu")
+            self.assertEqual(log["general"]["blocks"], 3 * 2048 // 64)  # read at the model context
+            self.assertTrue(math.isfinite(log["history"][-1]["train"]))
 
 
 if __name__ == "__main__":
