@@ -139,8 +139,8 @@ Araç sonuçları uzun olduğu için asıl eğitim 16384 bağlamda olmalı; 2048
 
 1. **Gizlilik kararı (kullanıcı):** veri ve ağırlıklar RunPod ağ diskine çıkar mı? Çıkmazsa eğitim yerel
    GPU gerektirir. Ağırlıklar her durumda özel kalır, yayımlanmaz.
-2. **Ölçüm hazırlığı (yerel, ücretsiz):** `score.py`'ye KV önbelleği eklenmeli; şu hâliyle 16k önekte her
-   token tüm diziyi yeniden işler. Ölçüye "yazma girişimi" (önizlemesiz yazma çağrısı) ve "sonuçta olmayan
+2. **Ölçüm hazırlığı (yerel, ücretsiz):** `score.py` artık KV önbelleğiyle üretiyor (önek bir kez işlenir;
+   `test_score.py` önbellekli ve tam hesaplı çıktının eşitliğini sınar). Ölçüye "yazma girişimi" (önizlemesiz yazma çağrısı) ve "sonuçta olmayan
    sayı" eklenmeli. Test 532 konuşma, 1.954 tur; 68 aracın seyrek olanları ayrıca raporlanmalı.
 3. **Kısa hız ölçümü (~0,3 USD):** `--limit 16384 --yarn 8` ile 20 adım; bellek, token/saniye ve doğrulama
    kaybının ilk eğimi. Bellek yetmezse etkinlik yeniden hesaplama (activation checkpointing) eklenir.

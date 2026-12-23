@@ -12,7 +12,10 @@ import json
 from pathlib import Path
 
 import torch
+import torch.nn.functional as F
 from eval_torch import load
+import model as arch
+from model import HEAD_DIM, norm, rotate
 
 from orgu import Orgu88V2
 
@@ -31,8 +34,50 @@ def spans(labels):
     return out
 
 
+def cached(model, ids, cache):
+    """Logits for the last of `ids` (1, t) given per-layer (k, v) for earlier positions.
+
+    Mirrors Block.forward; used only with t == len(prefix) on an empty cache or t == 1.
+    """
+    p = cache[0][0].size(2) if cache else 0
+    t = ids.size(1)
+    x = model.emb(ids)
+    if x.is_cuda:
+        x = x.bfloat16()
+    c, s = model.cos[p : p + t], model.sin[p : p + t]
+    out = []
+    for i, layer in enumerate(model.layers):
+        q, k, v = (
+            layer.qkv(norm(x, layer.attn_norm))
+            .view(1, t, sum(layer.heads), HEAD_DIM)
+            .transpose(1, 2)
+            .split(layer.heads, dim=1)
+        )
+        q, k = rotate(q, c, s), rotate(k, c, s)
+        if cache:
+            k, v = torch.cat([cache[i][0], k], 2), torch.cat([cache[i][1], v], 2)
+        out.append((k, v))
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=p == 0 and t > 1, enable_gqa=True)
+        x = x + layer.proj(y.transpose(1, 2).reshape(1, t, -1))
+        a, b = layer.up(norm(x, layer.ff_norm)).chunk(2, dim=-1)
+        x = x + layer.down(arch.LigerSiLUMulFunction.apply(a, b) if x.is_cuda else F.silu(a) * b)
+    return F.linear(norm(x, model.final)[:, -1], model.emb.weight), out
+
+
 @torch.no_grad()
 def greedy(model, prefix, limit, device):
+    """Greedy continuation; KV-cached for real models that fit, full recompute otherwise."""
+    if hasattr(model, "layers") and len(prefix) + limit <= model.cos.size(0):
+        out, cache, ids = [], None, torch.tensor([prefix], device=device)
+        for _ in range(limit):
+            with torch.autocast(device, torch.bfloat16, enabled=device == "cuda"):
+                logits, cache = cached(model, ids, cache)
+            nxt = int(logits[0].argmax())
+            out.append(nxt)
+            if nxt == EOS:
+                break
+            ids = torch.tensor([[nxt]], device=device)
+        return out
     ids = torch.tensor([prefix], device=device)
     out = []
     for _ in range(limit):

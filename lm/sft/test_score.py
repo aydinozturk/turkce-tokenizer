@@ -3,7 +3,9 @@
 import unittest
 
 import torch
-from score import score, spans
+from model import Model
+from profiles import Profile
+from score import cached, greedy, score, spans
 
 
 class Perfect(torch.nn.Module):
@@ -42,6 +44,19 @@ class Score(unittest.TestCase):
         model = Perfect(wrong["input_ids"])
         r = score(model, [ROW], "cpu", decode)
         self.assertEqual((r["exact"], r["kind"], r["names"]), (0.5, 0.5, 0.0))
+
+    def test_kv_cache_matches_full_recompute(self):
+        torch.manual_seed(5)
+        model = Model(Profile(128, 320, 2, 1, 1, 3e-4), 64, 1e4).eval()
+        prefix = torch.randint(0, 500, (20,)).tolist()
+        with torch.no_grad():
+            logits, cache = cached(model, torch.tensor([prefix]), None)
+            torch.testing.assert_close(logits, model(torch.tensor([prefix])), atol=1e-4, rtol=1e-4)
+            step, _ = cached(model, torch.tensor([[7]]), cache)
+            torch.testing.assert_close(step, model(torch.tensor([prefix + [7]])), atol=1e-4, rtol=1e-4)
+        fast = greedy(model, prefix, 30, "cpu")
+        slow_model = type("Slow", (), {"cos": model.cos, "__call__": lambda self, ids: model(ids)})()
+        self.assertEqual(fast, greedy(slow_model, prefix, 30, "cpu"))
 
 
 if __name__ == "__main__":
