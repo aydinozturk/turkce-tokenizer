@@ -64,6 +64,7 @@ class TestMix(unittest.TestCase):
         }
         verify_smoke(receipt, "pin", "a", "b", "H100 NVL")
         for bad in [
+            {"context": [16384, 10000.0, 8.0]},
             {"mix_sha256": "bad"},
             {"grad": float("nan")},
             {"validation_loss": None},

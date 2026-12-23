@@ -189,3 +189,34 @@ Deneme kaydı donanım adını birebir karşılaştırır. Farklı bir GPU tür�
 | Uzun mesafede kişi uyumu (226 çiftlik test) | 34/60 | 56/60 |
 
 Ansiklopedi ve haber metninde kazanç, konuşma dili ve kısa cümlelerde gerileme var. Beş alanın ortalaması neredeyse değişmedi. %25 noktasında kurulan otomatik durdurma ölçütü (1,2993 > 1,2990) eğitimi gereksiz yere durdurdu. Bu kadar küçük farklar için ölçüm gürültüsünü hesaba katan bir eşik kullanın.
+
+### Bağlam uzatma (hazırlık, GPU'da henüz çalıştırılmadı)
+
+`ORGU_CONTEXT` (2048/4096/8192/16384), `ORGU_ROPE_THETA` ve `ORGU_YARN` (ör. `8`) ortam değişkenleri blok
+uzunluğunu ve RoPE ayarını belirler. Varsayılanlar 2048 / 10.000 / YaRN yok; mevcut koşular aynen sürer.
+Adım başına hedef token sayısı (131.072) sabit kalır: blok sayısı `131072 // T`, mikro grup da aynı oranda
+küçülür. RoPE tabloları artık kayıtlara yazılmaz; eski `latest.pt` dosyaları `strip_rope` ile yüklenir.
+`export.py` YaRN kullanıldığında `rope_scaling` alanını yazar. `test_context.py`, kısa bağlam kaydından uzun
+bağlam modeline geçişi ve RoPE/YaRN tablolarının transformers ile eşleşmesini sınar.
+Smoke makbuzu bağlam ayarını da kaydeder; 2048'de alınmış bir makbuz 16384 koşusunu onaylamaz. Ek doğrulama
+setleri (`ORGU_EXTRA_VAL`) her bağlamda 2048'lik bloklarla okunur, böylece kısa bağlam kalitesi önceki
+koşularla karşılaştırılabilir kalır. `eval_torch.py`, `generate.py` ve `export.py` RoPE ayarını ortamdan değil
+`config.json` ya da kayıttaki plandan okur.
+
+Yayımlanan 1.08B modelin eğitimsiz (sıfır atış) uzun bağlam ölçümü (`eval_long.py`,
+`results/orgu-1b-context-zeroshot.json`). 50 bin karakterden uzun 12 Vikipedi makalesinde konum aralığına
+göre ortalama token kaybı (nat):
+
+| Ayar | 1024–2048 | 4096–6144 | 8192–12288 |
+|---|---:|---:|---:|
+| θ=10.000 (şu anki) | 2,57 | 5,82 | 6,82 |
+| YaRN ×4 | 2,60 | 2,35 | 3,00 |
+| YaRN ×8 | 2,66 | 2,41 | 2,54 |
+
+SFT doğrulama verisinde (8192 token) θ=500.000 uzun aralığı düzeltiyor ama 1024–2048 aralığında kaybı
+1,56'dan 2,32'ye çıkarıyor; YaRN ×4 aynı aralıkta 1,62'de kalıyor. Bu yüzden önerilen yol θ'yı değiştirmek
+değil, YaRN ×8 ile 16384 bağlamdır. SFT konuşmalarının %84'ü (7.943/9.428) 16384'e tümüyle sığıyor;
+2048'de bu oran %11.
+
+Kısa bağlamdaki bedel (5 alanlı bit/bayt, CPU'da fp32; GPU'daki 1,2965 ile aynı model): YaRN yok 1,2953,
+YaRN ×4 1,3030 (+%0,6), YaRN ×8 1,3096 (+%1,1). Kısa bir YaRN eğitimi bu farkı kapatmayı hedefler.

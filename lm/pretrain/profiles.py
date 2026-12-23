@@ -4,9 +4,31 @@ import math
 import os
 from dataclasses import dataclass
 
-V, T, HEAD_DIM = 88000, 2048, 64
-BLOCKS_PER_STEP = 64
-N = BLOCKS_PER_STEP * T
+V, HEAD_DIM = 88000, 64
+N = 131072  # targets per optimizer step, fixed across context lengths
+
+
+def context():
+    """Block length, RoPE base and YaRN factor. Defaults keep the 2048-token runs unchanged."""
+    t = int(os.environ.get("ORGU_CONTEXT", 2048))
+    theta = float(os.environ.get("ORGU_ROPE_THETA", 10000.0))
+    yarn = float(os.environ.get("ORGU_YARN", 0)) or None
+    if t not in (2048, 4096, 8192, 16384) or not 1e3 <= theta <= 1e8:
+        raise ValueError("ORGU_CONTEXT must be 2048-16384 (power of 2), ORGU_ROPE_THETA 1e3-1e8")
+    if yarn is not None and not 1 < yarn <= 32:
+        raise ValueError("ORGU_YARN must be a factor in (1, 32]")
+    return t, theta, yarn
+
+
+def rope_scaling(yarn):
+    """transformers/vLLM rope_scaling entry for a YaRN factor (original context 2048)."""
+    if yarn is None:
+        return None
+    return {"rope_type": "yarn", "factor": yarn, "original_max_position_embeddings": 2048}
+
+
+T, ROPE_THETA, YARN = context()
+BLOCKS_PER_STEP = N // T
 
 
 @dataclass(frozen=True)

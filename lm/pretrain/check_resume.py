@@ -13,7 +13,7 @@ import numpy as np
 import torch
 from mix import load_mix, runtime_digest, verify_smoke
 from model import Model, setup
-from profiles import BLOCKS_PER_STEP, Profile, T, selected
+from profiles import BLOCKS_PER_STEP, ROPE_THETA, YARN, Profile, T, selected
 from shards import Blocks
 
 
@@ -26,7 +26,7 @@ def check(path, scratch, cuda, pin=None):
             10,
             BLOCKS_PER_STEP,
             T,
-            selected()[1].micro_batch,
+            int(os.environ.get("ORGU_MICRO_BATCH", max(1, selected()[1].micro_batch * 2048 // T))),
         )
     else:
         torch.set_num_threads(2)
@@ -145,6 +145,7 @@ def check(path, scratch, cuda, pin=None):
             "hardware": torch.cuda.get_device_name() if cuda else "cpu",
             "torch": str(torch.__version__),
             "cuda": torch.version.cuda,
+            "context": [T, ROPE_THETA, YARN],
         }
         print(json.dumps(report, indent=2, allow_nan=False))
         return report

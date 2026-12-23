@@ -5,11 +5,11 @@ import os
 from pathlib import Path
 
 import torch
-from profiles import PROFILES, T, V
+from profiles import PROFILES, ROPE_THETA, T, V, YARN, rope_scaling
 from safetensors.torch import save_file
 
 
-def export(state, step, tokens, dest, cfg):
+def export(state, step, tokens, dest, cfg, context=T, theta=ROPE_THETA, yarn=YARN):
     D, L, FF = cfg.width, cfg.layers, cfg.ff
     dest.mkdir(parents=True, exist_ok=True)
     weights = {
@@ -46,9 +46,9 @@ def export(state, step, tokens, dest, cfg):
         "num_hidden_layers": L,
         "num_attention_heads": cfg.heads,
         "num_key_value_heads": cfg.kv_heads,
-        "max_position_embeddings": T,
+        "max_position_embeddings": context,
         "rms_norm_eps": 1e-5,
-        "rope_theta": 10000.0,
+        "rope_theta": theta,
         "vocab_size": V,
         "tie_word_embeddings": True,
         "hidden_act": "silu",
@@ -57,6 +57,8 @@ def export(state, step, tokens, dest, cfg):
         "pad_token_id": 87999,
         "torch_dtype": "bfloat16",
     }
+    if yarn is not None:
+        config["rope_scaling"] = rope_scaling(yarn)
     (dest / "config.json").write_text(json.dumps(config, indent=2))
     save_file(
         data,
@@ -78,4 +80,8 @@ if __name__ == "__main__":
         ckpt["step"] * ckpt["N"],
         Path(sys.argv[2]),
         PROFILES[ckpt.get("size", "405m")],
+        *(
+            (ckpt.get("plan") or {}).get(k, d)
+            for k, d in (("context", 2048), ("rope_theta", 10000.0), ("yarn", None))
+        ),
     )

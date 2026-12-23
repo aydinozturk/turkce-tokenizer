@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from profiles import N, T
+from profiles import N, ROPE_THETA, T, YARN
 from shards import Blocks
 
 TOKENIZER = "5f0fee6447d16ba9379afa3c416711742dab283376595cb4f7798a4f69eb4c14"
@@ -52,7 +52,8 @@ def verify_smoke(r, pin, torch_version, cuda_version, hardware):
         and ("H100" in hardware or "A100" in hardware)
         and r["torch"] == torch_version
         and cuda_version
-        and r["cuda"] == cuda_version,
+        and r["cuda"] == cuda_version
+        and r.get("context", [2048, 10000.0, None]) == [T, ROPE_THETA, YARN],
         "Smoke result does not match this run",
     )
     for key in (

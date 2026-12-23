@@ -270,7 +270,7 @@ def build(dest, counts, bilge, target):
         order = np.random.default_rng(73).permutation(len(blocks))
         batch = blocks[order[:BLOCKS_PER_STEP]]
         require(
-            batch.shape == (64, T + 1) and batch.min() >= 0 and batch.max() <= 87998,
+            batch.shape == (BLOCKS_PER_STEP, T + 1) and batch.min() >= 0 and batch.max() <= 87998,
             "batch",
         )
         (out / "mix.sha256").write_text(pin + "\n")

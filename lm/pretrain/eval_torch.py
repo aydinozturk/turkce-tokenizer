@@ -37,11 +37,12 @@ def load(folder, device):
         state[d + "down.weight"] = w[s + "mlp.down_proj.weight"]
         state[d + "attn_norm"] = w[s + "input_layernorm.weight"]
         state[d + "ff_norm"] = w[s + "post_attention_layernorm.weight"]
-    model = Model(prof)
+    yarn = (cfg.get("rope_scaling") or {}).get("factor")
+    model = Model(prof, cfg["max_position_embeddings"], cfg["rope_theta"], yarn)
     missing, unexpected = model.load_state_dict(
         {k: v.float() for k, v in state.items()}, strict=False
     )
-    assert set(missing) == {"cos", "sin"} and not unexpected, (missing, unexpected)
+    assert not missing and not unexpected, (missing, unexpected)
     return model.to(device).eval()
 
 
@@ -53,7 +54,7 @@ def score(model, tok, texts, device, budget):
         n = min(64, max(1, budget // max(1, len(rows[0][1]))))
         batch, rows = rows[:n], rows[n:]
         width = len(batch[-1][1])
-        assert width <= 2048
+        assert width <= model.cos.size(0)
         a = torch.full((len(batch), width + 1), tok.pad, dtype=torch.long)
         a[:, 0] = tok.bos
         for j, (_, ids) in enumerate(batch):

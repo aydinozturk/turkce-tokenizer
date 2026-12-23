@@ -13,11 +13,13 @@ import numpy as np
 import torch
 from export import export
 from mix import load_mix, require, runtime_digest, verify_smoke
-from model import setup
+from model import setup, strip_rope
 from profiles import (
     BLOCKS_PER_STEP,
     N,
+    ROPE_THETA,
     T,
+    YARN,
     decay_rate,
     extra_validation,
     learning_rate,
@@ -58,8 +60,8 @@ def request_stop(*_):
 signal.signal(signal.SIGTERM, request_stop)
 signal.signal(signal.SIGINT, request_stop)
 
-B = int(os.environ.get("ORGU_MICRO_BATCH", cfg.micro_batch))
-require(B > 0 and BLOCKS_PER_STEP % B == 0, "ORGU_MICRO_BATCH must divide 64")
+B = int(os.environ.get("ORGU_MICRO_BATCH", max(1, cfg.micro_batch * 2048 // T)))
+require(B > 0 and BLOCKS_PER_STEP % B == 0, f"ORGU_MICRO_BATCH must divide {BLOCKS_PER_STEP}")
 init = os.environ.get("ORGU_INIT")
 lr_start = os.environ.get("ORGU_LR_START")
 lr_start = float(lr_start) if lr_start else None
@@ -102,6 +104,9 @@ else:
     vb = Blocks([root / f"{i:03d}.val" for i in range(145)], T)
 steps = training_steps(count, int(target) if target is not None else None)
 plan = None if legacy else {"steps": steps, "peak_lr": cfg.peak_lr, "batch": B}
+if (T, ROPE_THETA, YARN) != (2048, 10000.0, None):
+    require(not legacy, "Long context requires a planned run")
+    plan["context"], plan["rope_theta"], plan["yarn"] = T, ROPE_THETA, YARN
 require(not (legacy and init), "ORGU_INIT requires a planned run")
 if init:
     require(not Path(init).resolve().is_relative_to(run.resolve()), "ORGU_INIT must be another run")
@@ -112,6 +117,7 @@ if mix:
     plan["mix_sha256"] = pin
     plan["runtime_sha256"] = runtime_digest()
     require(time.time() < deadline and not stop, "Deadline reached during input checks")
+require(len(vb) >= 128, f"Validation has {len(vb)} blocks of {T}; need 128")
 order = np.random.default_rng(73).permutation(len(blocks))
 test = (
     torch.from_numpy(vb[np.random.default_rng(81).choice(len(vb), 128, replace=False)])
@@ -120,7 +126,7 @@ test = (
 )
 extra_tests = {}
 for name, path in extras:
-    eb = Blocks([Path(path)], T)
+    eb = Blocks([Path(path)], 2048)  # short-range check, comparable across contexts
     pick = np.random.default_rng(81).choice(len(eb), min(64, len(eb)), replace=False)
     extra_tests[name] = torch.from_numpy(eb[np.sort(pick)]).cuda().long()
 print(
@@ -142,7 +148,7 @@ if checkpoint.exists():
     assert (state["tokens"], state["sha"], state["N"]) == (count, sha, N)
     if state.get("size", "405m") != size or state.get("plan") != plan:
         raise ValueError("Resume requires the same model and training plan")
-    m.load_state_dict(state["model"])
+    m.load_state_dict(strip_rope(state["model"]))
     opt.load_state_dict(state["optimizer"])
     done = state["step"]
     del state

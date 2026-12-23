@@ -96,11 +96,10 @@ class Continue(unittest.TestCase):
         names = ["Cosmos", "FineWeb2-HQ", "Mogan", "Wiki-Tr-Plus"]
         if not all((root / f"{n}.val").exists() for n in names):
             self.skipTest("pilot validation files are not present")
-        from profiles import T
         from shards import Blocks
 
         for n in names:
-            blocks = Blocks([root / f"{n}.val"], T)
+            blocks = Blocks([root / f"{n}.val"], 2048)  # train.py reads these at 2048
             self.assertGreaterEqual(len(blocks), 15, n)
 
 

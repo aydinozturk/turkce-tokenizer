@@ -4,7 +4,7 @@ import math
 
 import torch
 import torch.nn.functional as F
-from profiles import HEAD_DIM, T, V, selected
+from profiles import HEAD_DIM, ROPE_THETA, T, V, YARN, selected
 from torch import nn
 
 if torch.cuda.is_available():
@@ -59,18 +59,44 @@ class Block(nn.Module):
         return x + self.down(hidden)
 
 
+def inverse_frequencies(theta, yarn=None, original=2048):
+    """RoPE frequencies; with a YaRN factor, as transformers computes them (beta 32/1)."""
+    half = HEAD_DIM // 2
+    inv = theta ** (-torch.arange(half, dtype=torch.float32) / half)
+    if yarn is None:
+        return inv, 1.0
+
+    def dim(rotations):
+        return HEAD_DIM * math.log(original / (rotations * 2 * math.pi)) / (2 * math.log(theta))
+
+    low, high = max(math.floor(dim(32)), 0), min(math.ceil(dim(1)), HEAD_DIM - 1)
+    ramp = ((torch.arange(half, dtype=torch.float32) - low) / max(high - low, 1e-3)).clamp(0, 1)
+    keep = 1 - ramp  # high-frequency dimensions keep their original rotation
+    return inv / yarn * (1 - keep) + inv * keep, 0.1 * math.log(yarn) + 1.0
+
+
+def rope_tables(t, theta, yarn=None):
+    inv, scale = inverse_frequencies(theta, yarn)
+    angles = torch.outer(torch.arange(t, dtype=torch.float32), inv)
+    return (angles.cos() * scale).bfloat16(), (angles.sin() * scale).bfloat16()
+
+
+def strip_rope(state):
+    """Drop the RoPE tables older checkpoints stored; they depend on context and base."""
+    return {k: v for k, v in state.items() if k not in ("cos", "sin")}
+
+
 class Model(nn.Module):
-    def __init__(self, cfg):
+    def __init__(self, cfg, context=T, theta=ROPE_THETA, yarn=YARN):
         super().__init__()
         D, L = cfg.width, cfg.layers
         self.emb = nn.Embedding(V, D)
         nn.init.normal_(self.emb.weight, std=0.02)
         self.layers = nn.ModuleList(Block(cfg) for _ in range(L))
         self.final = nn.Parameter(torch.ones(D))
-        half = HEAD_DIM // 2
-        angles = torch.outer(torch.arange(T), 10000.0 ** (-torch.arange(half) / half))
-        self.register_buffer("cos", angles.cos().bfloat16())
-        self.register_buffer("sin", angles.sin().bfloat16())
+        cos, sin = rope_tables(context, theta, yarn)
+        self.register_buffer("cos", cos, persistent=False)
+        self.register_buffer("sin", sin, persistent=False)
 
     def forward(self, ids, targets=None):
         t = ids.size(1)
