@@ -147,7 +147,13 @@ def main():
     with args.data.open() as f:
         rows = [json.loads(line) for line in f][: args.rows]
     result = {"model": str(args.model), "data": str(args.data), **score(model, rows, device, decode)}
-    print(json.dumps({k: v for k, v in result.items() if k != "misses"}))
+    unseen = [r for r in rows if r.get("unseen")]
+    if unseen:
+        # Dialogues calling tools withheld from training (prepare_general.py).
+        result["unseen"] = score(model, unseen, device, decode)
+    print(json.dumps({k: v for k, v in result.items() if k not in ("misses", "unseen")}))
+    if unseen:
+        print("unseen", json.dumps({k: v for k, v in result["unseen"].items() if k != "misses"}))
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1))
 
 

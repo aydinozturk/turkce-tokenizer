@@ -50,7 +50,7 @@ class Serve(unittest.TestCase):
         self.assertEqual(choice["finish_reason"], "tool_calls")
         call = choice["message"]["tool_calls"][0]
         self.assertEqual(json.loads(call["function"]["arguments"]), {"code": "SIM-1"})
-        self.assertEqual(backend.prompts[0], prompt(messages, TOOLS, self.tok))
+        self.assertEqual(backend.prompts[0], prompt(messages, TOOLS, self.tok, serve_chat.TEMPLATE))
 
         messages += [choice["message"], {"role": "tool", "tool_call_id": call["id"], "content": '{"total":7}'}]
         status, body = self.post(messages=messages, tools=TOOLS)

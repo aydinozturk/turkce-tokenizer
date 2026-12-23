@@ -178,3 +178,22 @@ agent_llm = llm.bind_tools(tools)
 
 Model aracı yalnız önerir; çalıştıran istemcidir. Yetki, önizleme ve onay denetimleri ajan tarafında kalmalıdır.
 Katalog yalnız araç ve parametre adlarını içerir: model eğitimde görmediği araçları açıklamasından öğrenemez.
+
+## Verilen her aracı kullanmayı öğretmek (şablon v2)
+
+Ajan modele hangi MCP araçlarını verirse onları kullanmalı; araç listesini ezberlemek yetmez. Ölçüm
+(gerçek verinin 300 eğitim örneği): konuşma başına medyan 26, en çok 114 araç; yalnız adlarla katalog medyan
+590 token, açıklama ve türlerle 2.600, en çok 11.600 token.
+
+[prepare_general.py](prepare_general.py) `clean-*.jsonl` dosyalarından şunu üretir:
+
+- Katalog v2: araç başına ilk cümleden en çok 120 karakterlik açıklama, parametre türleri, isteğe bağlılar `?`.
+- Konuşmanın çağırdığı araçlar artı rastgele çeldiriciler, toplam 8–24 araç, karışık sırada.
+- Eğitimde konuşmaların %30'unda ad alanları tutarlı biçimde değiştirilir (katalog ve çağrılar birlikte).
+- Orta sıklıktaki 8 araç eğitim ve doğrulamadan tamamen çıkarılır; bunları çağıran test konuşmaları `unseen`
+  olarak işaretlenir ve `score.py` bunları ayrıca raporlar.
+
+Sonuç (16384): eğitim 8.734 örnek, 74,5 M token, 2,29 M hedef token (694 konuşma ayrılan araçlar için
+çıkarıldı); doğrulama 481; test 532, bunların 29'u görülmemiş araç kullanır. `chat.py`/`serve_chat.py`
+varsayılan olarak v2 şablonunu kurar (`ORGU_TEMPLATE=2`); test kümesinin tamamında ve 300 eğitim örneğinde
+üretilen tokenlar eğitim satırlarıyla aynıdır.

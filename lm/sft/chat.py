@@ -12,7 +12,7 @@ tokenized on its own, exactly as in prepare.prefix, so prompts built here match 
 import json
 import uuid
 
-from prepare import catalog, dump
+from prepare import CATALOGS, dump
 
 
 class TemplateError(ValueError):
@@ -56,13 +56,13 @@ def _answer(message):
     return answer
 
 
-def segments(messages, tools):
+def segments(messages, tools, version=1):
     """[(text, is_target)] in training order; the last segment is open for generation
     when the conversation does not end with an assistant message."""
     system, rest = _system(messages)
     if not rest or rest[0]["role"] != "user":
         raise TemplateError("conversation must start with a user message")
-    out = [(dump({"system": system, "tools": catalog(dump(tools or []))}) + "\n", False)]
+    out = [(dump({"system": system, "tools": CATALOGS[version](dump(tools or []))}) + "\n", False)]
     context = ""
     for m in rest:
         role = m["role"]
@@ -81,20 +81,20 @@ def segments(messages, tools):
     return out
 
 
-def encode(messages, tools, tok):
+def encode(messages, tools, tok, version=1):
     """(ids, labels) like prepare.prefix: BOS, pieces encoded separately, EOS after answers."""
     ids, labels = [tok.bos], [-100]
-    for text, target in segments(messages, tools):
+    for text, target in segments(messages, tools, version):
         piece = list(tok.encode(text)) + ([tok.eos] if target else [])
         ids += piece
         labels += piece if target else [-100] * len(piece)
     return ids, labels
 
 
-def prompt(messages, tools, tok):
+def prompt(messages, tools, tok, version=1):
     if messages and messages[-1]["role"] == "assistant":
         raise TemplateError("last message is already an assistant reply")
-    return encode(messages, tools, tok)[0]
+    return encode(messages, tools, tok, version)[0]
 
 
 def reply(ids, tok):

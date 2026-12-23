@@ -31,6 +31,8 @@ from orgu import Orgu88V2
 MODEL_DIR = Path(os.environ.get("ORGU_MODEL", "out/best"))
 NAME = os.environ.get("ORGU_MODEL_NAME", "orgu-1b-sft")
 BACKEND = os.environ.get("ORGU_BACKEND", "vllm")
+# 1: names only (first SFT data); 2: short descriptions and types (prepare_general.py).
+TEMPLATE = int(os.environ.get("ORGU_TEMPLATE", "2"))
 HOST = os.getenv("ORGU_HOST", "127.0.0.1")
 KEY = os.getenv("ORGU_API_KEY", "")
 if HOST != "127.0.0.1" and len(KEY) < 32:
@@ -124,7 +126,7 @@ async def completions(request: ChatRequest):
         raise HTTPException(400, "Only tool_choice 'auto' is supported")
     tok, backend = app.state.tok, app.state.backend
     try:
-        ids = prompt(request.messages, request.tools, tok)
+        ids = prompt(request.messages, request.tools, tok, TEMPLATE)
     except (TemplateError, KeyError, TypeError, json.JSONDecodeError) as exc:
         raise HTTPException(400, f"Unsupported conversation: {exc}") from exc
     room = backend.context - len(ids)

@@ -220,12 +220,41 @@ def catalog(tools):
     }
 
 
-def prefix(record, enc, limit, stats):
+def short(text, size=120):
+    """First sentence of a tool description, at most `size` characters."""
+    text = " ".join((text or "").split())
+    cut = re.search(r"(?<=[.!?])\s", text)
+    text = text[: cut.start()] if cut else text
+    return text if len(text) <= size else text[: size - 1].rstrip() + "…"
+
+
+def catalog_v2(tools):
+    """Name, short description and parameter types; "?" marks optional parameters."""
+    out = {}
+    for t in json.loads(tools):
+        f = t["function"]
+        params = f.get("parameters") or {}
+        need = set(params.get("required", []))
+        props = {}
+        for k, v in (params.get("properties") or {}).items():
+            kind = v.get("type", "any") if isinstance(v, dict) else "any"
+            kind = "|".join(kind) if isinstance(kind, list) else kind
+            if isinstance(v, dict) and v.get("enum"):
+                kind = "|".join(map(str, v["enum"][:8]))
+            props[k] = kind + ("" if k in need else "?")
+        out[f["name"]] = {"d": short(f.get("description")), "p": props}
+    return out
+
+
+CATALOGS = {1: catalog, 2: catalog_v2}
+
+
+def prefix(record, enc, limit, stats, version=1):
     msgs = record["messages"]
     ids = [enc.tok.bos]
     labels = [-100]
     header = (
-        dump({"system": msgs[0]["content"], "tools": catalog(record["tools"])}) + "\n"
+        dump({"system": msgs[0]["content"], "tools": CATALOGS[version](record["tools"])}) + "\n"
     )
     tokens = enc.header(header)
     if len(tokens) >= limit:

@@ -46,6 +46,12 @@ class Chat(unittest.TestCase):
                                                 "prefix": 0})
         ids, labels = encode(*from_swift(RECORD), self.tok)
         self.assertEqual((ids, labels), (want["input_ids"], want["labels"]))
+        stats = dict.fromkeys(["long_header", "no_target_fits", "call_targets", "text_targets",
+                               "supervised_turns", "complete", "prefix"], 0)
+        want = prefix(RECORD, self.enc, 4096, stats, version=2)
+        self.assertEqual(encode(*from_swift(RECORD), self.tok, 2), (want["input_ids"], want["labels"]))
+        header = b"".join(self.tok.tokens[i] for i in want["input_ids"][1:60]).decode(errors="replace")
+        self.assertIn('"sim.stock":{"d":"Stok","p":{"code":"string","depot":"string?"}}', header)
 
     def test_prompt_ends_open_for_the_assistant(self):
         messages, tools = from_swift(RECORD)
